@@ -38,6 +38,7 @@ import uploadRouter from './routes/uploadRoutes'
 import shippingRouter from './routes/shippingRoutes'
 import adminShippingRouter from './routes/adminShippingRoutes'
 import mockShiprocketRouter from './routes/mockShiprocketRoutes'
+import { startShiprocketTrackingScheduler } from './services/shiprocketTrackingService'
 
 // Validate required environment configuration at startup
 validateEnv()
@@ -200,6 +201,7 @@ app.listen(PORT, async () => {
       console.warn('[Admin Seeder] Auto-seed skipped:', err instanceof Error ? err.message : err)
     }
   }
+  startShiprocketTrackingScheduler()
   console.log(`[KALA Backend] Server running on port ${PORT}`)
   console.log(`[KALA Backend] Health check:    http://localhost:${PORT}/api/health`)
   console.log(`[KALA Backend] Products API:    http://localhost:${PORT}/api/products`)

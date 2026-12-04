@@ -2,6 +2,10 @@ import { Router } from 'express'
 import rateLimit from 'express-rate-limit'
 import { getServiceability } from '../controllers/shippingController'
 import { trackShipmentByAwb } from '../services/shiprocketShipmentService'
+import {
+  pollPendingShiprocketTracking,
+  verifyShiprocketCronAuth,
+} from '../services/shiprocketTrackingService'
 import shiprocketWebhookRouter from './shiprocketWebhookRoutes'
 
 export const shippingRouter = Router()
@@ -41,6 +45,38 @@ shippingRouter.get('/tracking/:awb', async (req, res) => {
     res.status(500).json({
       success: false,
       message: err?.message || 'Error retrieving tracking information',
+    })
+  }
+})
+
+// POST /api/shipping/cron/sync-tracking (External cron trigger for sleeping/free Render instances)
+shippingRouter.post('/cron/sync-tracking', async (req, res) => {
+  if (!verifyShiprocketCronAuth(req)) {
+    console.warn('[ShiprocketTrackingCron] Rejected unauthorized cron sync trigger.')
+    res.status(401).json({
+      success: false,
+      message: 'Unauthorized: Invalid or missing tracking cron secret.',
+    })
+    return
+  }
+
+  try {
+    const force = req.body?.force === true
+    const batchLimit =
+      typeof req.body?.batchLimit === 'number' && Number.isFinite(req.body.batchLimit)
+        ? req.body.batchLimit
+        : undefined
+    const result = await pollPendingShiprocketTracking({
+      force,
+      batchLimit,
+      source: 'Shiprocket Scheduled Cron',
+    })
+    res.status(200).json(result)
+  } catch (err: any) {
+    console.error('[ShiprocketTrackingCron] Sync execution error:', err?.message || err)
+    res.status(500).json({
+      success: false,
+      message: err?.message || 'Error executing scheduled Shiprocket tracking sync.',
     })
   }
 })

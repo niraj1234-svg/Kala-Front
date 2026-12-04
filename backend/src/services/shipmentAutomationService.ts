@@ -188,10 +188,24 @@ async function executeShipmentWorkflow(
     }
   }
 
-  // 2. Strict Idempotency: If shipment already has AWB generated and is active, do not recreate
+  // 2. Strict Idempotency: If shipment already has AWB AND all enabled downstream artifacts, do not recreate.
+  // If label/invoice/pickup are still missing, execution resumes only at those missing steps without duplicating order or AWB.
+  const wantLabel = options.autoGenerateLabel !== false
+  const wantInvoice = options.autoGenerateInvoice !== false
+  const wantPickup =
+    options.autoSchedulePickup !== false &&
+    (isShiprocketAutoPickupEnabled() || Boolean(options.forcePickup))
+
+  const hasOrderAndAwb = Boolean(order.shiprocketOrder?.shipmentId && order.shiprocketOrder?.awbCode)
+  const isFulfillmentComplete =
+    hasOrderAndAwb &&
+    (!wantLabel || Boolean(order.shiprocketOrder?.labelUrl)) &&
+    (!wantInvoice || Boolean(order.shiprocketOrder?.invoiceUrl)) &&
+    (!wantPickup || Boolean(order.shiprocketOrder?.pickupTokenNumber))
+
   if (
-    order.shiprocketOrder?.shipmentId &&
-    order.shiprocketOrder?.awbCode &&
+    isFulfillmentComplete &&
+    order.shiprocketOrder &&
     order.shiprocketOrder.status !== 'failed' &&
     order.shiprocketOrder.status !== 'pending'
   ) {

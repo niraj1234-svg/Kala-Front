@@ -9,6 +9,7 @@ import {
   cancelOrderShipment,
   getShiprocketPickupAddresses,
   getShiprocketDiscrepancyData,
+  syncOrdersTracking,
 } from '../controllers/adminShippingController'
 
 const router = Router()
@@ -63,5 +64,13 @@ router.get('/pickup-locations', getShiprocketPickupAddresses)
  * Retrieves Shiprocket billing/weight discrepancy records.
  */
 router.get('/discrepancy', getShiprocketDiscrepancyData)
+
+/**
+ * POST /api/admin/shipping/sync-tracking
+ * POST /api/admin/shipping/sync-tracking/:orderId
+ * Manual fallback to synchronize tracking across active shipments or for a single order.
+ */
+router.post('/sync-tracking', syncOrdersTracking)
+router.post('/sync-tracking/:orderId', syncOrdersTracking)
 
 export default router

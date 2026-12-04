@@ -184,3 +184,34 @@ export function isShiprocketAutoAwbEnabled(): boolean {
 export function isShiprocketAutoPickupEnabled(): boolean {
   return process.env.SHIPROCKET_AUTO_PICKUP_ENABLED === 'true'
 }
+
+/**
+ * Retrieves the shared secret used to authenticate external scheduled cron triggers
+ * for Shiprocket tracking synchronization (POST /api/shipping/cron/sync-tracking).
+ * Prioritizes SHIPROCKET_TRACKING_CRON_SECRET with fallback to webhook token if shared.
+ */
+export function getShiprocketTrackingCronSecret(): string {
+  return (
+    sanitizeCredential(process.env.SHIPROCKET_TRACKING_CRON_SECRET) ||
+    getShiprocketWebhookSecret()
+  )
+}
+
+/**
+ * Opt-in toggle for the in-process tracking polling scheduler (for always-on servers).
+ * Defaults to FALSE because free/sleeping tiers should use an external cron trigger.
+ */
+export function isShiprocketTrackingPollingEnabled(): boolean {
+  return process.env.SHIPROCKET_TRACKING_POLL_ENABLED === 'true'
+}
+
+/**
+ * Resolves the tracking polling interval in milliseconds (clamped to >= 5 minutes; default 15 minutes).
+ */
+export function getShiprocketTrackingPollIntervalMs(): number {
+  const raw = Number(process.env.SHIPROCKET_TRACKING_POLL_INTERVAL_MS)
+  if (!Number.isFinite(raw) || raw <= 0) {
+    return 15 * 60 * 1000
+  }
+  return Math.max(5 * 60 * 1000, Math.floor(raw))
+}

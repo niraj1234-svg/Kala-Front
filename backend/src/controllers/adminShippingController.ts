@@ -13,6 +13,11 @@ import {
   fetchShiprocketBillingDiscrepancy,
 } from '../services/shiprocketShipmentService'
 import {
+  applyShiprocketTrackingUpdate,
+  pollPendingShiprocketTracking,
+  syncOrderTrackingById,
+} from '../services/shiprocketTrackingService'
+import {
   isShiprocketAutoPickupEnabled,
 } from '../config/shiprocketConfig'
 
@@ -59,8 +64,19 @@ export const retryOrderShipment = async (req: Request, res: Response): Promise<v
       return
     }
 
-    // 3. Idempotency Check: If already fulfilled with AWB, return active status safely without re-creating
-    if (order.shiprocketOrder?.shipmentId && order.shiprocketOrder?.awbCode) {
+    // 3. Idempotency Check: If shipment is already complete for all requested steps, return active status safely
+    const forceAwb = req.body?.forceAwb === true ? true : undefined
+    const forcePickup = req.body?.forcePickup === true ? true : undefined
+    const pickupRequested = isShiprocketAutoPickupEnabled() || Boolean(forcePickup)
+    const isShipmentComplete = Boolean(
+      order.shiprocketOrder?.shipmentId &&
+      order.shiprocketOrder?.awbCode &&
+      order.shiprocketOrder?.labelUrl &&
+      order.shiprocketOrder?.invoiceUrl &&
+      (!pickupRequested || order.shiprocketOrder?.pickupTokenNumber)
+    )
+
+    if (isShipmentComplete && order.shiprocketOrder) {
       res.status(200).json({
         success: true,
         orderId: order.orderId,
@@ -74,8 +90,6 @@ export const retryOrderShipment = async (req: Request, res: Response): Promise<v
     }
 
     // Explicit manual admin override: { force: true } creates shipment regardless of SHIPROCKET_AUTO_FULFILLMENT_ENABLED
-    const forceAwb = req.body?.forceAwb === true ? true : undefined
-    const forcePickup = req.body?.forcePickup === true ? true : undefined
     const result = await retryShipmentWorkflow(orderId, {
       force: true,
       ...(forceAwb !== undefined ? { forceAwb } : {}),
@@ -122,16 +136,17 @@ export const trackOrderShipment = async (req: Request, res: Response): Promise<v
 
     const trackResult = await trackShipmentByAwb(awb)
 
-    // Update tracking cache on order
+    // Synchronize tracking scans, status, root tracking, and history via shared tracking service
     if (trackResult.success) {
-      if (!order.shiprocketOrder) {
-        order.shiprocketOrder = { status: 'in_transit' }
-      }
-      order.shiprocketOrder.currentTrackingStatus = trackResult.currentStatus
-      order.shiprocketOrder.lastTrackingSyncAt = new Date()
-      if (trackResult.scans && trackResult.scans.length > 0) {
-        order.shiprocketOrder.trackingScans = trackResult.scans
-      }
+      applyShiprocketTrackingUpdate(order, {
+        awbCode: awb,
+        srStatus: trackResult.currentStatus,
+        statusCode: trackResult.currentStatusId,
+        currentLocation: trackResult.currentLocation,
+        courierName: trackResult.courierName,
+        scans: trackResult.scans,
+        source: 'Shiprocket Admin Sync',
+      })
       await order.save()
     }
 
@@ -294,6 +309,19 @@ export const scheduleOrderPickup = async (req: Request, res: Response): Promise<
       return
     }
 
+    // Idempotency Check: Avoid duplicate pickup requests unless explicit reschedule=true is supplied
+    const allowReschedule = req.body?.reschedule === true
+    if (order.shiprocketOrder?.pickupTokenNumber && !allowReschedule) {
+      res.status(200).json({
+        success: true,
+        orderId: order.orderId,
+        pickupTokenNumber: order.shiprocketOrder.pickupTokenNumber,
+        pickupScheduledDate: order.shiprocketOrder.pickupScheduledDate,
+        message: 'Courier pickup is already scheduled for this order.',
+      })
+      return
+    }
+
     // Production Safety Gate: Disallow live pickup scheduling if safety flag is disabled unless forcePickup is explicitly requested
     const forcePickup = req.body?.forcePickup === true
     if (!isShiprocketAutoPickupEnabled() && !forcePickup) {
@@ -426,6 +454,48 @@ export const getShiprocketDiscrepancyData = async (_req: Request, res: Response)
       success: false,
       data: [],
       message: error?.message || 'Server error fetching Shiprocket discrepancy data.',
+    })
+  }
+}
+
+/**
+ * POST /api/admin/shipping/sync-tracking
+ * POST /api/admin/shipping/sync-tracking/:orderId
+ * Allows authenticated administrators to manually sync latest Shiprocket tracking for
+ * a specific order or run an immediate batch poll across active AWB orders.
+ */
+export const syncOrdersTracking = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const orderId = String(req.params.orderId || '').trim()
+    if (orderId) {
+      const result = await syncOrderTrackingById(orderId, {
+        source: 'Shiprocket Admin Sync',
+      })
+      if (!result.success && result.message === 'Order not found.') {
+        res.status(404).json(result)
+        return
+      }
+      res.status(result.success ? 200 : 502).json(result)
+      return
+    }
+
+    const force = req.body?.force === true
+    const batchLimit =
+      typeof req.body?.batchLimit === 'number' && Number.isFinite(req.body.batchLimit)
+        ? req.body.batchLimit
+        : undefined
+    const batchResult = await pollPendingShiprocketTracking({
+      force,
+      batchLimit,
+      source: 'Shiprocket Admin Batch Sync',
+    })
+
+    res.status(200).json(batchResult)
+  } catch (error: any) {
+    console.error('[AdminShippingController] syncOrdersTracking error:', error)
+    res.status(500).json({
+      success: false,
+      message: error?.message || 'Server error synchronizing Shiprocket tracking.',
     })
   }
 }

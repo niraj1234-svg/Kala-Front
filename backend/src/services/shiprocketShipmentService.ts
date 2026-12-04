@@ -110,8 +110,11 @@ export interface ShiprocketTrackingResult {
   currentStatus?: string
   currentStatusId?: number
   currentLocation?: string
+  courierName?: string
   scans?: IShiprocketTrackingScan[]
   etd?: string
+  httpStatus?: number
+  rateLimited?: boolean
   message: string
 }
 
@@ -515,32 +518,102 @@ export async function trackShipmentByAwb(
       options
     )
 
+    if (status === 429) {
+      return {
+        success: false,
+        awbCode: cleanAwb,
+        httpStatus: 429,
+        rateLimited: true,
+        message: data?.message || 'Shiprocket tracking API rate limit exceeded (HTTP 429).',
+      }
+    }
+
     const trackingData = data?.tracking_data
     if (status === 200 && trackingData) {
-      const trackObj = trackingData.shipment_track_activities || trackingData.shipment_track?.[0]
-      const currentStatus =
-        trackObj?.current_status ||
-        trackingData.shipment_track?.[0]?.current_status ||
-        trackingData.track_status
+      if (trackingData.error && (!trackingData.shipment_track || trackingData.shipment_track.length === 0)) {
+        return {
+          success: false,
+          awbCode: cleanAwb,
+          httpStatus: status,
+          message: String(trackingData.error),
+        }
+      }
 
-      const scans: IShiprocketTrackingScan[] = Array.isArray(trackObj?.scans)
-        ? trackObj.scans.map((s: any) => ({
-            date: s.date || '',
-            status: s.status || '',
-            activity: s.activity || '',
-            location: s.location || '',
-            srStatus: s['sr-status'] || '',
-          }))
-        : []
+      const shipmentTrackItem = Array.isArray(trackingData.shipment_track)
+        ? trackingData.shipment_track[0]
+        : undefined
+      const legacyTrackObj =
+        !Array.isArray(trackingData.shipment_track_activities) &&
+        trackingData.shipment_track_activities &&
+        typeof trackingData.shipment_track_activities === 'object'
+          ? trackingData.shipment_track_activities
+          : undefined
+
+      const rawActivities = Array.isArray(trackingData.shipment_track_activities)
+        ? trackingData.shipment_track_activities
+        : Array.isArray(legacyTrackObj?.scans)
+          ? legacyTrackObj.scans
+          : Array.isArray(shipmentTrackItem?.scans)
+            ? shipmentTrackItem.scans
+            : []
+
+      const scans: IShiprocketTrackingScan[] = rawActivities.map((s: any) => ({
+        date: String(s?.date || ''),
+        status: String(s?.status || s?.['sr-status-label'] || ''),
+        activity: String(s?.activity || ''),
+        location: String(s?.location || ''),
+        srStatus: s?.['sr-status'] ? String(s['sr-status']) : '',
+      }))
+
+      const latestScan = rawActivities[0]
+      const statusCandidates = [
+        legacyTrackObj?.current_status,
+        shipmentTrackItem?.current_status,
+        typeof trackingData.track_status === 'string' ? trackingData.track_status : undefined,
+        latestScan?.['sr-status-label'],
+        latestScan?.status,
+      ]
+      const currentStatus = statusCandidates.find(
+        (val): val is string => typeof val === 'string' && val.trim().length > 0
+      )
+
+      const rawStatusId =
+        legacyTrackObj?.current_status_id ??
+        shipmentTrackItem?.current_status_id ??
+        trackingData.shipment_status ??
+        (latestScan?.['sr-status'] ? Number(latestScan['sr-status']) : undefined)
+      const currentStatusId =
+        typeof rawStatusId === 'number' && Number.isFinite(rawStatusId) ? rawStatusId : undefined
+
+      const currentLocation =
+        legacyTrackObj?.current_location ||
+        shipmentTrackItem?.current_location ||
+        latestScan?.location ||
+        undefined
+
+      const courierName =
+        shipmentTrackItem?.courier_name ||
+        legacyTrackObj?.courier_name ||
+        trackingData.courier_name ||
+        undefined
+
+      const etd =
+        legacyTrackObj?.etd ||
+        shipmentTrackItem?.edd ||
+        shipmentTrackItem?.etd ||
+        trackingData.etd ||
+        undefined
 
       return {
         success: true,
         awbCode: cleanAwb,
         currentStatus,
-        currentStatusId: trackObj?.current_status_id,
-        currentLocation: trackObj?.current_location,
+        currentStatusId,
+        currentLocation,
+        courierName,
         scans,
-        etd: trackObj?.etd || trackingData.etd,
+        etd,
+        httpStatus: status,
         message: 'Tracking data retrieved successfully.',
       }
     }
@@ -548,6 +621,7 @@ export async function trackShipmentByAwb(
     return {
       success: false,
       awbCode: cleanAwb,
+      httpStatus: status,
       message: data?.message || `Tracking lookup failed with HTTP ${status}.`,
     }
   } catch (err: any) {
