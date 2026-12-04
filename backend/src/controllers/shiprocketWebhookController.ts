@@ -15,51 +15,86 @@ export interface WebhookAuthVerificationResult {
   authenticated: boolean
   reason: WebhookAuthFailureReason
   headerSource: WebhookHeaderSource
+  headerNameDetected: string
   configuredTokenPresent: boolean
-  headerPresent: boolean
+  incomingHeaderPresent: boolean
 }
 
-function readCaseInsensitiveHeader(req: Request, targetName: string): string {
+function readCaseInsensitiveHeader(req: Request, targetName: string): {
+  keyPresent: boolean
+  value: string
+} {
   const headers = req.headers || {}
   const targetLower = targetName.toLowerCase()
   const matchedKey = Object.keys(headers).find((key) => key.toLowerCase() === targetLower)
-  if (!matchedKey) return ''
+  if (!matchedKey) return { keyPresent: false, value: '' }
 
   const rawValue = headers[matchedKey]
   if (Array.isArray(rawValue)) {
     for (const entry of rawValue) {
       const cleaned = sanitizeCredential(typeof entry === 'string' ? entry : '')
-      if (cleaned) return cleaned
+      if (cleaned) return { keyPresent: true, value: cleaned }
     }
-    return ''
+    return { keyPresent: true, value: '' }
   }
 
-  return typeof rawValue === 'string' ? sanitizeCredential(rawValue) : ''
+  return {
+    keyPresent: true,
+    value: typeof rawValue === 'string' ? sanitizeCredential(rawValue) : '',
+  }
+}
+
+function detectCandidateAuthHeaderName(req: Request): string {
+  const keys = Object.keys(req.headers || {}).map((k) => k.toLowerCase())
+  const preferredOrder = ['x-api-key', 'x-shiprocket-token', 'authorization']
+  for (const preferred of preferredOrder) {
+    if (keys.includes(preferred)) {
+      return preferred
+    }
+  }
+
+  const otherAuthHeader = keys.find((k) =>
+    /^(x-.*(api|key|token|auth)|api[-_]?key|webhook[-_]?(token|secret)|token)$/i.test(k)
+  )
+  return otherAuthHeader || 'none'
 }
 
 function extractIncomingWebhookToken(req: Request): {
   token: string
   headerSource: WebhookHeaderSource
+  headerNameDetected: string
 } {
-  const apiKeyToken = readCaseInsensitiveHeader(req, 'x-api-key')
-  if (apiKeyToken) {
-    return { token: apiKeyToken, headerSource: 'x-api-key' }
+  const apiKey = readCaseInsensitiveHeader(req, 'x-api-key')
+  if (apiKey.value) {
+    return { token: apiKey.value, headerSource: 'x-api-key', headerNameDetected: 'x-api-key' }
   }
 
   const shiprocketToken = readCaseInsensitiveHeader(req, 'x-shiprocket-token')
-  if (shiprocketToken) {
-    return { token: shiprocketToken, headerSource: 'x-shiprocket-token' }
-  }
-
-  const rawAuthorization = readCaseInsensitiveHeader(req, 'authorization')
-  if (rawAuthorization) {
-    const bearerStripped = sanitizeCredential(rawAuthorization.replace(/^Bearer\s+/i, ''))
-    if (bearerStripped) {
-      return { token: bearerStripped, headerSource: 'authorization' }
+  if (shiprocketToken.value) {
+    return {
+      token: shiprocketToken.value,
+      headerSource: 'x-shiprocket-token',
+      headerNameDetected: 'x-shiprocket-token',
     }
   }
 
-  return { token: '', headerSource: 'none' }
+  const rawAuthorization = readCaseInsensitiveHeader(req, 'authorization')
+  if (rawAuthorization.value) {
+    const bearerStripped = sanitizeCredential(rawAuthorization.value.replace(/^Bearer\s+/i, ''))
+    if (bearerStripped) {
+      return {
+        token: bearerStripped,
+        headerSource: 'authorization',
+        headerNameDetected: 'authorization',
+      }
+    }
+  }
+
+  return {
+    token: '',
+    headerSource: 'none',
+    headerNameDetected: detectCandidateAuthHeaderName(req),
+  }
 }
 
 /**
@@ -68,7 +103,8 @@ function extractIncomingWebhookToken(req: Request): {
  */
 export function verifyShiprocketWebhookAuth(req: Request): WebhookAuthVerificationResult {
   const configuredSecret = getShiprocketWebhookSecret()
-  const { token: incomingToken, headerSource } = extractIncomingWebhookToken(req)
+  const { token: incomingToken, headerSource, headerNameDetected } = extractIncomingWebhookToken(req)
+  const incomingHeaderPresent = Boolean(incomingToken)
 
   if (!configuredSecret) {
     console.error(
@@ -78,8 +114,9 @@ export function verifyShiprocketWebhookAuth(req: Request): WebhookAuthVerificati
       authenticated: false,
       reason: 'missing_server_token',
       headerSource,
+      headerNameDetected,
       configuredTokenPresent: false,
-      headerPresent: Boolean(incomingToken),
+      incomingHeaderPresent,
     }
   }
 
@@ -88,8 +125,9 @@ export function verifyShiprocketWebhookAuth(req: Request): WebhookAuthVerificati
       authenticated: false,
       reason: 'missing_incoming_token',
       headerSource: 'none',
+      headerNameDetected,
       configuredTokenPresent: true,
-      headerPresent: false,
+      incomingHeaderPresent: false,
     }
   }
 
@@ -102,8 +140,9 @@ export function verifyShiprocketWebhookAuth(req: Request): WebhookAuthVerificati
     authenticated: isMatch,
     reason: isMatch ? 'authenticated' : 'token_mismatch',
     headerSource,
+    headerNameDetected,
     configuredTokenPresent: true,
-    headerPresent: true,
+    incomingHeaderPresent: true,
   }
 }
 
@@ -120,7 +159,7 @@ export function verifyShiprocketWebhookHeader(req: Request): boolean {
 
 function rejectUnauthenticatedWebhook(res: Response, auth: WebhookAuthVerificationResult): void {
   console.warn(
-    `[ShiprocketWebhook] Rejected unauthenticated webhook request (reason=${auth.reason}, header=${auth.headerSource}, configuredTokenPresent=${auth.configuredTokenPresent}, headerPresent=${auth.headerPresent}).`
+    `[ShiprocketWebhook] Rejected unauthenticated webhook request (reason=${auth.reason}, configuredTokenPresent=${auth.configuredTokenPresent}, incomingHeaderPresent=${auth.incomingHeaderPresent}, headerNameDetected=${auth.headerNameDetected}).`
   )
   res.status(401).json({ success: false, message: 'Unauthorized: Invalid webhook secret token.' })
 }

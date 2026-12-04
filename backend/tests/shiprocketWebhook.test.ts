@@ -159,12 +159,36 @@ async function runTests() {
     const missingReq = { headers: {} } as any
     assert(verifyShiprocketWebhookHeader(missingReq) === false, 'Rejects missing token when secret is configured')
 
+    // Verify diagnostic reporting (empty x-api-key, custom unexpected header, missing token)
+    const emptyApiKeyDiag = verifyShiprocketWebhookAuth({ headers: { 'x-api-key': '' } } as any)
+    assert(
+      emptyApiKeyDiag.authenticated === false &&
+        emptyApiKeyDiag.reason === 'missing_incoming_token' &&
+        emptyApiKeyDiag.configuredTokenPresent === true &&
+        emptyApiKeyDiag.incomingHeaderPresent === false &&
+        emptyApiKeyDiag.headerNameDetected === 'x-api-key',
+      'Reports empty x-api-key as headerNameDetected=x-api-key with incomingHeaderPresent=false'
+    )
+
+    const customHeaderDiag = verifyShiprocketWebhookAuth({ headers: { 'x-webhook-token': 'abc' } } as any)
+    assert(
+      customHeaderDiag.authenticated === false &&
+        customHeaderDiag.reason === 'missing_incoming_token' &&
+        customHeaderDiag.headerNameDetected === 'x-webhook-token' &&
+        customHeaderDiag.incomingHeaderPresent === false,
+      'Detects unexpected auth header name without logging value'
+    )
+
     // Verify fail-closed when server token is missing (both dev & production)
     delete process.env.SHIPROCKET_WEBHOOK_TOKEN
     const unconfiguredCheck = verifyShiprocketWebhookAuth({ headers: { 'x-api-key': 'any_token' } } as any)
     assert(
-      unconfiguredCheck.authenticated === false && unconfiguredCheck.reason === 'missing_server_token',
-      'Fails closed when SHIPROCKET_WEBHOOK_TOKEN is unset'
+      unconfiguredCheck.authenticated === false &&
+        unconfiguredCheck.reason === 'missing_server_token' &&
+        unconfiguredCheck.configuredTokenPresent === false &&
+        unconfiguredCheck.incomingHeaderPresent === true &&
+        unconfiguredCheck.headerNameDetected === 'x-api-key',
+      'Fails closed when SHIPROCKET_WEBHOOK_TOKEN is unset and reports accurate diagnostic flags'
     )
     process.env.SHIPROCKET_WEBHOOK_TOKEN = 'secret_webhook_token_999'
 
@@ -181,6 +205,13 @@ async function runTests() {
       assert(unauthRes.getStatusCode() === 401, 'Unauthorized request returns HTTP 401')
       const combinedLogs = capturedLogs.join('\n')
       const responseJson = JSON.stringify(unauthRes.getData() || {})
+      assert(
+        combinedLogs.includes('reason=token_mismatch') &&
+          combinedLogs.includes('configuredTokenPresent=true') &&
+          combinedLogs.includes('incomingHeaderPresent=true') &&
+          combinedLogs.includes('headerNameDetected=x-api-key'),
+        'Rejection logs include required safe diagnostic fields'
+      )
       assert(
         !combinedLogs.includes('secret_webhook_token_999') && !combinedLogs.includes(badCandidate),
         'Rejection logs never expose configured or incoming tokens'
