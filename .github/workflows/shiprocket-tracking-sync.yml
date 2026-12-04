@@ -1,0 +1,99 @@
+name: Shiprocket Tracking Sync
+
+on:
+  schedule:
+    # Run every 15 minutes to keep Shiprocket tracking synchronized without webhooks
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Bypass 15-minute per-order cooldown during manual run'
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: shiprocket-tracking-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-tracking:
+    name: Poll Shiprocket Tracking API
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Trigger KALA Shiprocket tracking sync endpoint
+        env:
+          CRON_SECRET: ${{ secrets.SHIPROCKET_TRACKING_CRON_SECRET }}
+          FORCE_SYNC: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.force == 'true' }}
+          SYNC_URL: https://kala-front.onrender.com/api/shipping/cron/sync-tracking
+        run: |
+          set -euo pipefail
+
+          if [ -z "${CRON_SECRET}" ]; then
+            echo "::error::Repository secret SHIPROCKET_TRACKING_CRON_SECRET is missing or empty."
+            exit 1
+          fi
+
+          if [ "${FORCE_SYNC}" = "true" ]; then
+            PAYLOAD='{"force":true}'
+          else
+            PAYLOAD='{}'
+          fi
+
+          RESPONSE_FILE="$(mktemp)"
+          trap 'rm -f "${RESPONSE_FILE}"' EXIT
+
+          # Use generous timeouts to accommodate Render cold starts; never enable curl -v so headers stay secret
+          HTTP_STATUS="$(
+            curl -sS \
+              --connect-timeout 30 \
+              --max-time 120 \
+              -o "${RESPONSE_FILE}" \
+              -w "%{http_code}" \
+              -X POST \
+              -H "Content-Type: application/json" \
+              -H "x-cron-secret: ${CRON_SECRET}" \
+              -d "${PAYLOAD}" \
+              "${SYNC_URL}"
+          )"
+
+          echo "Tracking sync HTTP status: ${HTTP_STATUS}"
+
+          if [ "${HTTP_STATUS}" -lt 200 ] || [ "${HTTP_STATUS}" -ge 300 ]; then
+            echo "::error::Tracking sync endpoint returned HTTP ${HTTP_STATUS}."
+            cat "${RESPONSE_FILE}"
+            echo ""
+            exit 1
+          fi
+
+          python3 - "${RESPONSE_FILE}" <<'PY'
+          import json
+          import sys
+
+          with open(sys.argv[1], "r", encoding="utf-8") as fh:
+              raw = fh.read()
+
+          try:
+              data = json.loads(raw)
+          except Exception:
+              print("::error::Tracking sync response is not valid JSON.", file=sys.stderr)
+              sys.exit(1)
+
+          summary = {
+              "success": bool(data.get("success")),
+              "skipped": bool(data.get("skipped")),
+              "reason": data.get("reason"),
+              "eligibleCount": data.get("eligibleCount", 0),
+              "scanned": data.get("scanned", 0),
+              "updated": data.get("updated", 0),
+              "failed": data.get("failed", 0),
+              "rateLimited": bool(data.get("rateLimited")),
+          }
+          print(json.dumps(summary))
+
+          if data.get("success") is not True:
+              print("::error::Tracking sync reported unsuccessful execution:", data.get("message") or "success=false", file=sys.stderr)
+              sys.exit(1)
+          PY
