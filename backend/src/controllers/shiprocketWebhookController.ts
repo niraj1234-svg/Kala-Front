@@ -1,41 +1,149 @@
-import { Request, Response } from 'express'
+import { NextFunction, Request, Response } from 'express'
 import crypto from 'crypto'
 import { Order, IShiprocketTrackingScan, OrderStatus, ShiprocketShipmentStatus } from '../models/Order'
-import { getShiprocketWebhookSecret } from '../config/shiprocketConfig'
+import { getShiprocketWebhookSecret, sanitizeCredential } from '../config/shiprocketConfig'
+
+export type WebhookAuthFailureReason =
+  | 'authenticated'
+  | 'missing_server_token'
+  | 'missing_incoming_token'
+  | 'token_mismatch'
+
+export type WebhookHeaderSource = 'x-api-key' | 'x-shiprocket-token' | 'authorization' | 'none'
+
+export interface WebhookAuthVerificationResult {
+  authenticated: boolean
+  reason: WebhookAuthFailureReason
+  headerSource: WebhookHeaderSource
+  configuredTokenPresent: boolean
+  headerPresent: boolean
+}
+
+function readCaseInsensitiveHeader(req: Request, targetName: string): string {
+  const headers = req.headers || {}
+  const targetLower = targetName.toLowerCase()
+  const matchedKey = Object.keys(headers).find((key) => key.toLowerCase() === targetLower)
+  if (!matchedKey) return ''
+
+  const rawValue = headers[matchedKey]
+  if (Array.isArray(rawValue)) {
+    for (const entry of rawValue) {
+      const cleaned = sanitizeCredential(typeof entry === 'string' ? entry : '')
+      if (cleaned) return cleaned
+    }
+    return ''
+  }
+
+  return typeof rawValue === 'string' ? sanitizeCredential(rawValue) : ''
+}
+
+function extractIncomingWebhookToken(req: Request): {
+  token: string
+  headerSource: WebhookHeaderSource
+} {
+  const apiKeyToken = readCaseInsensitiveHeader(req, 'x-api-key')
+  if (apiKeyToken) {
+    return { token: apiKeyToken, headerSource: 'x-api-key' }
+  }
+
+  const shiprocketToken = readCaseInsensitiveHeader(req, 'x-shiprocket-token')
+  if (shiprocketToken) {
+    return { token: shiprocketToken, headerSource: 'x-shiprocket-token' }
+  }
+
+  const rawAuthorization = readCaseInsensitiveHeader(req, 'authorization')
+  if (rawAuthorization) {
+    const bearerStripped = sanitizeCredential(rawAuthorization.replace(/^Bearer\s+/i, ''))
+    if (bearerStripped) {
+      return { token: bearerStripped, headerSource: 'authorization' }
+    }
+  }
+
+  return { token: '', headerSource: 'none' }
+}
+
+/**
+ * Authenticates an incoming Shiprocket webhook and returns structured diagnostics
+ * without ever exposing secret token values.
+ */
+export function verifyShiprocketWebhookAuth(req: Request): WebhookAuthVerificationResult {
+  const configuredSecret = getShiprocketWebhookSecret()
+  const { token: incomingToken, headerSource } = extractIncomingWebhookToken(req)
+
+  if (!configuredSecret) {
+    console.error(
+      '[ShiprocketWebhook] CRITICAL: SHIPROCKET_WEBHOOK_TOKEN is not configured. Rejecting request.'
+    )
+    return {
+      authenticated: false,
+      reason: 'missing_server_token',
+      headerSource,
+      configuredTokenPresent: false,
+      headerPresent: Boolean(incomingToken),
+    }
+  }
+
+  if (!incomingToken) {
+    return {
+      authenticated: false,
+      reason: 'missing_incoming_token',
+      headerSource: 'none',
+      configuredTokenPresent: true,
+      headerPresent: false,
+    }
+  }
+
+  // Compare fixed-length SHA-256 digests so timingSafeEqual never leaks token length
+  const incomingDigest = crypto.createHash('sha256').update(incomingToken, 'utf8').digest()
+  const configuredDigest = crypto.createHash('sha256').update(configuredSecret, 'utf8').digest()
+  const isMatch = crypto.timingSafeEqual(incomingDigest, configuredDigest)
+
+  return {
+    authenticated: isMatch,
+    reason: isMatch ? 'authenticated' : 'token_mismatch',
+    headerSource,
+    configuredTokenPresent: true,
+    headerPresent: true,
+  }
+}
 
 /**
  * Validates the authenticity of an incoming Shiprocket webhook.
- * - Checks x-api-key or x-shiprocket-token header against SHIPROCKET_WEBHOOK_TOKEN.
- * - Uses timing-safe cryptographic comparison to prevent side-channel timing attacks.
- * - If no secret is configured on server, permits requests (with warning) for staging/dev.
+ * - Checks x-api-key (primary), x-shiprocket-token, or Authorization Bearer token
+ *   against SHIPROCKET_WEBHOOK_TOKEN.
+ * - Uses constant-time SHA-256 digest comparison.
+ * - Fails closed when SHIPROCKET_WEBHOOK_TOKEN is unset or header does not match.
  */
 export function verifyShiprocketWebhookHeader(req: Request): boolean {
-  const configuredSecret = getShiprocketWebhookSecret()
-  if (!configuredSecret) {
-    if (process.env.NODE_ENV === 'production') {
-      console.error('[ShiprocketWebhook] CRITICAL: Webhook secret token is not configured in production. Rejecting request.')
-      return false
-    }
-    return true // Unconfigured secret mode for development/staging only
+  return verifyShiprocketWebhookAuth(req).authenticated
+}
+
+function rejectUnauthenticatedWebhook(res: Response, auth: WebhookAuthVerificationResult): void {
+  console.warn(
+    `[ShiprocketWebhook] Rejected unauthenticated webhook request (reason=${auth.reason}, header=${auth.headerSource}, configuredTokenPresent=${auth.configuredTokenPresent}, headerPresent=${auth.headerPresent}).`
+  )
+  res.status(401).json({ success: false, message: 'Unauthorized: Invalid webhook secret token.' })
+}
+
+/**
+ * Express middleware enforcing Shiprocket webhook token authentication on public webhook routes
+ * without requiring normal user JWT authentication.
+ */
+export const requireShiprocketWebhookAuth = (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): void => {
+  const auth = verifyShiprocketWebhookAuth(req)
+  if (!auth.authenticated) {
+    rejectUnauthenticatedWebhook(res, auth)
+    return
   }
 
-  const incomingToken =
-    (req.headers['x-api-key'] as string | undefined) ||
-    (req.headers['x-shiprocket-token'] as string | undefined) ||
-    (req.headers['authorization'] as string | undefined)?.replace(/^Bearer\s+/i, '')
-
-  if (!incomingToken) {
-    return false
+  if (res.locals) {
+    res.locals.shiprocketWebhookVerified = true
   }
-
-  const bufIncoming = Buffer.from(incomingToken.trim())
-  const bufConfigured = Buffer.from(configuredSecret.trim())
-
-  if (bufIncoming.length !== bufConfigured.length) {
-    return false
-  }
-
-  return crypto.timingSafeEqual(bufIncoming, bufConfigured)
+  next()
 }
 
 /**
@@ -121,36 +229,43 @@ export function mapShiprocketStatusToKalaStatus(
  */
 export const handleShiprocketWebhook = async (req: Request, res: Response): Promise<void> => {
   try {
-    // 1. Authenticate webhook request
-    if (!verifyShiprocketWebhookHeader(req)) {
-      console.warn('[ShiprocketWebhook] Rejected unauthenticated webhook request.')
-      res.status(401).json({ success: false, message: 'Unauthorized: Invalid webhook secret token.' })
-      return
+    // 1. Authenticate webhook request (unless already verified by requireShiprocketWebhookAuth middleware)
+    if (!res.locals?.shiprocketWebhookVerified) {
+      const auth = verifyShiprocketWebhookAuth(req)
+      if (!auth.authenticated) {
+        rejectUnauthenticatedWebhook(res, auth)
+        return
+      }
     }
 
     const payload = req.body || {}
     const rawAwb = payload.awb || payload.awb_code || payload.tracking_number
     const rawShipmentId = payload.shipment_id
     const rawOrderId = payload.order_id
+    const rawSrOrderId = payload.sr_order_id
     const srStatus = payload.current_status || payload.status
     const statusCode = payload.current_status_id || payload.status_id
     const currentLocation = payload.current_location || payload.location
+    const courierName = payload.courier_name
     const scans = payload.scans || []
 
-    if (!rawAwb && !rawShipmentId && !rawOrderId) {
-      res.status(400).json({ success: false, message: 'Invalid payload: Missing awb, shipment_id, or order_id.' })
+    if (!rawAwb && !rawShipmentId && !rawOrderId && !rawSrOrderId) {
+      res.status(400).json({ success: false, message: 'Invalid payload: Missing awb, shipment_id, order_id, or sr_order_id.' })
       return
     }
 
     const cleanAwb = rawAwb ? String(rawAwb).trim() : ''
 
-    // 2. Locate KALA order by awbCode, shipmentId, or orderId
+    // 2. Locate KALA order by awbCode, shipmentId, sr_order_id, or orderId
     const queryConditions: any[] = []
     if (cleanAwb) {
       queryConditions.push({ 'shiprocketOrder.awbCode': cleanAwb })
     }
     if (rawShipmentId) {
       queryConditions.push({ 'shiprocketOrder.shipmentId': rawShipmentId })
+    }
+    if (rawSrOrderId) {
+      queryConditions.push({ 'shiprocketOrder.orderId': rawSrOrderId })
     }
     if (rawOrderId) {
       queryConditions.push({ 'shiprocketOrder.orderId': rawOrderId })
@@ -198,6 +313,9 @@ export const handleShiprocketWebhook = async (req: Request, res: Response): Prom
 
     order.shiprocketOrder.currentTrackingStatus = srStatus
     order.shiprocketOrder.lastTrackingSyncAt = new Date()
+    if (courierName && typeof courierName === 'string' && courierName.trim()) {
+      order.shiprocketOrder.courierName = courierName.trim()
+    }
 
     if (cleanAwb && !order.shiprocketOrder.awbCode) {
       order.shiprocketOrder.awbCode = cleanAwb
