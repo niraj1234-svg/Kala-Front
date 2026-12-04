@@ -558,3 +558,214 @@ export async function trackShipmentByAwb(
     }
   }
 }
+
+export interface ShiprocketCancelResult {
+  success: boolean
+  message: string
+  statusCode?: number
+}
+
+export interface ShiprocketPickupAddress {
+  id: number | string
+  pickupLocation: string
+  address: string
+  city: string
+  state: string
+  pinCode: string
+  phone?: string
+  status?: number
+}
+
+export interface ShiprocketPickupLocationsResult {
+  success: boolean
+  locations: ShiprocketPickupAddress[]
+  message: string
+}
+
+export interface ShiprocketDiscrepancyResult {
+  success: boolean
+  data: any[]
+  upperFoldText?: string
+  lowerFoldText?: string
+  message: string
+}
+
+/**
+ * Cancels one or more unshipped orders in Shiprocket.
+ *
+ * Endpoint: POST /orders/cancel
+ */
+export async function cancelShiprocketOrder(
+  orderIds: (number | string)[],
+  options: ShiprocketApiOptions = {}
+): Promise<ShiprocketCancelResult> {
+  const cleanIds = orderIds
+    .map((id) => (typeof id === 'string' ? id.trim() : id))
+    .filter((id) => id !== '' && id !== null && id !== undefined)
+
+  if (cleanIds.length === 0) {
+    return {
+      success: false,
+      message: 'No Shiprocket order ID provided for cancellation.',
+    }
+  }
+
+  try {
+    const { status, data } = await shiprocketFetch(
+      '/orders/cancel',
+      {
+        method: 'POST',
+        body: JSON.stringify({ ids: cleanIds }),
+      },
+      options
+    )
+
+    if (status >= 200 && status < 300) {
+      return {
+        success: true,
+        statusCode: status,
+        message: data?.message || 'Shiprocket order cancelled successfully.',
+      }
+    }
+
+    return {
+      success: false,
+      statusCode: status,
+      message: data?.message || `Shiprocket order cancellation failed with HTTP ${status}.`,
+    }
+  } catch (err: any) {
+    return {
+      success: false,
+      message: err?.message || 'Error communicating with Shiprocket order cancel API.',
+    }
+  }
+}
+
+/**
+ * Retrieves the list of pickup addresses configured for the Shiprocket seller account.
+ *
+ * Endpoint: GET /settings/company/pickup
+ */
+export async function fetchShiprocketPickupLocations(
+  options: ShiprocketApiOptions = {}
+): Promise<ShiprocketPickupLocationsResult> {
+  try {
+    const { status, data } = await shiprocketFetch(
+      '/settings/company/pickup',
+      { method: 'GET' },
+      options
+    )
+
+    const rawAddresses = data?.data?.shipping_address
+    if (status === 200 && Array.isArray(rawAddresses)) {
+      const locations: ShiprocketPickupAddress[] = rawAddresses.map((addr: any) => ({
+        id: addr.id,
+        pickupLocation: String(addr.pickup_location || ''),
+        address: String(addr.address || ''),
+        city: String(addr.city || ''),
+        state: String(addr.state || ''),
+        pinCode: String(addr.pin_code || ''),
+        phone: addr.phone ? String(addr.phone) : undefined,
+        status: typeof addr.status === 'number' ? addr.status : undefined,
+      }))
+
+      return {
+        success: true,
+        locations,
+        message: 'Pickup addresses retrieved successfully.',
+      }
+    }
+
+    return {
+      success: false,
+      locations: [],
+      message: data?.message || `Pickup locations lookup failed with HTTP ${status}.`,
+    }
+  } catch (err: any) {
+    return {
+      success: false,
+      locations: [],
+      message: err?.message || 'Error retrieving Shiprocket pickup addresses.',
+    }
+  }
+}
+
+/**
+ * Retrieves weight discrepancy records associated with the Shiprocket account.
+ *
+ * Endpoint: GET /billing/discrepancy
+ */
+export async function fetchShiprocketBillingDiscrepancy(
+  options: ShiprocketApiOptions = {}
+): Promise<ShiprocketDiscrepancyResult> {
+  try {
+    const { status, data } = await shiprocketFetch(
+      '/billing/discrepancy',
+      { method: 'GET' },
+      options
+    )
+
+    if (status === 200 && data) {
+      return {
+        success: true,
+        data: Array.isArray(data.data) ? data.data : [],
+        upperFoldText: data.upper_fold_text,
+        lowerFoldText: data.lower_fild_text || data.lower_fold_text,
+        message: 'Discrepancy data retrieved successfully.',
+      }
+    }
+
+    return {
+      success: false,
+      data: [],
+      message: data?.message || `Discrepancy lookup failed with HTTP ${status}.`,
+    }
+  } catch (err: any) {
+    return {
+      success: false,
+      data: [],
+      message: err?.message || 'Error retrieving Shiprocket discrepancy data.',
+    }
+  }
+}
+
+/**
+ * Checks status response for a bulk import job.
+ *
+ * Endpoint: GET /errors/{import_id}/check
+ */
+export async function checkShiprocketImportErrors(
+  importId: string | number,
+  options: ShiprocketApiOptions = {}
+): Promise<{ success: boolean; data?: any; message: string }> {
+  const cleanId = String(importId || '').trim()
+  if (!cleanId) {
+    return { success: false, message: 'Import ID is required.' }
+  }
+
+  try {
+    const { status, data } = await shiprocketFetch(
+      `/errors/${encodeURIComponent(cleanId)}/check`,
+      { method: 'GET' },
+      options
+    )
+
+    if (status === 200 && data) {
+      return {
+        success: true,
+        data: data.data,
+        message: data?.data?.message || 'Import check completed.',
+      }
+    }
+
+    return {
+      success: false,
+      message: data?.message || `Import status check failed with HTTP ${status}.`,
+    }
+  } catch (err: any) {
+    return {
+      success: false,
+      message: err?.message || 'Error checking Shiprocket import errors.',
+    }
+  }
+}

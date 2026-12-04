@@ -11,6 +11,7 @@ import { AuthenticatedUser } from '../middleware/authMiddleware'
 import { sendOrderPlacedAlert } from '../services/notificationService'
 import { isValidPincode } from '../services/shiprocketServiceabilityService'
 import { normalizeProductWeightKg } from '../services/shipmentAutomationService'
+import { cancelShiprocketOrder } from '../services/shiprocketShipmentService'
 import mongoose from 'mongoose'
 
 /**
@@ -743,7 +744,7 @@ export const createOrder = async (req: Request, res: Response): Promise<void> =>
     for (const item of verifiedItems) {
       const dbP = productMap.get(item.productId)
       if (dbP && typeof dbP.stock === 'number') {
-        const updatedP = await Product.findOneAndUpdate(
+        let updatedP = await Product.findOneAndUpdate(
           { _id: dbP._id, stock: { $gte: item.quantity } },
           {
             $inc: { stock: -item.quantity },
@@ -753,6 +754,26 @@ export const createOrder = async (req: Request, res: Response): Promise<void> =>
           },
           { new: true }
         )
+
+        // Handle legacy products where stock field is not yet initialized in MongoDB document
+        if (!updatedP) {
+          const rawDoc = await Product.findById(dbP._id).lean()
+          if (rawDoc && (rawDoc.stock === undefined || rawDoc.stock === null)) {
+            const initialStock = 50 // Standard catalog default
+            if (initialStock >= item.quantity) {
+              updatedP = await Product.findOneAndUpdate(
+                { _id: dbP._id, $or: [{ stock: { $exists: false } }, { stock: null }] },
+                {
+                  $set: {
+                    stock: initialStock - item.quantity,
+                    status: initialStock - item.quantity <= 0 ? 'OUT_OF_STOCK' : (rawDoc.status || 'ACTIVE'),
+                  },
+                },
+                { new: true }
+              )
+            }
+          }
+        }
 
         if (!updatedP) {
           // Roll back previous decrements
@@ -1071,6 +1092,23 @@ export const cancelMyOrder = async (req: Request, res: Response): Promise<void> 
       note: reason ? `Cancelled by customer: ${reason}` : 'Cancelled by customer',
       changedBy: auth.user.email,
     })
+
+    // Sync cancellation with Shiprocket if a shipment order ID exists (best-effort, non-blocking)
+    if (order.shiprocketOrder?.orderId && order.shiprocketOrder.status !== 'cancelled') {
+      try {
+        const cancelRes = await cancelShiprocketOrder([order.shiprocketOrder.orderId])
+        if (cancelRes.success) {
+          order.shiprocketOrder.status = 'cancelled'
+          order.shiprocketOrder.updatedAt = new Date()
+        } else {
+          order.shiprocketOrder.lastError = cancelRes.message
+          order.shiprocketOrder.updatedAt = new Date()
+        }
+      } catch (shipCancelErr: any) {
+        console.warn('[OrderController] Non-blocking Shiprocket cancel warning:', shipCancelErr?.message)
+      }
+    }
+
     await order.save()
 
     // Restore inventory stock atomically for each item

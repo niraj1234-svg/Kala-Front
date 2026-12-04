@@ -6,6 +6,19 @@ export interface IProductVariant {
   image: string
 }
 
+export interface IQikinkMapping {
+  productId: string
+  variantId: string
+  size?: string
+  color?: string
+  qikinkSku: string
+  printTypeId?: number // Numeric identifier required by Qikink API (1 = Plain Product)
+  searchFromMyProducts: number // 0: Qikink Catalog Base SKU (SKU Descriptions), 1: Merchant My Products
+  providerCost?: number
+  status: 'active' | 'inactive'
+  updatedAt: Date
+}
+
 export interface IProduct extends Document {
   id: string
   name: string
@@ -48,6 +61,7 @@ export interface IProduct extends Document {
   }[]
   subcategory?: string
   shippingInfo?: string
+  qikinkMappings?: IQikinkMapping[]
   createdAt: Date
   updatedAt: Date
 }
@@ -200,6 +214,24 @@ const ProductSchema = new Schema<IProduct>(
         image: { type: String, trim: true },
       },
     ],
+    qikinkMappings: {
+      type: [
+        {
+          productId: { type: String, required: true, trim: true },
+          variantId: { type: String, required: true, trim: true },
+          size: { type: String, trim: true, default: '' },
+          color: { type: String, trim: true, default: '' },
+          qikinkSku: { type: String, trim: true, default: '' },
+          printTypeId: { type: Number, min: 1 },
+          searchFromMyProducts: { type: Number, enum: [0, 1], default: 1 },
+          providerCost: { type: Number, min: 0 },
+          status: { type: String, enum: ['active', 'inactive'], default: 'active' },
+          updatedAt: { type: Date, default: Date.now },
+        },
+      ],
+      select: false,
+      default: [],
+    },
   },
   {
     timestamps: true,

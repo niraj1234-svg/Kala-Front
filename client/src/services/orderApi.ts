@@ -1,5 +1,10 @@
 import { getAuthToken } from './authApi'
 import { API_BASE_URL } from '../config/api'
+import type {
+  DesignLayersByView,
+  SerializedDesignLayersByView,
+  StoredPreviewsByView,
+} from '../types/customApparelStudio'
 
 export interface CustomArtworkCoordinates {
   x?: number
@@ -11,6 +16,11 @@ export interface CustomArtworkCoordinates {
 }
 
 export interface CustomDesignDetails {
+  schemaVersion?: number
+  designId?: string
+  layers?: SerializedDesignLayersByView | DesignLayersByView
+  previewAssets?: StoredPreviewsByView
+  productionReady?: boolean
   frontText?: string
   backText?: string
   frontPosition?: { x: number; y: number }
@@ -29,8 +39,24 @@ export interface CustomDesignDetails {
   position?: 'front' | 'back' | 'left' | 'right' | string
   artworkUrl?: string
   previewUrl?: string
+  frontPreviewUrl?: string
+  backPreviewUrl?: string
+  frontArtworkUrl?: string
+  backArtworkUrl?: string
   requirementDetails?: string
   artwork?: CustomArtworkCoordinates
+  frontArtwork?: {
+    x?: number
+    y?: number
+    scale?: number
+    fileName?: string
+  }
+  backArtwork?: {
+    x?: number
+    y?: number
+    scale?: number
+    fileName?: string
+  }
 }
 
 export interface OrderItemInput {
@@ -106,10 +132,52 @@ export interface OrderTracking {
   updatedAt?: string
 }
 
+export interface BackendShiprocketTrackingScan {
+  date: string
+  status: string
+  activity: string
+  location: string
+  srStatus?: string
+}
+
+export interface BackendShiprocketOrder {
+  orderId?: number | string
+  shipmentId?: number | string
+  status?: string
+  statusCode?: number
+  channelOrderId?: string
+  courierId?: number
+  courierName?: string
+  awbCode?: string
+  awbAssignedAt?: string
+  labelUrl?: string
+  labelGeneratedAt?: string
+  invoiceUrl?: string
+  invoiceGeneratedAt?: string
+  pickupTokenNumber?: string
+  pickupScheduledDate?: string
+  pickupStatus?: string
+  pickupGeneratedAt?: string
+  routingError?: string
+  lastError?: string
+  trackingUrl?: string
+  currentTrackingStatus?: string
+  trackingScans?: BackendShiprocketTrackingScan[]
+  lastTrackingSyncAt?: string
+  dimensions?: {
+    length: number
+    breadth: number
+    height: number
+  }
+  weightKg?: number
+  pickupLocation?: string
+}
+
 export interface OrderStatusHistoryItem {
   status: string
   changedAt: string
   note?: string
+  changedBy?: string
 }
 
 export interface BackendOrder {
@@ -155,6 +223,7 @@ export interface BackendOrder {
   }
   status: string
   tracking?: OrderTracking
+  shiprocketOrder?: BackendShiprocketOrder
   statusHistory?: OrderStatusHistoryItem[]
   createdAt: string
   updatedAt?: string

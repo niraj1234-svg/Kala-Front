@@ -1,0 +1,348 @@
+import "/src/components/BulkApparelBuilder/types.ts";
+export const DEFAULT_EMBLEM_URL = "/mockups/kala-brand-emblem.svg";
+export const APPAREL_CONFIGS = {
+	tshirt: {
+		id: "tshirt",
+		name: "T-SHIRTS",
+		startingPrice: 170,
+		startingPriceLabel: "From ₹170",
+		features: [
+			"Lightweight and comfortable 220 GSM cotton",
+			"High-definition screen & DTF print available",
+			"Suitable for events, campaigns and teams"
+		],
+		icon: "/mockups/tshirt-black-front.png",
+		mockups: {
+			black: {
+				front: "/mockups/tshirt-black-front.png",
+				back: "/mockups/tshirt-black-back.png"
+			},
+			white: {
+				front: "/mockups/tshirt-white-front.png",
+				back: "/mockups/tshirt-white-back.png"
+			}
+		},
+		printableBounds: {
+			front: {
+				minX: 30,
+				maxX: 70,
+				minY: 28,
+				maxY: 66
+			},
+			back: {
+				minX: 30,
+				maxX: 70,
+				minY: 24,
+				maxY: 66
+			}
+		}
+	},
+	hoodie: {
+		id: "hoodie",
+		name: "HOODIES",
+		startingPrice: 680,
+		startingPriceLabel: "From ₹680",
+		features: [
+			"Premium 380 GSM heavyweight fleece fabric",
+			"Double-layered hood with kangaroo pocket",
+			"Suitable for teams, college groups and winter merch"
+		],
+		icon: "/mockups/hoodie-black-front.png",
+		mockups: {
+			black: {
+				front: "/mockups/hoodie-black-front.png",
+				back: "/mockups/hoodie-black-back.png"
+			},
+			white: {
+				front: "/mockups/hoodie-white-front.png",
+				back: "/mockups/hoodie-white-back.png"
+			}
+		},
+		printableBounds: {
+			front: {
+				minX: 33,
+				maxX: 67,
+				minY: 32,
+				maxY: 58
+			},
+			back: {
+				minX: 30,
+				maxX: 70,
+				minY: 26,
+				maxY: 66
+			}
+		}
+	},
+	jersey: {
+		id: "jersey",
+		name: "JERSEYS",
+		startingPrice: 350,
+		startingPriceLabel: "From ₹350",
+		features: [
+			"Moisture-wicking dry-fit athletic polyester",
+			"Custom name, number and sponsor branding",
+			"Full sublimation printing for sports teams and gaming clans"
+		],
+		icon: "/mockups/jersey-black-front.png",
+		mockups: {
+			black: {
+				front: "/mockups/jersey-black-front.png",
+				back: "/mockups/jersey-black-back.png"
+			},
+			white: {
+				front: "/mockups/jersey-white-front.png",
+				back: "/mockups/jersey-white-back.png"
+			}
+		},
+		printableBounds: {
+			front: {
+				minX: 30,
+				maxX: 70,
+				minY: 28,
+				maxY: 68
+			},
+			back: {
+				minX: 30,
+				maxX: 70,
+				minY: 22,
+				maxY: 68
+			}
+		}
+	},
+	polo: {
+		id: "polo",
+		name: "POLOS",
+		startingPrice: 370,
+		startingPriceLabel: "From ₹370",
+		features: [
+			"Refined collar with 2-button placket in 180–240 GSM cotton & matty",
+			"Durable screen print & high-density chest embroidery",
+			"Ideal for corporate uniforms, clubs and college merchandise"
+		],
+		icon: "/mockups/polo-black-front.png",
+		mockups: {
+			black: {
+				front: "/mockups/polo-black-front.png",
+				back: "/mockups/polo-black-back.png"
+			},
+			white: {
+				front: "/mockups/polo-white-front.png",
+				back: "/mockups/polo-white-back.png"
+			}
+		},
+		printableBounds: {
+			front: {
+				minX: 30,
+				maxX: 70,
+				minY: 35,
+				maxY: 68
+			},
+			back: {
+				minX: 30,
+				maxX: 70,
+				minY: 26,
+				maxY: 66
+			}
+		}
+	}
+};
+export const POLO_PRODUCTS = [
+	{
+		id: "regular-jmp",
+		name: "Regular JMP Polo",
+		startingPrice: 370,
+		startingPriceLabel: "Starting From: ₹370 (Incl. Print)",
+		personalPrice: 499,
+		description: "Refined, substantial feel for premium uniforms and branded apparel.",
+		specifications: ["Branded", "Comfortable"],
+		gsm: "180 GSM",
+		mockups: {
+			black: {
+				front: "/custom-apparel/polos/regular-jmp-black-front.png",
+				back: "/custom-apparel/polos/regular-jmp-black-back.png"
+			},
+			white: {
+				front: "/custom-apparel/polos/regular-jmp-white-front.png",
+				back: "/custom-apparel/polos/regular-jmp-white-back.png"
+			}
+		}
+	},
+	{
+		id: "sap-matty",
+		name: "Sap Matty Polo",
+		startingPrice: 400,
+		startingPriceLabel: "Starting From: ₹400 (Incl. Print)",
+		personalPrice: 549,
+		description: "Premium comfort for corporate events, team uniforms, clubs and branded merchandise.",
+		specifications: ["Premium Comfort", "Long Life"],
+		gsm: "220 GSM",
+		mockups: {
+			black: {
+				front: "/custom-apparel/polos/sap-matty-black-front.png",
+				back: "/custom-apparel/polos/sap-matty-black-back.png"
+			},
+			white: {
+				front: "/custom-apparel/polos/sap-matty-white-front.png",
+				back: "/custom-apparel/polos/sap-matty-white-back.png"
+			}
+		}
+	},
+	{
+		id: "cotton-matty",
+		name: "Cotton Matty Polo",
+		startingPrice: 450,
+		startingPriceLabel: "Starting From: ₹450 (Incl. Print)",
+		personalPrice: 599,
+		description: "Premium cotton polo with a soft feel and structured finish for everyday premium wear, uniforms and events.",
+		specifications: ["Soft Finish", "Very Comfortable"],
+		gsm: "240 GSM",
+		mockups: {
+			black: {
+				front: "/custom-apparel/polos/cotton-matty-black-front.png",
+				back: "/custom-apparel/polos/cotton-matty-black-back.png"
+			},
+			white: {
+				front: "/custom-apparel/polos/cotton-matty-white-front.png",
+				back: "/custom-apparel/polos/cotton-matty-white-back.png"
+			}
+		}
+	},
+	{
+		id: "mfl-cotton",
+		name: "MFL Cotton Polo",
+		startingPrice: 480,
+		startingPriceLabel: "Starting From: ₹480 (Incl. Print)",
+		personalPrice: 649,
+		description: "Premium MFL cotton for all-day comfort, durability and a luxuriously soft feel.",
+		specifications: [
+			"Premium",
+			"Comfortable",
+			"Durable"
+		],
+		gsm: "230 GSM",
+		mockups: {
+			black: {
+				front: "/custom-apparel/polos/mfl-cotton-black-front.png",
+				back: "/custom-apparel/polos/mfl-cotton-black-back.png"
+			},
+			white: {
+				front: "/custom-apparel/polos/mfl-cotton-white-front.png",
+				back: "/custom-apparel/polos/mfl-cotton-white-back.png"
+			}
+		}
+	}
+];
+export const TSHIRT_PRODUCTS = [
+	{
+		id: "promotion-campaign",
+		name: "Promotion Campaign T-Shirt",
+		startingPrice: 170,
+		startingPriceLabel: "Starting From: ₹170 (Incl. Print)",
+		personalPrice: 349,
+		description: "Lightweight and budget friendly T-shirt designed for promotional campaigns, events and bulk distribution.",
+		specifications: ["Lightweight Fabric"],
+		gsm: "90 GSM",
+		mockups: {
+			black: {
+				front: "/custom-apparel/tshirts/promotion-campaign/promotion-campaign-black-front.png",
+				back: "/custom-apparel/tshirts/promotion-campaign/promotion-campaign-black-back.png"
+			},
+			white: {
+				front: "/custom-apparel/tshirts/promotion-campaign/promotion-campaign-white-front.png",
+				back: "/custom-apparel/tshirts/promotion-campaign/promotion-campaign-white-back.png"
+			}
+		}
+	},
+	{
+		id: "regular-fit",
+		name: "Regular Fit T-Shirt",
+		startingPrice: 215,
+		startingPriceLabel: "Starting From: ₹215 (Incl. Print)",
+		personalPrice: 399,
+		description: "Comfortable everyday T-shirt suitable for simple custom prints, college groups and casual wear.",
+		specifications: ["Lightweight Fabric", "Regular Fit"],
+		gsm: "120 GSM",
+		mockups: {
+			black: {
+				front: "/custom-apparel/tshirts/regular-fit/regular-fit-black-front.png",
+				back: "/custom-apparel/tshirts/regular-fit/regular-fit-black-back.png"
+			},
+			white: {
+				front: "/custom-apparel/tshirts/regular-fit/regular-fit-white-front.png",
+				back: "/custom-apparel/tshirts/regular-fit/regular-fit-white-back.png"
+			}
+		}
+	},
+	{
+		id: "basic-collar",
+		name: "Basic Collar T-Shirt",
+		startingPrice: 290,
+		startingPriceLabel: "Starting From: ₹290 (Incl. Print)",
+		personalPrice: 499,
+		description: "A practical collar T-shirt for small business branding, events and affordable merchandise.",
+		specifications: ["Lightweight Fabric", "Collared"],
+		gsm: "140 GSM",
+		mockups: {
+			black: {
+				front: "/custom-apparel/tshirts/basic-collar/basic-collar-black-front.png",
+				back: "/custom-apparel/tshirts/basic-collar/basic-collar-black-back.png"
+			},
+			white: {
+				front: "/custom-apparel/tshirts/basic-collar/basic-collar-white-front.png",
+				back: "/custom-apparel/tshirts/basic-collar/basic-collar-white-back.png"
+			}
+		}
+	},
+	{
+		id: "dot-net",
+		name: "Dot Net T-Shirt",
+		startingPrice: 260,
+		startingPriceLabel: "Starting From: ₹260 (Incl. Print)",
+		personalPrice: 449,
+		description: "Lightweight, breathable and durable fabric with a smooth finish ideal for college clubs, events and custom designs.",
+		specifications: ["Breathable", "Durable"],
+		gsm: "160 GSM",
+		mockups: {
+			black: {
+				front: "/custom-apparel/tshirts/dot-net/dot-net-black-front.png",
+				back: "/custom-apparel/tshirts/dot-net/dot-net-black-back.png"
+			},
+			white: {
+				front: "/custom-apparel/tshirts/dot-net/dot-net-white-front.png",
+				back: "/custom-apparel/tshirts/dot-net/dot-net-white-back.png"
+			}
+		}
+	},
+	{
+		id: "dot-net-polo",
+		name: "Dot Net Polo T-Shirt",
+		startingPrice: 270,
+		startingPriceLabel: "Starting From: ₹270 (Incl. Print)",
+		personalPrice: 479,
+		description: "Comfortable and performance-oriented apparel suitable for sports teams, events and active wear.",
+		specifications: [
+			"Soft Feel",
+			"Durable",
+			"Flexible"
+		],
+		gsm: "130–140 GSM",
+		mockups: {
+			black: {
+				front: "/custom-apparel/tshirts/dot-net-polo/dot-net-polo-black-front.png",
+				back: "/custom-apparel/tshirts/dot-net-polo/dot-net-polo-black-back.png"
+			},
+			white: {
+				front: "/custom-apparel/tshirts/dot-net-polo/dot-net-polo-white-front.png",
+				back: "/custom-apparel/tshirts/dot-net-polo/dot-net-polo-white-back.png"
+			}
+		}
+	}
+];
+export const APPAREL_LIST = [
+	APPAREL_CONFIGS.tshirt,
+	APPAREL_CONFIGS.hoodie,
+	APPAREL_CONFIGS.jersey,
+	APPAREL_CONFIGS.polo
+];
+
+//# sourceMappingURL=data:application/json;base64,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UCxNQUFNO0dBQ1I7R0FDQSxPQUFPO0lBQ0wsT0FBTztJQUNQLE1BQU07R0FDUjtFQUNGO0NBQ0Y7Q0FDQTtFQUNFLElBQUk7RUFDSixNQUFNO0VBQ04sZUFBZTtFQUNmLG9CQUFvQjtFQUNwQixlQUFlO0VBQ2YsYUFBYTtFQUNiLGdCQUFnQixDQUFDLGNBQWMsU0FBUztFQUN4QyxLQUFLO0VBQ0wsU0FBUztHQUNQLE9BQU87SUFDTCxPQUFPO0lBQ1AsTUFBTTtHQUNSO0dBQ0EsT0FBTztJQUNMLE9BQU87SUFDUCxNQUFNO0dBQ1I7RUFDRjtDQUNGO0NBQ0E7RUFDRSxJQUFJO0VBQ0osTUFBTTtFQUNOLGVBQWU7RUFDZixvQkFBb0I7RUFDcEIsZUFBZTtFQUNmLGFBQWE7RUFDYixnQkFBZ0I7R0FBQztHQUFhO0dBQVc7RUFBVTtFQUNuRCxLQUFLO0VBQ0wsU0FBUztHQUNQLE9BQU87SUFDTCxPQUFPO0lBQ1AsTUFBTTtHQUNSO0dBQ0EsT0FBTztJQUNMLE9BQU87SUFDUCxNQUFNO0dBQ1I7RUFDRjtDQUNGO0FBQ0Y7QUFFQSxPQUFPLE1BQU0sZUFBdUM7Q0FDbEQsZ0JBQWdCO0NBQ2hCLGdCQUFnQjtDQUNoQixnQkFBZ0I7Q0FDaEIsZ0JBQWdCO0FBQ2xCIiwibmFtZXMiOltdLCJzb3VyY2VzIjpbIm1vY2t1cEFzc2V0cy50cyJdLCJ2ZXJzaW9uIjozLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgeyB0eXBlIEFwcGFyZWxQcm9kdWN0Q29uZmlnLCB0eXBlIEFwcGFyZWxJZCB9IGZyb20gJy4vdHlwZXMnXHJcblxyXG5leHBvcnQgY29uc3QgREVGQVVMVF9FTUJMRU1fVVJMID0gJy9tb2NrdXBzL2thbGEtYnJhbmQtZW1ibGVtLnN2ZydcclxuXHJcbmV4cG9ydCBjb25zdCBBUFBBUkVMX0NPTkZJR1M6IFJlY29yZDxBcHBhcmVsSWQsIEFwcGFyZWxQcm9kdWN0Q29uZmlnPiA9IHtcclxuICB0c2hpcnQ6IHtcclxuICAgIGlkOiAndHNoaXJ0JyxcclxuICAgIG5hbWU6ICdULVNISVJUUycsXHJcbiAgICBzdGFydGluZ1ByaWNlOiAxNzAsXHJcbiAgICBzdGFydGluZ1ByaWNlTGFiZWw6ICdGcm9tIOKCuTE3MCcsXHJcbiAgICBmZWF0dXJlczogW1xyXG4gICAgICAnTGlnaHR3ZWlnaHQgYW5kIGNvbWZvcnRhYmxlIDIyMCBHU00gY290dG9uJyxcclxuICAgICAgJ0hpZ2gtZGVmaW5pdGlvbiBzY3JlZW4gJiBEVEYgcHJpbnQgYXZhaWxhYmxlJyxcclxuICAgICAgJ1N1aXRhYmxlIGZvciBldmVudHMsIGNhbXBhaWducyBhbmQgdGVhbXMnLFxyXG4gICAgXSxcclxuICAgIGljb246ICcvbW9ja3Vwcy90c2hpcnQtYmxhY2stZnJvbnQucG5nJyxcclxuICAgIG1vY2t1cHM6IHtcclxuICAgICAgYmxhY2s6IHtcclxuICAgICAgICBmcm9udDogJy9tb2NrdXBzL3RzaGlydC1ibGFjay1mcm9udC5wbmcnLFxyXG4gICAgICAgIGJhY2s6ICcvbW9ja3Vwcy90c2hpcnQtYmxhY2stYmFjay5wbmcnLFxyXG4gICAgICB9LFxyXG4gICAgICB3aGl0ZToge1xyXG4gICAgICAgIGZyb250OiAnL21vY2t1cHMvdHNoaXJ0LXdoaXRlLWZyb250LnBuZycsXHJcbiAgICAgICAgYmFjazogJy9tb2NrdXBzL3RzaGlydC13aGl0ZS1iYWNrLnBuZycsXHJcbiAgICAgIH0sXHJcbiAgICB9LFxyXG4gICAgcHJpbnRhYmxlQm91bmRzOiB7XHJcbiAgICAgIGZyb250OiB7IG1pblg6IDMwLCBtYXhYOiA3MCwgbWluWTogMjgsIG1heFk6IDY2IH0sXHJcbiAgICAgIGJhY2s6IHsgbWluWDogMzAsIG1heFg6IDcwLCBtaW5ZOiAyNCwgbWF4WTogNjYgfSxcclxuICAgIH0sXHJcbiAgfSxcclxuICBob29kaWU6IHtcclxuICAgIGlkOiAnaG9vZGllJyxcclxuICAgIG5hbWU6ICdIT09ESUVTJyxcclxuICAgIHN0YXJ0aW5nUHJpY2U6IDY4MCxcclxuICAgIHN0YXJ0aW5nUHJpY2VMYWJlbDogJ0Zyb20g4oK5NjgwJyxcclxuICAgIGZlYXR1cmVzOiBbXHJcbiAgICAgICdQcmVtaXVtIDM4MCBHU00gaGVhdnl3ZWlnaHQgZmxlZWNlIGZhYnJpYycsXHJcbiAgICAgICdEb3VibGUtbGF5ZXJlZCBob29kIHdpdGgga2FuZ2Fyb28gcG9ja2V0JyxcclxuICAgICAgJ1N1aXRhYmxlIGZvciB0ZWFtcywgY29sbGVnZSBncm91cHMgYW5kIHdpbnRlciBtZXJjaCcsXHJcbiAgICBdLFxyXG4gICAgaWNvbjogJy9tb2NrdXBzL2hvb2RpZS1ibGFjay1mcm9udC5wbmcnLFxyXG4gICAgbW9ja3Vwczoge1xyXG4gICAgICBibGFjazoge1xyXG4gICAgICAgIGZyb250OiAnL21vY2t1cHMvaG9vZGllLWJsYWNrLWZyb250LnBuZycsXHJcbiAgICAgICAgYmFjazogJy9tb2NrdXBzL2hvb2RpZS1ibGFjay1iYWNrLnBuZycsXHJcbiAgICAgIH0sXHJcbiAgICAgIHdoaXRlOiB7XHJcbiAgICAgICAgZnJvbnQ6ICcvbW9ja3Vwcy9ob29kaWUtd2hpdGUtZnJvbnQucG5nJyxcclxuICAgICAgICBiYWNrOiAnL21vY2t1cHMvaG9vZGllLXdoaXRlLWJhY2sucG5nJyxcclxuICAgICAgfSxcclxuICAgIH0sXHJcbiAgICBwcmludGFibGVCb3VuZHM6IHtcclxuICAgICAgZnJvbnQ6IHsgbWluWDogMzMsIG1heFg6IDY3LCBtaW5ZOiAzMiwgbWF4WTogNTggfSxcclxuICAgICAgYmFjazogeyBtaW5YOiAzMCwgbWF4WDogNzAsIG1pblk6IDI2LCBtYXhZOiA2NiB9LFxyXG4gICAgfSxcclxuICB9LFxyXG4gIGplcnNleToge1xyXG4gICAgaWQ6ICdqZXJzZXknLFxyXG4gICAgbmFtZTogJ0pFUlNFWVMnLFxyXG4gICAgc3RhcnRpbmdQcmljZTogMzUwLFxyXG4gICAgc3RhcnRpbmdQcmljZUxhYmVsOiAnRnJvbSDigrkzNTAnLFxyXG4gICAgZmVhdHVyZXM6IFtcclxuICAgICAgJ01vaXN0dXJlLXdpY2tpbmcgZHJ5LWZpdCBhdGhsZXRpYyBwb2x5ZXN0ZXInLFxyXG4gICAgICAnQ3VzdG9tIG5hbWUsIG51bWJlciBhbmQgc3BvbnNvciBicmFuZGluZycsXHJcbiAgICAgICdGdWxsIHN1YmxpbWF0aW9uIHByaW50aW5nIGZvciBzcG9ydHMgdGVhbXMgYW5kIGdhbWluZyBjbGFucycsXHJcbiAgICBdLFxyXG4gICAgaWNvbjogJy9tb2NrdXBzL2plcnNleS1ibGFjay1mcm9udC5wbmcnLFxyXG4gICAgbW9ja3Vwczoge1xyXG4gICAgICBibGFjazoge1xyXG4gICAgICAgIGZyb250OiAnL21vY2t1cHMvamVyc2V5LWJsYWNrLWZyb250LnBuZycsXHJcbiAgICAgICAgYmFjazogJy9tb2NrdXBzL2plcnNleS1ibGFjay1iYWNrLnBuZycsXHJcbiAgICAgIH0sXHJcbiAgICAgIHdoaXRlOiB7XHJcbiAgICAgICAgZnJvbnQ6ICcvbW9ja3Vwcy9qZXJzZXktd2hpdGUtZnJvbnQucG5nJyxcclxuICAgICAgICBiYWNrOiAnL21vY2t1cHMvamVyc2V5LXdoaXRlLWJhY2sucG5nJyxcclxuICAgICAgfSxcclxuICAgIH0sXHJcbiAgICBwcmludGFibGVCb3VuZHM6IHtcclxuICAgICAgZnJvbnQ6IHsgbWluWDogMzAsIG1heFg6IDcwLCBtaW5ZOiAyOCwgbWF4WTogNjggfSxcclxuICAgICAgYmFjazogeyBtaW5YOiAzMCwgbWF4WDogNzAsIG1pblk6IDIyLCBtYXhZOiA2OCB9LFxyXG4gICAgfSxcclxuICB9LFxyXG4gIHBvbG86IHtcclxuICAgIGlkOiAncG9sbycsXHJcbiAgICBuYW1lOiAnUE9MT1MnLFxyXG4gICAgc3RhcnRpbmdQcmljZTogMzcwLFxyXG4gICAgc3RhcnRpbmdQcmljZUxhYmVsOiAnRnJvbSDigrkzNzAnLFxyXG4gICAgZmVhdHVyZXM6IFtcclxuICAgICAgJ1JlZmluZWQgY29sbGFyIHdpdGggMi1idXR0b24gcGxhY2tldCBpbiAxODDigJMyNDAgR1NNIGNvdHRvbiAmIG1hdHR5JyxcclxuICAgICAgJ0R1cmFibGUgc2NyZWVuIHByaW50ICYgaGlnaC1kZW5zaXR5IGNoZXN0IGVtYnJvaWRlcnknLFxyXG4gICAgICAnSWRlYWwgZm9yIGNvcnBvcmF0ZSB1bmlmb3JtcywgY2x1YnMgYW5kIGNvbGxlZ2UgbWVyY2hhbmRpc2UnLFxyXG4gICAgXSxcclxuICAgIGljb246ICcvbW9ja3Vwcy9wb2xvLWJsYWNrLWZyb250LnBuZycsXHJcbiAgICBtb2NrdXBzOiB7XHJcbiAgICAgIGJsYWNrOiB7XHJcbiAgICAgICAgZnJvbnQ6ICcvbW9ja3Vwcy9wb2xvLWJsYWNrLWZyb250LnBuZycsXHJcbiAgICAgICAgYmFjazogJy9tb2NrdXBzL3BvbG8tYmxhY2stYmFjay5wbmcnLFxyXG4gICAgICB9LFxyXG4gICAgICB3aGl0ZToge1xyXG4gICAgICAgIGZyb250OiAnL21vY2t1cHMvcG9sby13aGl0ZS1mcm9udC5wbmcnLFxyXG4gICAgICAgIGJhY2s6ICcvbW9ja3Vwcy9wb2xvLXdoaXRlLWJhY2sucG5nJyxcclxuICAgICAgfSxcclxuICAgIH0sXHJcbiAgICBwcmludGFibGVCb3VuZHM6IHtcclxuICAgICAgZnJvbnQ6IHsgbWluWDogMzAsIG1heFg6IDcwLCBtaW5ZOiAzNSwgbWF4WTogNjggfSxcclxuICAgICAgYmFjazogeyBtaW5YOiAzMCwgbWF4WDogNzAsIG1pblk6IDI2LCBtYXhZOiA2NiB9LFxyXG4gICAgfSxcclxuICB9LFxyXG59XHJcblxyXG5leHBvcnQgY29uc3QgUE9MT19QUk9EVUNUUzogaW1wb3J0KCcuL3R5cGVzJykuUG9sb1Byb2R1Y3RPcHRpb25bXSA9IFtcclxuICB7XHJcbiAgICBpZDogJ3JlZ3VsYXItam1wJyxcclxuICAgIG5hbWU6ICdSZWd1bGFyIEpNUCBQb2xvJyxcclxuICAgIHN0YXJ0aW5nUHJpY2U6IDM3MCxcclxuICAgIHN0YXJ0aW5nUHJpY2VMYWJlbDogJ1N0YXJ0aW5nIEZyb206IOKCuTM3MCAoSW5jbC4gUHJpbnQpJyxcclxuICAgIHBlcnNvbmFsUHJpY2U6IDQ5OSxcclxuICAgIGRlc2NyaXB0aW9uOiAnUmVmaW5lZCwgc3Vic3RhbnRpYWwgZmVlbCBmb3IgcHJlbWl1bSB1bmlmb3JtcyBhbmQgYnJhbmRlZCBhcHBhcmVsLicsXHJcbiAgICBzcGVjaWZpY2F0aW9uczogWydCcmFuZGVkJywgJ0NvbWZvcnRhYmxlJ10sXHJcbiAgICBnc206ICcxODAgR1NNJyxcclxuICAgIG1vY2t1cHM6IHtcclxuICAgICAgYmxhY2s6IHtcclxuICAgICAgICBmcm9udDogJy9jdXN0b20tYXBwYXJlbC9wb2xvcy9yZWd1bGFyLWptcC1ibGFjay1mcm9udC5wbmcnLFxyXG4gICAgICAgIGJhY2s6ICcvY3VzdG9tLWFwcGFyZWwvcG9sb3MvcmVndWxhci1qbXAtYmxhY2stYmFjay5wbmcnLFxyXG4gICAgICB9LFxyXG4gICAgICB3aGl0ZToge1xyXG4gICAgICAgIGZyb250OiAnL2N1c3RvbS1hcHBhcmVsL3BvbG9zL3JlZ3VsYXItam1wLXdoaXRlLWZyb250LnBuZycsXHJcbiAgICAgICAgYmFjazogJy9jdXN0b20tYXBwYXJlbC9wb2xvcy9yZWd1bGFyLWptcC13aGl0ZS1iYWNrLnBuZycsXHJcbiAgICAgIH0sXHJcbiAgICB9LFxyXG4gIH0sXHJcbiAge1xyXG4gICAgaWQ6ICdzYXAtbWF0dHknLFxyXG4gICAgbmFtZTogJ1NhcCBNYXR0eSBQb2xvJyxcclxuICAgIHN0YXJ0aW5nUHJpY2U6IDQwMCxcclxuICAgIHN0YXJ0aW5nUHJpY2VMYWJlbDogJ1N0YXJ0aW5nIEZyb206IOKCuTQwMCAoSW5jbC4gUHJpbnQpJyxcclxuICAgIHBlcnNvbmFsUHJpY2U6IDU0OSxcclxuICAgIGRlc2NyaXB0aW9uOiAnUHJlbWl1bSBjb21mb3J0IGZvciBjb3Jwb3JhdGUgZXZlbnRzLCB0ZWFtIHVuaWZvcm1zLCBjbHVicyBhbmQgYnJhbmRlZCBtZXJjaGFuZGlzZS4nLFxyXG4gICAgc3BlY2lmaWNhdGlvbnM6IFsnUHJlbWl1bSBDb21mb3J0JywgJ0xvbmcgTGlmZSddLFxyXG4gICAgZ3NtOiAnMjIwIEdTTScsXHJcbiAgICBtb2NrdXBzOiB7XHJcbiAgICAgIGJsYWNrOiB7XHJcbiAgICAgICAgZnJvbnQ6ICcvY3VzdG9tLWFwcGFyZWwvcG9sb3Mvc2FwLW1hdHR5LWJsYWNrLWZyb250LnBuZycsXHJcbiAgICAgICAgYmFjazogJy9jdXN0b20tYXBwYXJlbC9wb2xvcy9zYXAtbWF0dHktYmxhY2stYmFjay5wbmcnLFxyXG4gICAgICB9LFxyXG4gICAgICB3aGl0ZToge1xyXG4gICAgICAgIGZyb250OiAnL2N1c3RvbS1hcHBhcmVsL3BvbG9zL3NhcC1tYXR0eS13aGl0ZS1mcm9udC5wbmcnLFxyXG4gICAgICAgIGJhY2s6ICcvY3VzdG9tLWFwcGFyZWwvcG9sb3Mvc2FwLW1hdHR5LXdoaXRlLWJhY2sucG5nJyxcclxuICAgICAgfSxcclxuICAgIH0sXHJcbiAgfSxcclxuICB7XHJcbiAgICBpZDogJ2NvdHRvbi1tYXR0eScsXHJcbiAgICBuYW1lOiAnQ290dG9uIE1hdHR5IFBvbG8nLFxyXG4gICAgc3RhcnRpbmdQcmljZTogNDUwLFxyXG4gICAgc3RhcnRpbmdQcmljZUxhYmVsOiAnU3RhcnRpbmcgRnJvbTog4oK5NDUwIChJbmNsLiBQcmludCknLFxyXG4gICAgcGVyc29uYWxQcmljZTogNTk5LFxyXG4gICAgZGVzY3JpcHRpb246ICdQcmVtaXVtIGNvdHRvbiBwb2xvIHdpdGggYSBzb2Z0IGZlZWwgYW5kIHN0cnVjdHVyZWQgZmluaXNoIGZvciBldmVyeWRheSBwcmVtaXVtIHdlYXIsIHVuaWZvcm1zIGFuZCBldmVudHMuJyxcclxuICAgIHNwZWNpZmljYXRpb25zOiBbJ1NvZnQgRmluaXNoJywgJ1ZlcnkgQ29tZm9ydGFibGUnXSxcclxuICAgIGdzbTogJzI0MCBHU00nLFxyXG4gICAgbW9ja3Vwczoge1xyXG4gICAgICBibGFjazoge1xyXG4gICAgICAgIGZyb250OiAnL2N1c3RvbS1hcHBhcmVsL3BvbG9zL2NvdHRvbi1tYXR0eS1ibGFjay1mcm9udC5wbmcnLFxyXG4gICAgICAgIGJhY2s6ICcvY3VzdG9tLWFwcGFyZWwvcG9sb3MvY290dG9uLW1hdHR5LWJsYWNrLWJhY2sucG5nJyxcclxuICAgICAgfSxcclxuICAgICAgd2hpdGU6IHtcclxuICAgICAgICBmcm9udDogJy9jdXN0b20tYXBwYXJlbC9wb2xvcy9jb3R0b24tbWF0dHktd2hpdGUtZnJvbnQucG5nJyxcclxuICAgICAgICBiYWNrOiAnL2N1c3RvbS1hcHBhcmVsL3BvbG9zL2NvdHRvbi1tYXR0eS13aGl0ZS1iYWNrLnBuZycsXHJcbiAgICAgIH0sXHJcbiAgICB9LFxyXG4gIH0sXHJcbiAge1xyXG4gICAgaWQ6ICdtZmwtY290dG9uJyxcclxuICAgIG5hbWU6ICdNRkwgQ290dG9uIFBvbG8nLFxyXG4gICAgc3RhcnRpbmdQcmljZTogNDgwLFxyXG4gICAgc3RhcnRpbmdQcmljZUxhYmVsOiAnU3RhcnRpbmcgRnJvbTog4oK5NDgwIChJbmNsLiBQcmludCknLFxyXG4gICAgcGVyc29uYWxQcmljZTogNjQ5LFxyXG4gICAgZGVzY3JpcHRpb246ICdQcmVtaXVtIE1GTCBjb3R0b24gZm9yIGFsbC1kYXkgY29tZm9ydCwgZHVyYWJpbGl0eSBhbmQgYSBsdXh1cmlvdXNseSBzb2Z0IGZlZWwuJyxcclxuICAgIHNwZWNpZmljYXRpb25zOiBbJ1ByZW1pdW0nLCAnQ29tZm9ydGFibGUnLCAnRHVyYWJsZSddLFxyXG4gICAgZ3NtOiAnMjMwIEdTTScsXHJcbiAgICBtb2NrdXBzOiB7XHJcbiAgICAgIGJsYWNrOiB7XHJcbiAgICAgICAgZnJvbnQ6ICcvY3VzdG9tLWFwcGFyZWwvcG9sb3MvbWZsLWNvdHRvbi1ibGFjay1mcm9udC5wbmcnLFxyXG4gICAgICAgIGJhY2s6ICcvY3VzdG9tLWFwcGFyZWwvcG9sb3MvbWZsLWNvdHRvbi1ibGFjay1iYWNrLnBuZycsXHJcbiAgICAgIH0sXHJcbiAgICAgIHdoaXRlOiB7XHJcbiAgICAgICAgZnJvbnQ6ICcvY3VzdG9tLWFwcGFyZWwvcG9sb3MvbWZsLWNvdHRvbi13aGl0ZS1mcm9udC5wbmcnLFxyXG4gICAgICAgIGJhY2s6ICcvY3VzdG9tLWFwcGFyZWwvcG9sb3MvbWZsLWNvdHRvbi13aGl0ZS1iYWNrLnBuZycsXHJcbiAgICAgIH0sXHJcbiAgICB9LFxyXG4gIH0sXHJcbl1cclxuXHJcbmV4cG9ydCBjb25zdCBUU0hJUlRfUFJPRFVDVFM6IGltcG9ydCgnLi90eXBlcycpLlRzaGlydFByb2R1Y3RPcHRpb25bXSA9IFtcclxuICB7XHJcbiAgICBpZDogJ3Byb21vdGlvbi1jYW1wYWlnbicsXHJcbiAgICBuYW1lOiAnUHJvbW90aW9uIENhbXBhaWduIFQtU2hpcnQnLFxyXG4gICAgc3RhcnRpbmdQcmljZTogMTcwLFxyXG4gICAgc3RhcnRpbmdQcmljZUxhYmVsOiAnU3RhcnRpbmcgRnJvbTog4oK5MTcwIChJbmNsLiBQcmludCknLFxyXG4gICAgcGVyc29uYWxQcmljZTogMzQ5LFxyXG4gICAgZGVzY3JpcHRpb246ICdMaWdodHdlaWdodCBhbmQgYnVkZ2V0IGZyaWVuZGx5IFQtc2hpcnQgZGVzaWduZWQgZm9yIHByb21vdGlvbmFsIGNhbXBhaWducywgZXZlbnRzIGFuZCBidWxrIGRpc3RyaWJ1dGlvbi4nLFxyXG4gICAgc3BlY2lmaWNhdGlvbnM6IFsnTGlnaHR3ZWlnaHQgRmFicmljJ10sXHJcbiAgICBnc206ICc5MCBHU00nLFxyXG4gICAgbW9ja3Vwczoge1xyXG4gICAgICBibGFjazoge1xyXG4gICAgICAgIGZyb250OiAnL2N1c3RvbS1hcHBhcmVsL3RzaGlydHMvcHJvbW90aW9uLWNhbXBhaWduL3Byb21vdGlvbi1jYW1wYWlnbi1ibGFjay1mcm9udC5wbmcnLFxyXG4gICAgICAgIGJhY2s6ICcvY3VzdG9tLWFwcGFyZWwvdHNoaXJ0cy9wcm9tb3Rpb24tY2FtcGFpZ24vcHJvbW90aW9uLWNhbXBhaWduLWJsYWNrLWJhY2sucG5nJyxcclxuICAgICAgfSxcclxuICAgICAgd2hpdGU6IHtcclxuICAgICAgICBmcm9udDogJy9jdXN0b20tYXBwYXJlbC90c2hpcnRzL3Byb21vdGlvbi1jYW1wYWlnbi9wcm9tb3Rpb24tY2FtcGFpZ24td2hpdGUtZnJvbnQucG5nJyxcclxuICAgICAgICBiYWNrOiAnL2N1c3RvbS1hcHBhcmVsL3RzaGlydHMvcHJvbW90aW9uLWNhbXBhaWduL3Byb21vdGlvbi1jYW1wYWlnbi13aGl0ZS1iYWNrLnBuZycsXHJcbiAgICAgIH0sXHJcbiAgICB9LFxyXG4gIH0sXHJcbiAge1xyXG4gICAgaWQ6ICdyZWd1bGFyLWZpdCcsXHJcbiAgICBuYW1lOiAnUmVndWxhciBGaXQgVC1TaGlydCcsXHJcbiAgICBzdGFydGluZ1ByaWNlOiAyMTUsXHJcbiAgICBzdGFydGluZ1ByaWNlTGFiZWw6ICdTdGFydGluZyBGcm9tOiDigrkyMTUgKEluY2wuIFByaW50KScsXHJcbiAgICBwZXJzb25hbFByaWNlOiAzOTksXHJcbiAgICBkZXNjcmlwdGlvbjogJ0NvbWZvcnRhYmxlIGV2ZXJ5ZGF5IFQtc2hpcnQgc3VpdGFibGUgZm9yIHNpbXBsZSBjdXN0b20gcHJpbnRzLCBjb2xsZWdlIGdyb3VwcyBhbmQgY2FzdWFsIHdlYXIuJyxcclxuICAgIHNwZWNpZmljYXRpb25zOiBbJ0xpZ2h0d2VpZ2h0IEZhYnJpYycsICdSZWd1bGFyIEZpdCddLFxyXG4gICAgZ3NtOiAnMTIwIEdTTScsXHJcbiAgICBtb2NrdXBzOiB7XHJcbiAgICAgIGJsYWNrOiB7XHJcbiAgICAgICAgZnJvbnQ6ICcvY3VzdG9tLWFwcGFyZWwvdHNoaXJ0cy9yZWd1bGFyLWZpdC9yZWd1bGFyLWZpdC1ibGFjay1mcm9udC5wbmcnLFxyXG4gICAgICAgIGJhY2s6ICcvY3VzdG9tLWFwcGFyZWwvdHNoaXJ0cy9yZWd1bGFyLWZpdC9yZWd1bGFyLWZpdC1ibGFjay1iYWNrLnBuZycsXHJcbiAgICAgIH0sXHJcbiAgICAgIHdoaXRlOiB7XHJcbiAgICAgICAgZnJvbnQ6ICcvY3VzdG9tLWFwcGFyZWwvdHNoaXJ0cy9yZWd1bGFyLWZpdC9yZWd1bGFyLWZpdC13aGl0ZS1mcm9udC5wbmcnLFxyXG4gICAgICAgIGJhY2s6ICcvY3VzdG9tLWFwcGFyZWwvdHNoaXJ0cy9yZWd1bGFyLWZpdC9yZWd1bGFyLWZpdC13aGl0ZS1iYWNrLnBuZycsXHJcbiAgICAgIH0sXHJcbiAgICB9LFxyXG4gIH0sXHJcbiAge1xyXG4gICAgaWQ6ICdiYXNpYy1jb2xsYXInLFxyXG4gICAgbmFtZTogJ0Jhc2ljIENvbGxhciBULVNoaXJ0JyxcclxuICAgIHN0YXJ0aW5nUHJpY2U6IDI5MCxcclxuICAgIHN0YXJ0aW5nUHJpY2VMYWJlbDogJ1N0YXJ0aW5nIEZyb206IOKCuTI5MCAoSW5jbC4gUHJpbnQpJyxcclxuICAgIHBlcnNvbmFsUHJpY2U6IDQ5OSxcclxuICAgIGRlc2NyaXB0aW9uOiAnQSBwcmFjdGljYWwgY29sbGFyIFQtc2hpcnQgZm9yIHNtYWxsIGJ1c2luZXNzIGJyYW5kaW5nLCBldmVudHMgYW5kIGFmZm9yZGFibGUgbWVyY2hhbmRpc2UuJyxcclxuICAgIHNwZWNpZmljYXRpb25zOiBbJ0xpZ2h0d2VpZ2h0IEZhYnJpYycsICdDb2xsYXJlZCddLFxyXG4gICAgZ3NtOiAnMTQwIEdTTScsXHJcbiAgICBtb2NrdXBzOiB7XHJcbiAgICAgIGJsYWNrOiB7XHJcbiAgICAgICAgZnJvbnQ6ICcvY3VzdG9tLWFwcGFyZWwvdHNoaXJ0cy9iYXNpYy1jb2xsYXIvYmFzaWMtY29sbGFyLWJsYWNrLWZyb250LnBuZycsXHJcbiAgICAgICAgYmFjazogJy9jdXN0b20tYXBwYXJlbC90c2hpcnRzL2Jhc2ljLWNvbGxhci9iYXNpYy1jb2xsYXItYmxhY2stYmFjay5wbmcnLFxyXG4gICAgICB9LFxyXG4gICAgICB3aGl0ZToge1xyXG4gICAgICAgIGZyb250OiAnL2N1c3RvbS1hcHBhcmVsL3RzaGlydHMvYmFzaWMtY29sbGFyL2Jhc2ljLWNvbGxhci13aGl0ZS1mcm9udC5wbmcnLFxyXG4gICAgICAgIGJhY2s6ICcvY3VzdG9tLWFwcGFyZWwvdHNoaXJ0cy9iYXNpYy1jb2xsYXIvYmFzaWMtY29sbGFyLXdoaXRlLWJhY2sucG5nJyxcclxuICAgICAgfSxcclxuICAgIH0sXHJcbiAgfSxcclxuICB7XHJcbiAgICBpZDogJ2RvdC1uZXQnLFxyXG4gICAgbmFtZTogJ0RvdCBOZXQgVC1TaGlydCcsXHJcbiAgICBzdGFydGluZ1ByaWNlOiAyNjAsXHJcbiAgICBzdGFydGluZ1ByaWNlTGFiZWw6ICdTdGFydGluZyBGcm9tOiDigrkyNjAgKEluY2wuIFByaW50KScsXHJcbiAgICBwZXJzb25hbFByaWNlOiA0NDksXHJcbiAgICBkZXNjcmlwdGlvbjogJ0xpZ2h0d2VpZ2h0LCBicmVhdGhhYmxlIGFuZCBkdXJhYmxlIGZhYnJpYyB3aXRoIGEgc21vb3RoIGZpbmlzaCBpZGVhbCBmb3IgY29sbGVnZSBjbHVicywgZXZlbnRzIGFuZCBjdXN0b20gZGVzaWducy4nLFxyXG4gICAgc3BlY2lmaWNhdGlvbnM6IFsnQnJlYXRoYWJsZScsICdEdXJhYmxlJ10sXHJcbiAgICBnc206ICcxNjAgR1NNJyxcclxuICAgIG1vY2t1cHM6IHtcclxuICAgICAgYmxhY2s6IHtcclxuICAgICAgICBmcm9udDogJy9jdXN0b20tYXBwYXJlbC90c2hpcnRzL2RvdC1uZXQvZG90LW5ldC1ibGFjay1mcm9udC5wbmcnLFxyXG4gICAgICAgIGJhY2s6ICcvY3VzdG9tLWFwcGFyZWwvdHNoaXJ0cy9kb3QtbmV0L2RvdC1uZXQtYmxhY2stYmFjay5wbmcnLFxyXG4gICAgICB9LFxyXG4gICAgICB3aGl0ZToge1xyXG4gICAgICAgIGZyb250OiAnL2N1c3RvbS1hcHBhcmVsL3RzaGlydHMvZG90LW5ldC9kb3QtbmV0LXdoaXRlLWZyb250LnBuZycsXHJcbiAgICAgICAgYmFjazogJy9jdXN0b20tYXBwYXJlbC90c2hpcnRzL2RvdC1uZXQvZG90LW5ldC13aGl0ZS1iYWNrLnBuZycsXHJcbiAgICAgIH0sXHJcbiAgICB9LFxyXG4gIH0sXHJcbiAge1xyXG4gICAgaWQ6ICdkb3QtbmV0LXBvbG8nLFxyXG4gICAgbmFtZTogJ0RvdCBOZXQgUG9sbyBULVNoaXJ0JyxcclxuICAgIHN0YXJ0aW5nUHJpY2U6IDI3MCxcclxuICAgIHN0YXJ0aW5nUHJpY2VMYWJlbDogJ1N0YXJ0aW5nIEZyb206IOKCuTI3MCAoSW5jbC4gUHJpbnQpJyxcclxuICAgIHBlcnNvbmFsUHJpY2U6IDQ3OSxcclxuICAgIGRlc2NyaXB0aW9uOiAnQ29tZm9ydGFibGUgYW5kIHBlcmZvcm1hbmNlLW9yaWVudGVkIGFwcGFyZWwgc3VpdGFibGUgZm9yIHNwb3J0cyB0ZWFtcywgZXZlbnRzIGFuZCBhY3RpdmUgd2Vhci4nLFxyXG4gICAgc3BlY2lmaWNhdGlvbnM6IFsnU29mdCBGZWVsJywgJ0R1cmFibGUnLCAnRmxleGlibGUnXSxcclxuICAgIGdzbTogJzEzMOKAkzE0MCBHU00nLFxyXG4gICAgbW9ja3Vwczoge1xyXG4gICAgICBibGFjazoge1xyXG4gICAgICAgIGZyb250OiAnL2N1c3RvbS1hcHBhcmVsL3RzaGlydHMvZG90LW5ldC1wb2xvL2RvdC1uZXQtcG9sby1ibGFjay1mcm9udC5wbmcnLFxyXG4gICAgICAgIGJhY2s6ICcvY3VzdG9tLWFwcGFyZWwvdHNoaXJ0cy9kb3QtbmV0LXBvbG8vZG90LW5ldC1wb2xvLWJsYWNrLWJhY2sucG5nJyxcclxuICAgICAgfSxcclxuICAgICAgd2hpdGU6IHtcclxuICAgICAgICBmcm9udDogJy9jdXN0b20tYXBwYXJlbC90c2hpcnRzL2RvdC1uZXQtcG9sby9kb3QtbmV0LXBvbG8td2hpdGUtZnJvbnQucG5nJyxcclxuICAgICAgICBiYWNrOiAnL2N1c3RvbS1hcHBhcmVsL3RzaGlydHMvZG90LW5ldC1wb2xvL2RvdC1uZXQtcG9sby13aGl0ZS1iYWNrLnBuZycsXHJcbiAgICAgIH0sXHJcbiAgICB9LFxyXG4gIH0sXHJcbl1cclxuXHJcbmV4cG9ydCBjb25zdCBBUFBBUkVMX0xJU1Q6IEFwcGFyZWxQcm9kdWN0Q29uZmlnW10gPSBbXHJcbiAgQVBQQVJFTF9DT05GSUdTLnRzaGlydCxcclxuICBBUFBBUkVMX0NPTkZJR1MuaG9vZGllLFxyXG4gIEFQUEFSRUxfQ09ORklHUy5qZXJzZXksXHJcbiAgQVBQQVJFTF9DT05GSUdTLnBvbG8sXHJcbl1cclxuIl19

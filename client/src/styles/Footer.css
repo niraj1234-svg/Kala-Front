@@ -1,18 +1,19 @@
 /* ==========================================================================
-   KALA FOOTER STYLES — MOBILE-FIRST & RESPONSIVE
+   KALA FOOTER STYLES — ROYAL INDIAN LUXURY & RESPONSIVE ACCORDION
+   Modern Indian Luxury + Indian Heritage + Contemporary Streetwear
    ========================================================================== */
 
 .kala-footer {
-  background-color: var(--kala-black);
-  color: var(--kala-white);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: var(--kala-royal-emerald, #103B35);
+  color: var(--kala-warm-ivory, #F2EBDD);
+  border-top: 1px solid var(--kala-gold-hairline, rgba(185, 154, 98, 0.35));
   margin-top: auto;
   padding-top: clamp(2.5rem, 5vw, 4rem);
 }
 
 .kala-footer-container {
   display: grid;
-  grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr));
+  grid-template-columns: 1.35fr repeat(5, minmax(0, 1fr));
   gap: clamp(1.25rem, 2vw, 2.25rem);
   padding-bottom: clamp(2rem, 3.5vw, 3rem);
 }
@@ -28,8 +29,8 @@
 .kala-footer-logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  color: var(--kala-white);
+  gap: 0.55rem;
+  color: var(--kala-warm-ivory, #F2EBDD);
   text-decoration: none;
   margin-bottom: 1rem;
 }
@@ -50,18 +51,17 @@
 .kala-footer-logo-text {
   font-size: 1.35rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--kala-white);
+  letter-spacing: 0.14em;
+  color: var(--kala-warm-ivory, #F2EBDD);
 }
 
 .kala-footer-tagline {
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(242, 235, 221, 0.78);
   font-size: 0.85rem;
-  line-height: 1.6;
+  line-height: 1.65;
   margin-bottom: 1.25rem;
   max-width: 320px;
 }
-
 
 /* Nav Columns */
 .kala-footer-nav-col {
@@ -84,10 +84,11 @@
 }
 
 .kala-footer-heading {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--kala-orange);
+  letter-spacing: 0.16em;
+  color: var(--kala-antique-gold, #B99A62);
   text-transform: uppercase;
   margin: 0;
 }
@@ -106,7 +107,7 @@
 }
 
 .kala-footer-link {
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(242, 235, 221, 0.82);
   font-size: 0.85rem;
   font-weight: 500;
   letter-spacing: 0.02em;
@@ -119,16 +120,25 @@
 }
 
 .kala-footer-link:hover {
-  color: var(--kala-white);
+  color: #FFFFFF;
   transform: translateX(2px);
+}
+
+.kala-footer-static-item {
+  color: rgba(242, 235, 221, 0.65);
+  font-size: 0.825rem;
+  font-weight: 450;
+  letter-spacing: 0.015em;
+  display: inline-block;
+  line-height: 1.45;
 }
 
 /* Bottom Row */
 .kala-footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--kala-gold-hairline, rgba(185, 154, 98, 0.25));
   padding-top: 1.5rem;
   padding-bottom: 1.5rem;
-  background-color: rgba(0, 0, 0, 0.35);
+  background-color: var(--kala-emerald-deep, #0B2925);
 }
 
 .kala-footer-bottom-inner {
@@ -137,19 +147,20 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
-  padding-right: clamp(1rem, 5vw, 5rem);
 }
 
 .kala-footer-copy {
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(242, 235, 221, 0.65);
   font-size: 0.8rem;
   margin-bottom: 0;
+  letter-spacing: 0.02em;
 }
 
 .kala-footer-location {
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(242, 235, 221, 0.65);
   font-size: 0.8rem;
   margin-bottom: 0;
+  letter-spacing: 0.02em;
 }
 
 /* ==========================================================================
@@ -159,12 +170,12 @@
 /* Tablet & Mid-Desktop (769px - 1200px) */
 @media (max-width: 1200px) {
   .kala-footer-container {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2rem 1.5rem;
   }
 
   .kala-footer-brand-col {
-    grid-column: span 4;
+    grid-column: span 3;
     padding-right: 0;
     max-width: 480px;
   }
@@ -186,7 +197,7 @@
   .kala-footer-brand-col {
     padding-bottom: 1rem;
     margin-bottom: 0.35rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(185, 154, 98, 0.2);
   }
 
   .kala-footer-logo {
@@ -207,11 +218,11 @@
     margin-bottom: 0.65rem;
     font-size: 0.78rem;
     line-height: 1.5;
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(242, 235, 221, 0.72);
   }
 
   .kala-footer-nav-col {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(185, 154, 98, 0.16);
   }
 
   .kala-footer-heading-btn {
@@ -225,6 +236,7 @@
   .kala-footer-heading {
     font-size: 0.8rem;
     letter-spacing: 0.12em;
+    color: var(--kala-antique-gold, #B99A62);
   }
 
   .kala-footer-toggle-icon {
@@ -236,7 +248,7 @@
     font-size: 1.2rem;
     font-weight: 400;
     line-height: 1;
-    color: var(--kala-orange);
+    color: var(--kala-antique-gold, #B99A62);
     transition: transform var(--kala-transition-fast);
   }
 
@@ -260,11 +272,11 @@
     align-items: center;
     font-size: 0.825rem;
     width: 100%;
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(242, 235, 221, 0.85);
   }
 
   .kala-footer-link:active {
-    color: var(--kala-orange);
+    color: var(--kala-antique-gold, #B99A62);
   }
 
   .kala-footer-bottom {

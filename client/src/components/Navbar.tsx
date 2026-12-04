@@ -1,32 +1,46 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
 import SearchModal from './SearchModal'
-import AnnouncementBar from './AnnouncementBar'
 import logoImg from '../assets/logo.png'
 import '../styles/Navbar.css'
 
 export interface NavRoute {
   label: string
   to: string
+  end?: boolean
 }
 
 const NAV_ROUTES: NavRoute[] = [
-  { label: 'SHOP', to: '/shop' },
-  { label: 'CUSTOM APPAREL', to: '/custom-apparel' },
-  { label: 'BUSINESS BRANDING', to: '/business-branding' },
-  { label: 'ABOUT', to: '/about' },
+  { label: 'Home', to: '/', end: true },
+  { label: 'Shop', to: '/shop' },
+  { label: 'Custom', to: '/custom-apparel' },
+  { label: 'Bespoke', to: '/bespoke' },
 ]
 
 export const Navbar: React.FC = () => {
+  const location = useLocation()
+  const isEmeraldHome = location.pathname === '/'
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false)
   const { cartCount } = useCart()
   const { wishlistCount } = useWishlist()
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false)
   const [isCartBumping, setIsCartBumping] = useState<boolean>(false)
   const [isWishlistBumping, setIsWishlistBumping] = useState<boolean>(false)
+  const [isScrolled, setIsScrolled] = useState<boolean>(false)
   const prevWishlistCountRef = useRef<number>(wishlistCount)
+
+  // Track window scroll for sticky header elevation & background density
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 18)
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    handleScroll()
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   // Trigger subtle pop/scale animation whenever wishlist count changes
   useEffect(() => {
@@ -77,10 +91,26 @@ export const Navbar: React.FC = () => {
   }
 
   return (
-    <header className="kala-header" role="banner">
-      {/* 0. LUXURY CONVERSION ANNOUNCEMENT RIBBON */}
-      <AnnouncementBar />
-
+    <header
+      className={`kala-header ${isScrolled ? 'is-scrolled' : ''} ${isEmeraldHome ? 'kala-header--emerald' : ''}`}
+      role="banner"
+    >
+      {isEmeraldHome && (
+        <div className="kala-navbar-filigree" aria-hidden="true">
+          <svg className="nav-corner-scroll nav-corner-tl" viewBox="0 0 96 64" fill="none">
+            <path d="M4 58C4 34 12 18 32 8C48 2 68 3 84 6" stroke="#C9A25B" strokeWidth="1.2" strokeOpacity="0.72" />
+            <path d="M12 46C12 28 24 14 48 11C35 20 28 32 22 46" stroke="#C9A25B" strokeWidth="0.9" strokeOpacity="0.55" />
+            <path d="M6 20C14 14 26 12 36 16C26 22 16 26 6 20Z" fill="#C9A25B" fillOpacity="0.4" />
+            <circle cx="48" cy="14" r="2" fill="#E2BE79" fillOpacity="0.75" />
+          </svg>
+          <svg className="nav-corner-scroll nav-corner-tr" viewBox="0 0 96 64" fill="none">
+            <path d="M92 58C92 34 84 18 64 8C48 2 28 3 12 6" stroke="#C9A25B" strokeWidth="1.2" strokeOpacity="0.72" />
+            <path d="M84 46C84 28 72 14 48 11C61 20 68 32 74 46" stroke="#C9A25B" strokeWidth="0.9" strokeOpacity="0.55" />
+            <path d="M90 20C82 14 70 12 60 16C70 22 80 26 90 20Z" fill="#C9A25B" fillOpacity="0.4" />
+            <circle cx="48" cy="14" r="2" fill="#E2BE79" fillOpacity="0.75" />
+          </svg>
+        </div>
+      )}
       <div className="kala-navbar">
         {/* 1. BRAND LOGO (LEFT) */}
         <Link
@@ -101,6 +131,7 @@ export const Navbar: React.FC = () => {
               <li key={route.to} className="kala-nav-item">
                 <NavLink
                   to={route.to}
+                  end={route.end}
                   className={({ isActive }) =>
                     `kala-nav-link ${isActive ? 'active' : ''}`
                   }
@@ -192,7 +223,7 @@ export const Navbar: React.FC = () => {
                 <line x1="3" y1="6" x2="21" y2="6" />
                 <path d="M16 10a4 4 0 0 1-8 0" />
               </svg>
-              {cartCount > 0 && (
+              {(cartCount > 0 || isEmeraldHome) && (
                 <span
                   className={`kala-cart-badge ${isCartBumping ? 'badge-bounce' : ''}`}
                   aria-hidden="true"
@@ -292,6 +323,7 @@ export const Navbar: React.FC = () => {
               <li key={`mobile-${route.to}`}>
                 <NavLink
                   to={route.to}
+                  end={route.end}
                   className={({ isActive }) =>
                     `kala-mobile-link ${isActive ? 'active' : ''}`
                   }
@@ -311,11 +343,11 @@ export const Navbar: React.FC = () => {
 
         <div className="kala-mobile-actions">
           <Link
-            to="/customize"
+            to="/custom-apparel"
             className="kala-create-btn kala-mobile-create-btn"
             onClick={closeMobileMenu}
           >
-            <span>CUSTOM STUDIO</span>
+            <span>CUSTOM APPAREL</span>
             <span className="kala-sparkle-icon" aria-hidden="true">
               <svg
                 width="12"
@@ -342,7 +374,7 @@ export const Navbar: React.FC = () => {
             </Link>
 
             <a
-              href="https://wa.me/919999999999"
+              href="https://wa.me/919406030116?text=Hi%20KALA,%20I'd%20like%20to%20inquire%20about%20your%20products%20and%20services."
               target="_blank"
               rel="noopener noreferrer"
               className="kala-mobile-util-item whatsapp"

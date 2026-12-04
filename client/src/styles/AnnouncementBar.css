@@ -4,10 +4,10 @@
 
 .kala-announcement-bar {
   width: 100%;
-  background-color: #111111;
-  color: #FFFFFF;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  font-family: var(--kala-font-primary, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+  background-color: var(--kala-royal-emerald, #103B35);
+  color: var(--kala-warm-ivory, #F2EBDD);
+  border-bottom: 1px solid var(--kala-gold-hairline, rgba(185, 154, 98, 0.35));
+  font-family: var(--kala-font-functional, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
   font-size: 0.75rem;
   height: 36px;
   display: flex;
@@ -49,9 +49,9 @@
 }
 
 .kala-announcement-link:hover .kala-announcement-cta {
-  background-color: var(--kala-orange, #D94700);
-  border-color: var(--kala-orange, #D94700);
-  color: #FFFFFF;
+  background-color: var(--kala-antique-gold, #B99A62);
+  border-color: var(--kala-antique-gold, #B99A62);
+  color: var(--kala-royal-emerald, #103B35);
 }
 
 .kala-announcement-link.fade-in {
@@ -71,9 +71,9 @@
   align-items: center;
   gap: 0.35rem;
   padding: 0.15rem 0.5rem;
-  background-color: rgba(217, 71, 0, 0.16);
-  border: 1px solid rgba(217, 71, 0, 0.4);
-  color: #FF8A4D;
+  background-color: var(--kala-antique-gold-light, rgba(185, 154, 98, 0.15));
+  border: 1px solid var(--kala-antique-gold, #B99A62);
+  color: var(--kala-antique-gold, #B99A62);
   border-radius: 9999px;
   font-size: 0.625rem;
   font-weight: 750;
@@ -87,8 +87,8 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background-color: #D94700;
-  box-shadow: 0 0 6px rgba(217, 71, 0, 0.9);
+  background-color: var(--kala-antique-gold, #B99A62);
+  box-shadow: 0 0 6px rgba(185, 154, 98, 0.9);
   animation: announcementPulse 1.8s infinite ease-in-out;
 }
 
@@ -99,7 +99,7 @@
 
 /* Text */
 .kala-announcement-text {
-  color: #E5E7EB;
+  color: var(--kala-warm-ivory, #F2EBDD);
   font-weight: 500;
   font-size: 0.75rem;
   letter-spacing: 0.015em;
@@ -109,7 +109,7 @@
 }
 
 .kala-announcement-highlight {
-  color: #FFA573;
+  color: var(--kala-antique-gold, #B99A62);
   margin-left: 0.25rem;
   font-weight: 700;
 }

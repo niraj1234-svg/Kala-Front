@@ -1,3 +1,6 @@
+@import './animations.css';
+@import './EmbroideredArt.css';
+
 /* ==========================================================================
    KALA DESIGN SYSTEM — GLOBAL STYLES
    Minimal, Premium, Modern Indian Streetwear / Custom Apparel Aesthetic
@@ -7,26 +10,53 @@
    1. DESIGN TOKENS & CSS VARIABLES
    -------------------------------------------------------------------------- */
 :root {
-  /* Brand Color System */
+  /* ==========================================================================
+     KALA ROYAL HERITAGE DESIGN SYSTEM — PHASE 1 APPROVED PALETTE
+     Modern Indian Luxury + Indian Heritage + Contemporary Streetwear
+     ========================================================================== */
+  --kala-royal-emerald: #103B35;
+  --kala-emerald-deep: #0B2925;
+  --kala-emerald-surface: #15453E;
+  --kala-peacock-blue: #173F52;
+  --kala-peacock-deep: #0E2936;
+  --kala-antique-gold: #B99A62;
+  --kala-antique-gold-hover: #A3844D;
+  --kala-antique-gold-light: rgba(185, 154, 98, 0.15);
+  --kala-gold-hairline: rgba(185, 154, 98, 0.35);
+  --kala-warm-ivory: #F2EBDD;
+  --kala-ivory-light: #F8F5EE;
+  --kala-ivory-surface: #FFFFFF;
+  --kala-heritage-wine: #4C2934;
+  --kala-wine-deep: #381D26;
+
+  /* Preserved Brand Assets */
   --kala-orange: #D94700;
   --kala-orange-hover: #BF3E00;
   --kala-black: #111111;
-  --kala-bg-warm: #FAF9F6;
+  --kala-bg-warm: var(--kala-warm-ivory);
   --kala-white: #FFFFFF;
-  --kala-border: #E5E2DD;
-  --kala-text-secondary: #5F6368;
+  --kala-border: #DFD7C7;
+  --kala-border-gold: var(--kala-gold-hairline);
+  --kala-text-primary: #121A18;
+  --kala-text-secondary: #4A5652;
+  --kala-text-muted: #727F7A;
+  --kala-text-light: var(--kala-warm-ivory);
 
-  /* Semantic Color Aliases */
-  --color-primary: var(--kala-black);
-  --color-accent: var(--kala-orange);
-  --color-bg: var(--kala-bg-warm);
+  /* Semantic Theme Aliases */
+  --color-primary: var(--kala-royal-emerald);
+  --color-accent: var(--kala-antique-gold);
+  --color-accent-wine: var(--kala-heritage-wine);
+  --color-bg: var(--kala-warm-ivory);
   --color-surface: var(--kala-white);
   --color-border: var(--kala-border);
-  --color-text: var(--kala-black);
+  --color-text: var(--kala-text-primary);
   --color-text-secondary: var(--kala-text-secondary);
 
   /* Typography System */
-  --kala-font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --kala-font-editorial: 'Cormorant Garamond', 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --kala-font-functional: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --kala-font-primary: var(--kala-font-functional);
+  --kala-font-serif: var(--kala-font-editorial);
   --kala-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Font Sizes (Responsive clamp scale - refined for seamless mobile & desktop scaling) */
@@ -509,4 +539,301 @@ input, select, textarea {
 .kala-spin {
   animation: kalaSpin 0.8s linear infinite;
   display: inline-block;
+}
+
+/* --------------------------------------------------------------------------
+   6. INDIAN LUXURY SHARED COMPONENT FOUNDATION (PHASE 1)
+   -------------------------------------------------------------------------- */
+
+/* 6.1 Editorial Typography Utilities */
+.kala-font-editorial {
+  font-family: var(--kala-font-editorial) !important;
+}
+
+.kala-font-functional {
+  font-family: var(--kala-font-functional) !important;
+}
+
+.kala-editorial-title {
+  font-family: var(--kala-font-editorial);
+  font-weight: 600;
+  color: var(--kala-royal-emerald);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.kala-eyebrow-royal {
+  font-family: var(--kala-font-functional);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--kala-antique-gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.kala-eyebrow-royal::before,
+.kala-eyebrow-royal::after {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 1px;
+  background-color: var(--kala-antique-gold);
+}
+
+/* 6.2 Luxury Button Styles */
+.kala-btn-royal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kala-space-sm);
+  font-family: var(--kala-font-functional);
+  font-size: var(--kala-fs-small);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.85rem;
+  border-radius: 6px;
+  border: 1px solid var(--kala-antique-gold);
+  background-color: var(--kala-royal-emerald);
+  color: var(--kala-warm-ivory);
+  cursor: pointer;
+  text-decoration: none;
+  line-height: 1;
+  box-shadow: 0 4px 14px rgba(16, 59, 53, 0.22);
+  transition: all var(--kala-transition-fast);
+}
+
+.kala-btn-royal:hover:not(:disabled) {
+  background-color: var(--kala-emerald-surface);
+  border-color: var(--kala-antique-gold-hover);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(16, 59, 53, 0.3);
+}
+
+.kala-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kala-space-sm);
+  font-family: var(--kala-font-functional);
+  font-size: var(--kala-fs-small);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.85rem;
+  border-radius: 6px;
+  border: 1px solid var(--kala-antique-gold);
+  background-color: var(--kala-antique-gold);
+  color: var(--kala-royal-emerald);
+  cursor: pointer;
+  text-decoration: none;
+  line-height: 1;
+  box-shadow: 0 4px 14px rgba(185, 154, 98, 0.25);
+  transition: all var(--kala-transition-fast);
+}
+
+.kala-btn-gold:hover:not(:disabled) {
+  background-color: var(--kala-antique-gold-hover);
+  border-color: var(--kala-antique-gold-hover);
+  color: var(--kala-emerald-deep);
+  transform: translateY(-1px);
+}
+
+.kala-btn-outline-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kala-space-sm);
+  font-family: var(--kala-font-functional);
+  font-size: var(--kala-fs-small);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.85rem;
+  border-radius: 6px;
+  border: 1px solid var(--kala-antique-gold);
+  background-color: transparent;
+  color: var(--kala-antique-gold);
+  cursor: pointer;
+  text-decoration: none;
+  line-height: 1;
+  transition: all var(--kala-transition-fast);
+}
+
+.kala-btn-outline-gold:hover:not(:disabled) {
+  background-color: var(--kala-antique-gold-light);
+  color: var(--kala-antique-gold-hover);
+  transform: translateY(-1px);
+}
+
+/* 6.3 Architectural Arch & Editorial Frames */
+.kala-arch-frame {
+  border-radius: 120px 120px 8px 8px;
+  overflow: hidden;
+  border: 1px solid var(--kala-gold-hairline);
+  background-color: var(--kala-ivory-light);
+  box-shadow: 0 10px 30px rgba(16, 59, 53, 0.06);
+}
+
+.kala-arch-top {
+  border-top-left-radius: 80px;
+  border-top-right-radius: 80px;
+}
+
+/* 6.4 Luxury Surfaces & Containers */
+.kala-surface-emerald {
+  background-color: var(--kala-royal-emerald);
+  color: var(--kala-warm-ivory);
+}
+
+.kala-surface-peacock {
+  background-color: var(--kala-peacock-blue);
+  color: var(--kala-warm-ivory);
+}
+
+.kala-surface-ivory {
+  background-color: var(--kala-warm-ivory);
+  color: var(--kala-text-primary);
+}
+
+.kala-card-luxury {
+  background-color: var(--kala-ivory-surface);
+  border: 1px solid var(--kala-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 18px rgba(16, 59, 53, 0.04);
+  transition: border-color var(--kala-transition-fast), transform var(--kala-transition-fast), box-shadow var(--kala-transition-fast);
+}
+
+.kala-card-luxury:hover {
+  border-color: var(--kala-antique-gold);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(16, 59, 53, 0.08);
+}
+
+/* 6.5 Badges & Tags */
+.kala-badge-royal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  background-color: rgba(16, 59, 53, 0.08);
+  border: 1px solid rgba(16, 59, 53, 0.25);
+  color: var(--kala-royal-emerald);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 9999px;
+  line-height: 1.2;
+}
+
+.kala-badge-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  background-color: var(--kala-antique-gold-light);
+  border: 1px solid var(--kala-antique-gold);
+  color: var(--kala-antique-gold-hover);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 9999px;
+  line-height: 1.2;
+}
+
+.kala-badge-wine {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  background-color: rgba(76, 41, 52, 0.08);
+  border: 1px solid rgba(76, 41, 52, 0.25);
+  color: var(--kala-heritage-wine);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 9999px;
+  line-height: 1.2;
+}
+
+/* 6.6 Decorative Dividers */
+.kala-divider-gold {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2rem auto;
+  width: 100%;
+  max-width: 480px;
+  color: var(--kala-antique-gold);
+}
+
+.kala-divider-gold::before,
+.kala-divider-gold::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--kala-gold-hairline), transparent);
+}
+
+.kala-divider-diamond {
+  width: 6px;
+  height: 6px;
+  background-color: var(--kala-antique-gold);
+  transform: rotate(45deg);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* 6.7 Form Fields & Inputs */
+.kala-input-luxury {
+  background-color: var(--kala-ivory-surface);
+  border: 1px solid var(--kala-border);
+  color: var(--kala-text-primary);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  font-family: var(--kala-font-functional);
+  font-size: 0.875rem;
+  transition: border-color var(--kala-transition-fast), box-shadow var(--kala-transition-fast);
+  box-sizing: border-box;
+}
+
+.kala-input-luxury:focus {
+  outline: none;
+  border-color: var(--kala-antique-gold);
+  box-shadow: 0 0 0 3px var(--kala-antique-gold-light);
+}
+
+/* 6.8 Empty & Loading States */
+.kala-empty-luxury {
+  text-align: center;
+  padding: 4rem 1.5rem;
+  background-color: var(--kala-ivory-surface);
+  border: 1px solid var(--kala-gold-hairline);
+  border-radius: 8px;
+  margin: 1.5rem auto;
+  max-width: 600px;
+}
+
+.kala-empty-luxury-title {
+  font-family: var(--kala-font-editorial);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--kala-royal-emerald);
+  margin-bottom: 0.75rem;
+}
+
+.kala-empty-luxury-text {
+  font-family: var(--kala-font-functional);
+  font-size: 0.9375rem;
+  color: var(--kala-text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
 }

@@ -1,6 +1,7 @@
 import { Router } from 'express'
 import rateLimit from 'express-rate-limit'
 import { getServiceability } from '../controllers/shippingController'
+import { trackShipmentByAwb } from '../services/shiprocketShipmentService'
 import shiprocketWebhookRouter from './shiprocketWebhookRoutes'
 
 export const shippingRouter = Router()
@@ -25,6 +26,24 @@ export const shippingLimiter = rateLimit({
 
 // GET /api/shipping/serviceability (Rate limited public inquiry endpoint)
 shippingRouter.get('/serviceability', shippingLimiter, getServiceability)
+
+// GET /api/shipping/tracking/:awb (Customer tracking lookup endpoint)
+shippingRouter.get('/tracking/:awb', async (req, res) => {
+  try {
+    const awb = String(req.params.awb || '').trim()
+    const result = await trackShipmentByAwb(awb)
+    res.status(200).json({
+      success: result.success,
+      tracking: result,
+      message: result.message,
+    })
+  } catch (err: any) {
+    res.status(500).json({
+      success: false,
+      message: err?.message || 'Error retrieving tracking information',
+    })
+  }
+})
 
 // POST /api/shipping/webhook (Authenticated Shiprocket webhook endpoint - bypasses IP rate limiter)
 shippingRouter.use('/webhook', shiprocketWebhookRouter)

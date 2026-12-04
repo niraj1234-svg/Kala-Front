@@ -3979,4 +3979,691 @@
   }
 }
 
+/* ==========================================================================
+   KALA ROYAL ATELIER STUDIO UI UPGRADE (REFINED HERITAGE THEME & ZERO TRUNCATION)
+   Palette: Royal Emerald (#103B35 / #0B2925), Antique Gold (#B99A62 / #D6B87A),
+            Warm Ivory (#FAF7F2 / #F2EBDD / #EDE4D3), Heritage Wine (#4C2934)
+   ========================================================================== */
+
+.kala-bulk-section {
+  padding: 0.5rem 0 2.5rem;
+  font-family: var(--kala-font-functional, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+  color: #16221f;
+}
+
+/* Main Studio Container Card */
+.kala-bulk-builder-card {
+  background: linear-gradient(180deg, #fffdf9 0%, #faf6ee 100%);
+  border: 1px solid rgba(185, 154, 98, 0.42);
+  border-radius: 18px;
+  box-shadow:
+    0 22px 54px rgba(16, 59, 53, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+  grid-template-columns: minmax(340px, 0.92fr) minmax(0, 1.25fr);
+  gap: clamp(1.5rem, 2.8vw, 2.5rem);
+  padding: clamp(1.35rem, 2.6vw, 2.25rem);
+}
+
+/* Left Column Preview Stage */
+.kala-bulk-preview-card {
+  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f5efe3 100%);
+  border: 1px solid rgba(185, 154, 98, 0.4);
+  border-radius: 14px;
+  min-height: 365px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.kala-bulk-badge-dark {
+  background: #103b35;
+  color: #f6f1e6;
+  border: 1px solid rgba(185, 154, 98, 0.5);
+  letter-spacing: 0.08em;
+  border-radius: 999px;
+  padding: 0.34rem 0.9rem;
+}
+
+.kala-bulk-badge-price {
+  background: #f2ebdd;
+  border: 1px solid rgba(185, 154, 98, 0.6);
+  color: #103b35;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.34rem 0.9rem;
+}
+
+.kala-bulk-preview-arrow {
+  border-color: rgba(185, 154, 98, 0.48);
+  color: #103b35;
+}
+
+.kala-bulk-preview-arrow:hover {
+  color: #0b2925;
+  border-color: #103b35;
+  background-color: #faf6ee;
+  box-shadow: 0 6px 16px rgba(16, 59, 53, 0.14);
+}
+
+/* Front | Back Toggle Bar */
+.kala-bulk-side-tabs {
+  background: #efe7d6;
+  border: 1px solid rgba(185, 154, 98, 0.38);
+  padding: 3px;
+  border-radius: 999px;
+}
+
+.kala-bulk-category-tab.active {
+  background: #103b35;
+  color: #faf6ee;
+  box-shadow: 0 4px 12px rgba(16, 59, 53, 0.24);
+}
+
+/* Artwork Toolbar & Bounding Handles */
+.kala-bulk-adjust-toolbar {
+  background: #0d322c;
+  border: 1px solid rgba(185, 154, 98, 0.45);
+  box-shadow: 0 10px 24px rgba(10, 34, 29, 0.32);
+}
+
+.kala-bulk-toolbar-btn:hover,
+.kala-bulk-toolbar-btn-reset:hover {
+  color: #e2be79;
+  background-color: rgba(216, 176, 106, 0.14);
+}
+
+.kala-bulk-artwork-layer.selected {
+  outline: 1.5px dashed #b99a62;
+}
+
+.kala-bulk-rotate-stem {
+  background-color: #b99a62;
+}
+
+.kala-bulk-rotate-handle,
+.kala-bulk-resize-handle {
+  background-color: #103b35;
+  border-color: #f6f1e6;
+}
+
+.kala-bulk-rotate-handle:hover,
+.kala-bulk-resize-handle:hover {
+  background-color: #b99a62;
+  color: #0b2925;
+}
+
+/* Upload Zones (Artwork & Own Apparel) */
+.kala-bulk-upload-card,
+.kala-bulk-apparel-dropzone {
+  background: #ffffff;
+  border: 1.5px dashed rgba(185, 154, 98, 0.65);
+  border-radius: 12px;
+}
+
+.kala-bulk-upload-card:hover,
+.kala-bulk-upload-card.drag-over,
+.kala-bulk-apparel-dropzone:hover,
+.kala-bulk-apparel-dropzone.drag-over {
+  border-color: #103b35;
+  background-color: #f6f1e7;
+}
+
+.kala-bulk-step-num.studio-icon,
+.kala-bulk-apparel-icon-wrap {
+  background: #f2ebdd;
+  color: #103b35;
+  border: 1px solid rgba(185, 154, 98, 0.55);
+}
+
+.kala-bulk-pill-tag,
+.kala-bulk-apparel-badge {
+  color: #103b35;
+  background: #eef4f2;
+  border-color: rgba(16, 59, 53, 0.22);
+}
+
+.kala-bulk-pill-reset:hover,
+.kala-bulk-apparel-upload-btn {
+  background: #103b35;
+  color: #faf6ee;
+  border-color: #103b35;
+}
+
+.kala-bulk-apparel-upload-btn:hover {
+  background: #0b2925;
+}
+
+/* Top Control Bar: Bulk vs Personal + Account */
+.kala-bulk-top-row {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.kala-builder-mode-switcher {
+  background: #efe7d6;
+  border: 1px solid rgba(185, 154, 98, 0.42);
+  padding: 4px;
+  border-radius: 12px;
+  max-width: none;
+  flex: 1 1 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.kala-builder-mode-btn {
+  padding: 0.58rem 0.78rem;
+  gap: 0.58rem;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.kala-builder-mode-btn.active {
+  background: #ffffff;
+  border-color: rgba(16, 59, 53, 0.28);
+  box-shadow: 0 4px 14px rgba(16, 59, 53, 0.08);
+}
+
+.kala-builder-mode-btn .mode-btn-badge {
+  background: #103b35;
+  color: #f2ebdd;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  padding: 0.24rem 0.52rem;
+  white-space: nowrap;
+}
+
+.kala-builder-mode-btn .mode-btn-badge.personal {
+  background: #f2ebdd;
+  color: #103b35;
+  border: 1px solid rgba(185, 154, 98, 0.65);
+}
+
+.kala-builder-mode-btn .mode-btn-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.kala-builder-mode-btn .mode-btn-title {
+  color: #16221f;
+  white-space: normal;
+  word-break: keep-all;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.kala-builder-mode-btn.active .mode-btn-title {
+  color: #103b35;
+}
+
+.kala-builder-mode-btn .mode-btn-desc {
+  color: #54625e;
+  font-size: 0.68rem;
+  margin-top: 1px;
+}
+
+.kala-bulk-account-btn {
+  border-color: rgba(16, 59, 53, 0.22);
+  background: #ffffff;
+}
+
+.kala-bulk-account-pill {
+  background: #103b35;
+  color: #faf6ee;
+  border-radius: 8px;
+}
+
+.kala-bulk-account-btn:hover .kala-bulk-account-avatar,
+.kala-bulk-avatar-initial {
+  background: #103b35;
+  color: #faf6ee;
+  border-color: #b99a62;
+}
+
+/* Step Headings & Badges (Replacing Orange Numbers with Royal Emerald) */
+.kala-bulk-step-num {
+  background: #103b35;
+  color: #f6f1e6;
+  border: 1px solid rgba(185, 154, 98, 0.6);
+  box-shadow: 0 3px 10px rgba(16, 59, 53, 0.16);
+}
+
+.kala-bulk-step-title {
+  color: #103b35;
+  letter-spacing: 0.06em;
+}
+
+/* Step 1 Primary Apparel Category Cards */
+.kala-bulk-apparel-card {
+  background: #ffffff;
+  border: 1.5px solid rgba(185, 154, 98, 0.34);
+  border-radius: 12px;
+}
+
+.kala-bulk-apparel-card:hover {
+  border-color: rgba(16, 59, 53, 0.45);
+  background: #fdfbf7;
+}
+
+.kala-bulk-apparel-card.selected {
+  border-color: #103b35;
+  background: linear-gradient(135deg, #ffffff 0%, #f3ede0 100%);
+  box-shadow:
+    0 0 0 1px #103b35,
+    0 8px 20px rgba(16, 59, 53, 0.1);
+}
+
+.kala-bulk-card-name {
+  color: #141c1a;
+}
+
+.kala-bulk-price-highlight {
+  color: #103b35;
+}
+
+.kala-bulk-apparel-card.selected .kala-bulk-radio-circle {
+  border-color: #103b35;
+}
+
+.kala-bulk-radio-dot {
+  background-color: #103b35;
+}
+
+/* T-Shirt / Polo Fabric & Fit Section — ZERO TRUNCATION */
+.kala-bulk-tshirt-section,
+.kala-bulk-polo-section {
+  background: #f5efe3;
+  border: 1px solid rgba(185, 154, 98, 0.48);
+  border-radius: 14px;
+  padding: 0.95rem;
+}
+
+.kala-bulk-model-tag,
+.kala-bulk-tshirt-tag,
+.kala-bulk-polo-tag {
+  background: #103b35;
+  color: #f6f1e6;
+  border: 1px solid rgba(185, 154, 98, 0.45);
+  letter-spacing: 0.08em;
+}
+
+.kala-bulk-model-note {
+  color: #4f5c58;
+}
+
+.kala-bulk-compact-models-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.kala-bulk-compact-model-card {
+  align-items: flex-start;
+  padding: 0.68rem 0.78rem;
+  border: 1.5px solid rgba(185, 154, 98, 0.32);
+  border-radius: 11px;
+  background: #ffffff;
+  gap: 0.65rem;
+  height: 100%;
+}
+
+.kala-bulk-compact-model-card:hover {
+  border-color: rgba(16, 59, 53, 0.45);
+  background: #fdfbf7;
+}
+
+.kala-bulk-compact-model-card.selected {
+  border-color: #103b35;
+  background: linear-gradient(135deg, #ffffff 0%, #f7f1e5 100%);
+  box-shadow:
+    0 0 0 1px #103b35,
+    0 6px 16px rgba(16, 59, 53, 0.1);
+}
+
+.kala-bulk-compact-name-row {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.kala-bulk-compact-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #141c1a;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  line-height: 1.25;
+}
+
+.kala-bulk-compact-gsm {
+  color: #7c5e2b;
+  background: #f5efe2;
+  border: 1px solid rgba(185, 154, 98, 0.55);
+  font-size: 0.65rem;
+  padding: 1px 6px;
+}
+
+.kala-bulk-compact-meta-row {
+  margin-top: 0.35rem;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.kala-bulk-compact-price {
+  color: #103b35;
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+
+.kala-bulk-compact-feature {
+  color: #5b6763;
+  font-size: 0.7rem;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  line-height: 1.25;
+}
+
+.kala-bulk-compact-model-card.selected .kala-bulk-compact-radio {
+  border-color: #103b35;
+  margin-top: 2px;
+}
+
+.kala-bulk-compact-radio-dot {
+  background-color: #103b35;
+}
+
+/* Step 2 Color Swatches */
+.kala-bulk-color-btn.selected .kala-bulk-swatch-circle {
+  border-color: #103b35;
+  box-shadow: 0 0 0 2px #f2ebdd, 0 0 0 4px #103b35;
+}
+
+/* Step 3 MOQ, Size Stepper Cards, Presets & Math Summary */
+.kala-bulk-moq-pill-badge {
+  background: #f2ebdd;
+  color: #103b35;
+  border: 1px solid rgba(185, 154, 98, 0.65);
+}
+
+.kala-bulk-size-card {
+  background: #ffffff;
+  border: 1.5px solid rgba(185, 154, 98, 0.35);
+  border-radius: 10px;
+}
+
+.kala-bulk-size-card.has-qty {
+  border-color: rgba(16, 59, 53, 0.55);
+  background: #fdfcf9;
+}
+
+.kala-bulk-size-subtotal {
+  color: #103b35;
+  font-weight: 700;
+}
+
+.kala-bulk-size-input:focus {
+  border-color: #103b35;
+  outline: none;
+}
+
+.kala-bulk-qty-pill {
+  background: #ffffff;
+  border: 1px solid rgba(185, 154, 98, 0.45);
+  color: #1f2b28;
+}
+
+.kala-bulk-qty-pill:hover {
+  border-color: #103b35;
+  background: #f5efe3;
+}
+
+.kala-bulk-qty-pill.active {
+  background: #103b35;
+  border-color: #103b35;
+  color: #f6f1e6;
+}
+
+.kala-bulk-math-summary {
+  background: #f5efe3;
+  border: 1px solid rgba(185, 154, 98, 0.48);
+  border-radius: 12px;
+}
+
+.kala-bulk-math-price {
+  color: #103b35;
+}
+
+/* Step 4 Notes, Estimated Investment Card & CTAs */
+.kala-bulk-textarea:focus,
+.kala-bulk-modal-input:focus,
+.kala-bulk-modal-textarea:focus {
+  border-color: #103b35;
+  box-shadow: 0 0 0 3px rgba(16, 59, 53, 0.08);
+}
+
+.kala-bulk-estimate-card {
+  background: linear-gradient(135deg, #fffdf9 0%, #f2ebdd 100%);
+  border: 1.5px solid rgba(185, 154, 98, 0.58);
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(16, 59, 53, 0.07);
+}
+
+.kala-bulk-estimate-tag {
+  color: #8c6d39;
+  letter-spacing: 0.14em;
+}
+
+.kala-bulk-estimate-amount,
+.kala-bulk-orange-total,
+.kala-personal-price-tag {
+  color: #103b35;
+}
+
+.kala-bulk-estimate-moq-pill.valid,
+.kala-bulk-estimate-pill {
+  background: #edf5f2;
+  border: 1px solid rgba(16, 59, 53, 0.25);
+  color: #103b35;
+}
+
+.kala-bulk-estimate-moq-pill.under {
+  background: #fbf1f3;
+  border: 1px solid rgba(76, 41, 52, 0.3);
+  color: #4c2934;
+}
+
+.kala-bulk-badge-mini {
+  background: #103b35;
+  color: #f2ebdd;
+}
+
+.kala-bulk-green-text {
+  color: #103b35;
+}
+
+.kala-bulk-breakdown-toggle {
+  color: #103b35;
+}
+
+.kala-bulk-breakdown-toggle:hover {
+  color: #0b2925;
+}
+
+/* Step 4 Action Buttons Hierarchy */
+.kala-personal-btn {
+  border-radius: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.kala-personal-btn.cart {
+  background: #ffffff;
+  color: #103b35;
+  border: 1.5px solid #103b35;
+}
+
+.kala-personal-btn.cart:hover:not(:disabled) {
+  background: #f5efe3;
+}
+
+.kala-personal-btn.checkout {
+  background: #103b35;
+  color: #faf6ee;
+  border: 1.5px solid #103b35;
+  box-shadow: 0 8px 20px rgba(16, 59, 53, 0.22);
+}
+
+.kala-personal-btn.checkout:hover:not(:disabled) {
+  background: #0b2925;
+  border-color: #b99a62;
+  transform: translateY(-1px);
+}
+
+.kala-personal-btn.whatsapp {
+  background: #eef5f2;
+  color: #103b35;
+  border: 1px solid rgba(16, 59, 53, 0.28);
+}
+
+.kala-personal-btn.whatsapp:hover {
+  background: #103b35;
+  color: #faf6ee;
+  border-color: #103b35;
+}
+
+.kala-personal-btn.call {
+  background: #f5efe3;
+  color: #182320;
+  border: 1px solid rgba(185, 154, 98, 0.55);
+}
+
+.kala-personal-btn.call:hover {
+  background: #ebe1ce;
+  color: #103b35;
+  border-color: #b99a62;
+}
+
+/* Official GST Quotation Card & Personal Flow Accents */
+.kala-bulk-quote-cta-box {
+  background: #f8f3ea;
+  border: 1px solid rgba(185, 154, 98, 0.45);
+  border-radius: 12px;
+}
+
+.kala-bulk-quote-cta-btn {
+  background: #103b35;
+  color: #faf6ee;
+  border: 1px solid #b99a62;
+  border-radius: 8px;
+}
+
+.kala-bulk-quote-cta-btn:hover {
+  background: #0b2925;
+}
+
+.kala-personal-price-card {
+  background: linear-gradient(135deg, #fffdf9 0%, #f2ebdd 100%);
+  border: 1px solid rgba(185, 154, 98, 0.55);
+}
+
+.kala-personal-size-btn.active {
+  background: #103b35;
+  color: #faf6ee;
+  border-color: #103b35;
+}
+
+.kala-personal-size-btn:hover {
+  border-color: #103b35;
+}
+
+.kala-personal-field-label-row .field-current-size strong {
+  color: #103b35;
+}
+
+/* Modal & Toast Accents */
+.kala-bulk-modal-eyebrow,
+.kala-bulk-success-tag,
+.kala-bulk-modal-summary-val.orange,
+.kala-bulk-modal-label .req {
+  color: #103b35;
+}
+
+.kala-bulk-modal-submit,
+.kala-bulk-modal-submit-btn,
+.kala-bulk-success-cart-btn {
+  background: #103b35;
+  color: #faf6ee;
+  border-color: #103b35;
+}
+
+.kala-bulk-modal-submit:hover:not(:disabled),
+.kala-bulk-modal-submit-btn:hover:not(:disabled),
+.kala-bulk-success-cart-btn:hover {
+  background: #0b2925;
+}
+
+/* ==========================================================================
+   MOBILE & TABLET RESPONSIVE POLISH FOR STUDIO BUILDER
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .kala-bulk-builder-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .kala-bulk-badge-dark {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .kala-bulk-compact-models-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kala-builder-mode-switcher {
+    flex-direction: column;
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .kala-builder-mode-btn {
+    width: 100%;
+    flex: 0 0 auto;
+    padding: 0.62rem 0.78rem;
+  }
+
+  .kala-builder-mode-btn .mode-btn-title {
+    white-space: normal;
+  }
+
+  .kala-bulk-size-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.55rem !important;
+  }
+
+  .kala-bulk-size-card {
+    padding: 0.65rem 0.6rem !important;
+  }
+
+  .kala-bulk-size-input {
+    width: 34px !important;
+    min-width: 28px !important;
+    font-size: 0.88rem !important;
+  }
+
+  .kala-bulk-estimate-main {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .kala-bulk-estimate-right {
+    align-items: flex-start;
+  }
+}
+
+
 

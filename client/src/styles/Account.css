@@ -1,725 +1,544 @@
 /* ==========================================================================
    KALA CUSTOMER ACCOUNT & AUTHENTICATION STYLES
+   Royal Heritage Indian Contemporary Fashion Aesthetic
+   Palette: Royal Emerald #103B35, Peacock Blue #173F52, Antique Gold #B99A62,
+            Warm Ivory #F2EBDD, Heritage Wine #4C2934
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. AUTHENTICATION (LOGIN / REGISTER) PAGE & CARD
+   1. PAGE FOUNDATION & EDITORIAL HEADER
    -------------------------------------------------------------------------- */
-@keyframes kalaCardEntrance {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes kalaFormSwitch {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.kala-auth-page-wrapper {
+.kala-account-page {
+  background-color: var(--kala-warm-ivory, #F2EBDD);
   min-height: calc(100vh - 76px);
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+  padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+  color: var(--kala-royal-emerald, #103B35);
+  box-sizing: border-box;
+  background-image: 
+    radial-gradient(circle at 50% 8%, rgba(185, 154, 98, 0.08) 0%, transparent 65%),
+    radial-gradient(circle at 90% 90%, rgba(16, 59, 53, 0.03) 0%, transparent 55%);
+}
+
+.kala-account-header-luxury {
+  text-align: center;
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.kala-account-header-content {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.kala-account-header-emblem-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.kala-account-header-emblem {
+  color: var(--kala-antique-gold, #B99A62);
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.kala-account-header-eyebrow {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--kala-antique-gold, #B99A62);
+}
+
+.kala-account-title-main {
+  font-family: var(--kala-font-editorial, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.85rem, 3.8vw, 2.85rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  color: var(--kala-royal-emerald, #103B35);
+  margin: 0 0 0.35rem 0;
+  text-transform: uppercase;
+}
+
+.kala-account-subtitle {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: clamp(0.85rem, 1.1vw, 0.95rem);
+  font-weight: 400;
+  color: var(--kala-text-secondary, #4A5652);
+  margin: 0 0 0.85rem 0;
+  letter-spacing: 0.01em;
+}
+
+.kala-account-header-divider {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(2.5rem, 5vw, 4.5rem) 1.25rem;
-  background-color: #F8F4EE;
-  background-image: 
-    radial-gradient(circle at 50% 12%, rgba(232, 90, 42, 0.04) 0%, transparent 60%),
-    radial-gradient(circle at 85% 85%, rgba(0, 0, 0, 0.02) 0%, transparent 50%);
-  box-sizing: border-box;
-  width: 100%;
+  gap: 0.75rem;
+  max-width: 180px;
+  margin: 0 auto;
 }
 
-.kala-auth-card {
+.kala-account-divider-line {
+  flex: 1;
+  height: 1px;
+  background-color: var(--kala-gold-hairline, rgba(185, 154, 98, 0.35));
+}
+
+.kala-account-divider-diamond {
+  color: var(--kala-antique-gold, #B99A62);
+  font-size: 0.625rem;
+}
+
+/* Loading & Hydration State */
+.kala-account-loading-wrap {
+  min-height: 45vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.kala-account-emblem {
+  color: var(--kala-antique-gold, #B99A62);
+  font-size: 1.25rem;
+}
+
+.kala-account-emblem.spin {
+  animation: kalaEmblemSpin 2s infinite linear;
+}
+
+@keyframes kalaEmblemSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.kala-account-loading-text {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--kala-text-secondary, #4A5652);
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. AUTHENTICATION EXPERIENCE (LOGIN & CREATE ACCOUNT)
+   -------------------------------------------------------------------------- */
+.kala-account-auth-container {
+  display: flex;
+  justify-content: center;
+  padding: 0 0.5rem;
+}
+
+.kala-account-auth-card {
   background-color: #FFFFFF;
-  border: 1px solid rgba(0, 0, 0, 0.07);
-  border-radius: 20px;
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.02);
-  padding: clamp(2rem, 5vw, 2.75rem) clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--kala-gold-hairline, rgba(185, 154, 98, 0.35));
+  box-shadow: 
+    0 12px 36px rgba(16, 59, 53, 0.05),
+    0 2px 6px rgba(16, 59, 53, 0.02);
+  padding: clamp(1.5rem, 3.5vw, 2.25rem) clamp(1.25rem, 3.2vw, 2.25rem);
   max-width: 480px;
   width: 100%;
-  margin: 0 auto;
   box-sizing: border-box;
   position: relative;
-  animation: kalaCardEntrance 400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: box-shadow var(--kala-transition-normal, 0.3s ease);
 }
 
-/* KALA Brand Header */
-.kala-auth-brand-header {
+.kala-account-auth-brand {
   text-align: center;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.15rem;
 }
 
-.kala-auth-brand-logo-link {
+.kala-account-auth-logo-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 0.4rem;
-  text-decoration: none;
+  margin-bottom: 0.25rem;
 }
 
-.kala-auth-brand-logo {
-  height: 38px;
+.kala-account-auth-logo {
+  height: 36px;
   width: auto;
   object-fit: contain;
 }
 
-.kala-auth-brand-name {
-  font-family: var(--kala-font-primary, 'Inter', sans-serif);
-  font-size: 1.45rem;
-  font-weight: 900;
-  letter-spacing: 0.14em;
-  color: #111111;
-  margin: 0 0 0.2rem 0;
-  line-height: 1.1;
-}
-
-.kala-auth-brand-tagline {
-  font-family: var(--kala-font-primary, 'Inter', sans-serif);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--kala-text-secondary, #777777);
+.kala-account-auth-brand-label {
   display: block;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--kala-antique-gold, #B99A62);
 }
 
-/* Tabs */
-.kala-auth-tabs {
+/* Notices & Banners */
+.kala-account-banner-notice {
+  background-color: rgba(185, 154, 98, 0.1);
+  border: 1px solid rgba(185, 154, 98, 0.35);
+  color: var(--kala-royal-emerald, #103B35);
+  padding: 0.75rem 1rem;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.kala-account-notice-icon {
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.kala-account-banner-error {
+  background-color: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #991B1B;
+  padding: 0.75rem 1rem;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.kala-account-error-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #991B1B;
+  color: #FFFFFF;
+  font-size: 0.65rem;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.kala-account-banner-info {
+  background-color: rgba(23, 63, 82, 0.06);
+  border: 1px solid rgba(23, 63, 82, 0.25);
+  color: var(--kala-peacock-blue, #173F52);
+  padding: 0.75rem 1rem;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.kala-account-info-icon {
+  color: var(--kala-peacock-blue, #173F52);
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+/* Dual Portal Toggle (Customer vs Vendor Partner) */
+.kala-account-page .kala-account-portal-toggle {
+  display: flex !important;
+  background-color: rgba(185, 154, 98, 0.08) !important;
+  border: 1px solid rgba(185, 154, 98, 0.3) !important;
+  padding: 3px !important;
+  gap: 4px !important;
+  margin-bottom: 1.15rem !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.kala-account-page .kala-portal-btn {
+  flex: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.45rem !important;
+  padding: 0.65rem 0.5rem !important;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif) !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--kala-text-secondary, #4A5652) !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  transition: all var(--kala-transition-fast, 0.2s ease) !important;
+}
+
+.kala-account-page .kala-portal-btn:hover {
+  color: var(--kala-royal-emerald, #103B35) !important;
+  background-color: rgba(185, 154, 98, 0.12) !important;
+}
+
+.kala-account-page .kala-portal-btn.active {
+  background-color: var(--kala-royal-emerald, #103B35) !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+.kala-account-page .kala-portal-btn.active.vendor {
+  background-color: var(--kala-peacock-blue, #173F52) !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+/* Auth Tabs */
+.kala-account-tabs {
   position: relative;
   display: flex;
-  border-bottom: 1.5px solid rgba(0, 0, 0, 0.08);
-  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(185, 154, 98, 0.28);
+  margin-bottom: 1.25rem;
 }
 
-.kala-auth-tab {
+.kala-account-tab {
   flex: 1;
   background: transparent;
   border: none;
-  padding: 0.85rem 0.5rem;
-  font-family: var(--kala-font-primary, 'Inter', sans-serif);
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  padding: 0.75rem 0.5rem;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #666666;
+  color: var(--kala-text-muted, #727F7A);
   cursor: pointer;
-  text-align: center;
-  transition: color 220ms ease;
+  transition: color var(--kala-transition-fast, 0.2s ease);
   position: relative;
-  outline: none;
+  z-index: 2;
 }
 
-.kala-auth-tab:hover {
-  color: #111111;
+.kala-account-tab:hover {
+  color: var(--kala-royal-emerald, #103B35);
 }
 
-.kala-auth-tab.active {
-  color: var(--kala-orange, #E85A2A);
-  font-weight: 800;
+.kala-account-tab.active {
+  color: var(--kala-royal-emerald, #103B35);
 }
 
-.kala-auth-tab-slider {
+.kala-account-tab-slider {
   position: absolute;
-  bottom: -1.5px;
+  bottom: -1px;
   left: 0;
   width: 50%;
-  height: 2.5px;
-  background-color: var(--kala-orange, #E85A2A);
-  border-radius: 2px;
-  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  height: 2px;
+  background-color: var(--kala-royal-emerald, #103B35);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 3;
 }
 
-/* Form Pane Switch Animation */
-.kala-auth-form-pane {
-  animation: kalaFormSwitch 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+/* Form Pane Header */
+.kala-account-pane-header {
+  margin-bottom: 1.15rem;
+  text-align: left;
 }
 
-.kala-auth-title {
-  font-family: var(--kala-font-primary, 'Inter', sans-serif);
-  font-size: clamp(1.4rem, 2.5vw, 1.65rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+.kala-account-pane-title {
+  font-family: var(--kala-font-editorial, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--kala-royal-emerald, #103B35);
+  margin: 0 0 0.25rem 0;
   line-height: 1.2;
-  margin: 0 0 0.4rem 0;
 }
 
-.kala-auth-title-dark {
-  color: #111111;
+.kala-account-pane-desc {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.8125rem;
+  color: var(--kala-text-secondary, #4A5652);
+  margin: 0;
+  line-height: 1.45;
 }
 
-.kala-auth-title-orange {
-  color: var(--kala-orange, #E85A2A);
-}
-
-.kala-auth-desc {
-  font-size: 0.9rem;
-  color: #666666;
-  line-height: 1.5;
-  margin: 0 0 1.5rem 0;
-}
-
-.kala-auth-form {
+/* Form Groups & Inputs */
+.kala-account-form {
   display: flex;
   flex-direction: column;
-  gap: 1.2rem;
+  gap: 0.95rem;
 }
 
-/* Inputs with Icons & Focus states */
-.kala-input-with-icon {
-  position: relative;
-  display: flex;
-  align-items: center;
-  width: 100%;
+.kala-account-form-grid-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
 }
 
-.kala-input-icon {
-  position: absolute;
-  left: 1rem;
-  color: #888888;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  transition: color 200ms ease;
-  z-index: 1;
-}
-
-.kala-input-with-icon:focus-within .kala-input-icon {
-  color: var(--kala-orange, #E85A2A);
-}
-
-.kala-form-input {
-  width: 100%;
-  height: 48px;
-  border: 1.5px solid #E5E0D8;
-  border-radius: 12px;
-  background-color: #FFFFFF;
-  font-family: var(--kala-font-primary, 'Inter', sans-serif);
-  font-size: 0.92rem;
-  color: #111111;
-  padding: 0 1rem;
-  transition: border-color 200ms ease, box-shadow 200ms ease;
-  outline: none;
-  box-sizing: border-box;
-}
-
-.kala-form-input.has-icon {
-  padding-left: 2.85rem;
-}
-
-.kala-form-input.has-toggle {
-  padding-right: 2.85rem;
-}
-
-.kala-form-input:focus {
-  border-color: var(--kala-orange, #E85A2A);
-  box-shadow: 0 0 0 3px rgba(232, 90, 42, 0.12);
-}
-
-.kala-form-input.error {
-  border-color: #DC2626;
-}
-
-.kala-form-input::placeholder {
-  color: #999999;
-}
-
-/* Password Toggle Button */
-.kala-password-toggle-btn {
-  position: absolute;
-  right: 0.75rem;
-  top: 50%;
-  transform: translateY(-50%);
-  background: none;
-  border: none;
-  padding: 0.35rem;
-  color: #888888;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 6px;
-  transition: color 180ms ease, background-color 180ms ease;
-  z-index: 1;
-}
-
-.kala-password-toggle-btn:hover {
-  color: #111111;
-  background-color: rgba(0, 0, 0, 0.04);
-}
-
-/* Remember Me & Forgot Password */
-.kala-auth-options-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  margin-top: -0.25rem;
-  margin-bottom: 0.25rem;
-}
-
-.kala-remember-me-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.85rem;
-  color: #444444;
-  cursor: pointer;
-  user-select: none;
-}
-
-.kala-remember-checkbox {
-  width: 16px;
-  height: 16px;
-  accent-color: var(--kala-orange, #E85A2A);
-  cursor: pointer;
-}
-
-.kala-forgot-link {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--kala-orange, #E85A2A);
-  background: transparent;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  transition: opacity 180ms ease;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.kala-forgot-link:hover {
-  opacity: 0.85;
-}
-
-/* Submit Button */
-.kala-auth-submit-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  width: 100%;
-  height: 50px;
-  border-radius: 12px;
-  background-color: var(--kala-orange, #E85A2A);
-  color: #FFFFFF;
-  font-family: var(--kala-font-primary, 'Inter', sans-serif);
-  font-size: 0.92rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border: none;
-  cursor: pointer;
-  transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
-  margin-top: 0.5rem;
-  box-shadow: 0 4px 14px rgba(232, 90, 42, 0.2);
-}
-
-.kala-auth-submit-btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(232, 90, 42, 0.28);
-  background-color: #D94700;
-}
-
-.kala-auth-submit-btn:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-}
-
-.kala-auth-submit-arrow {
-  font-size: 1.1rem;
-  transition: transform 200ms ease;
-}
-
-.kala-auth-submit-btn:hover:not(:disabled) .kala-auth-submit-arrow {
-  transform: translateX(3px);
-}
-
-/* Footer Switch */
-.kala-auth-footer-switch {
-  margin-top: 1.75rem;
-  text-align: center;
-  font-size: 0.88rem;
-  color: #666666;
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
-  padding-top: 1.25rem;
-}
-
-.kala-auth-switch-btn {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--kala-orange, #E85A2A);
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  transition: opacity 180ms ease;
-}
-
-.kala-auth-switch-btn:hover {
-  opacity: 0.85;
-}
-
-/* Banners */
-.kala-auth-banner-error {
-  background-color: #fef2f2;
-  border: 1px solid #f87171;
-  color: #b91c1c;
-  padding: 0.75rem 1rem;
-  border-radius: 10px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  margin-bottom: 1rem;
-  animation: kalaFormSwitch 250ms ease both;
-}
-
-.kala-auth-banner-info {
-  background-color: rgba(232, 90, 42, 0.08);
-  border: 1px solid rgba(232, 90, 42, 0.25);
-  color: #111111;
-  padding: 0.85rem 1rem;
-  border-radius: 10px;
-  font-size: 0.85rem;
-  line-height: 1.45;
-  margin-bottom: 1.25rem;
-  animation: kalaFormSwitch 250ms ease both;
-}
-
-.kala-auth-banner-notice {
-  background-color: rgba(234, 88, 12, 0.08);
-  border: 1px solid var(--kala-orange, #E85A2A);
-  color: var(--kala-orange, #E85A2A);
-  padding: 0.85rem 1.15rem;
-  border-radius: 10px;
-  margin-bottom: 1.5rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  line-height: 1.4;
-  animation: kalaFormSwitch 250ms ease both;
-}
-
-/* Accessibility / Reduced Motion */
-@media (prefers-reduced-motion: reduce) {
-  .kala-auth-card,
-  .kala-auth-form-pane,
-  .kala-auth-tab-slider,
-  .kala-auth-submit-btn,
-  .kala-auth-submit-arrow,
-  .kala-auth-banner-info,
-  .kala-auth-banner-notice,
-  .kala-auth-banner-error {
-    animation: none !important;
-    transition: none !important;
-    transform: none !important;
+@media (max-width: 480px) {
+  .kala-account-form-grid-two {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
   }
 }
 
-.kala-account-page {
-  padding-top: clamp(2rem, 4vw, 3.5rem);
-  padding-bottom: clamp(3rem, 6vw, 5rem);
-  max-width: 900px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* --------------------------------------------------------------------------
-   2. CUSTOMER DASHBOARD & PROFILE
-   -------------------------------------------------------------------------- */
-.kala-account-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  border-bottom: 1px solid var(--kala-border);
-  padding-bottom: 1.5rem;
-  margin-bottom: 2rem;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.kala-logout-btn {
-  background: transparent;
-  border: 1px solid var(--kala-border);
-  color: var(--kala-black);
-  padding: 0.6rem 1.25rem;
-  font-family: var(--kala-font-primary);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all var(--kala-transition-fast);
-}
-
-.kala-logout-btn:hover {
-  background-color: #dc2626;
-  border-color: #dc2626;
-  color: var(--kala-white);
-}
-
-.kala-profile-card {
-  background-color: var(--kala-white);
-  border: 1px solid var(--kala-border);
-  padding: 1.5rem;
-  margin-bottom: 2.5rem;
-}
-
-.kala-profile-title {
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--kala-black);
-  margin-bottom: 1rem;
-  border-bottom: 1px solid var(--kala-border);
-  padding-bottom: 0.5rem;
-}
-
-.kala-profile-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 1.25rem;
-}
-
-.kala-profile-item-label {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--kala-text-secondary);
-  text-transform: uppercase;
-  margin-bottom: 0.25rem;
-}
-
-.kala-profile-item-val {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--kala-black);
-}
-
-/* --------------------------------------------------------------------------
-   3. CUSTOMER ORDERS SECTION
-   -------------------------------------------------------------------------- */
-.kala-orders-section-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--kala-black);
-  margin-bottom: 1.25rem;
-}
-
-.kala-orders-list {
+.kala-account-form-group {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 0.35rem;
+  text-align: left;
 }
 
-.kala-order-summary-card {
-  background-color: var(--kala-white);
-  border: 1px solid var(--kala-border);
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  transition: border-color var(--kala-transition-fast), box-shadow var(--kala-transition-fast);
-}
-
-.kala-order-summary-card:hover {
-  border-color: var(--kala-black);
-  box-shadow: 0 4px 16px rgba(17, 17, 17, 0.05);
-}
-
-.kala-order-summary-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  border-bottom: 1px solid rgba(229, 226, 221, 0.7);
-  padding-bottom: 0.75rem;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.kala-order-summary-id {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--kala-black);
-  letter-spacing: 0.04em;
-}
-
-.kala-order-summary-id strong {
-  color: var(--kala-orange);
-}
-
-.kala-order-summary-date {
-  font-size: 0.8125rem;
-  color: var(--kala-text-secondary);
-}
-
-.kala-order-summary-body {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.kala-order-summary-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.8125rem;
+.kala-account-form-label {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.72rem;
   font-weight: 600;
-  color: #15803d;
-  background-color: #ecfdf5;
-  padding: 0.35rem 0.75rem;
-}
-
-.kala-order-summary-total {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--kala-black);
-}
-
-.kala-order-view-btn {
-  display: inline-flex;
-  padding: 0.6rem 1.25rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+  color: var(--kala-royal-emerald, #103B35);
 }
 
-/* Empty Orders State */
-.kala-orders-empty {
-  text-align: center;
-  padding: 4.5rem 1.5rem;
-  background-color: var(--kala-white);
-  border: 1px dashed var(--kala-border);
+.kala-required {
+  color: #991B1B;
+  margin-left: 2px;
 }
 
-.kala-orders-empty-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  margin-bottom: 0.5rem;
-  color: var(--kala-black);
-}
-
-.kala-orders-empty-desc {
-  color: var(--kala-text-secondary);
-  margin-bottom: 1.5rem;
-  font-size: 0.95rem;
-}
-
-/* --------------------------------------------------------------------------
-   3. PASSWORD VISIBILITY & LIVE STRENGTH INDICATOR
-   -------------------------------------------------------------------------- */
-.kala-password-input-wrap {
+.kala-account-input-wrap {
   position: relative;
   display: flex;
   align-items: center;
   width: 100%;
 }
 
-.kala-password-input-wrap .kala-form-input {
+.kala-account-input-icon {
+  position: absolute;
+  left: 0.95rem;
+  color: var(--kala-antique-gold, #B99A62);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.kala-account-input {
+  width: 100%;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.875rem;
+  color: var(--kala-royal-emerald, #103B35);
+  background-color: #FFFFFF;
+  border: 1px solid var(--kala-gold-hairline, rgba(185, 154, 98, 0.35));
+  padding: 0.75rem 1rem;
+  border-radius: 0;
+  box-sizing: border-box;
+  transition: border-color var(--kala-transition-fast, 0.2s ease), box-shadow var(--kala-transition-fast, 0.2s ease);
+}
+
+.kala-account-input.has-icon {
+  padding-left: 2.65rem;
+}
+
+.kala-account-input.has-toggle {
   padding-right: 2.75rem;
 }
 
-.kala-password-toggle-btn {
+.kala-account-input:focus {
+  outline: none;
+  border-color: var(--kala-royal-emerald, #103B35);
+  box-shadow: 0 0 0 3px rgba(16, 59, 53, 0.08);
+}
+
+.kala-account-input.has-error {
+  border-color: #DC2626;
+  background-color: #FFFDFD;
+}
+
+.kala-account-password-toggle {
   position: absolute;
   right: 0.75rem;
-  top: 50%;
-  transform: translateY(-50%);
   background: transparent;
   border: none;
-  padding: 0.25rem;
-  color: var(--kala-text-secondary);
+  color: var(--kala-text-muted, #727F7A);
   cursor: pointer;
-  display: inline-flex;
+  padding: 0.35rem;
+  display: flex;
   align-items: center;
   justify-content: center;
-  transition: color var(--kala-transition-fast);
+  transition: color var(--kala-transition-fast, 0.2s ease);
+  z-index: 2;
 }
 
-.kala-password-toggle-btn:hover {
-  color: var(--kala-black);
+.kala-account-password-toggle:hover {
+  color: var(--kala-royal-emerald, #103B35);
 }
 
-.kala-password-toggle-btn:focus-visible {
-  outline: 2px solid var(--kala-orange);
-  outline-offset: 2px;
+.kala-account-field-error {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.72rem;
+  color: #DC2626;
+  margin-top: 0.15rem;
+  line-height: 1.35;
 }
 
-.kala-password-strength {
-  margin-top: 0.6rem;
-  padding: 0.85rem;
-  background-color: #fafafa;
-  border: 1px solid var(--kala-border);
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+/* Password Security & Strength Meter */
+.kala-password-strength-luxury {
+  margin-top: 0.65rem;
+  padding: 0.75rem 0.85rem;
+  background-color: rgba(185, 154, 98, 0.06);
+  border: 1px solid rgba(185, 154, 98, 0.22);
 }
 
-.kala-strength-header {
+.kala-strength-meta {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 0.45rem;
 }
 
 .kala-strength-title {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--kala-black);
-}
-
-.kala-strength-badge {
-  padding: 0.15rem 0.5rem;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
   font-size: 0.6875rem;
   font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  color: var(--kala-royal-emerald, #103B35);
 }
 
-.kala-strength-badge.weak {
-  background-color: #fee2e2;
-  color: #b91c1c;
+.kala-strength-pill {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.45rem;
 }
 
-.kala-strength-badge.fair {
-  background-color: #ffedd5;
-  color: #c2410c;
+.kala-strength-pill.weak {
+  color: #DC2626;
+  background-color: #FEE2E2;
 }
 
-.kala-strength-badge.good {
-  background-color: #fef9c3;
-  color: #854d0e;
+.kala-strength-pill.fair {
+  color: #D97706;
+  background-color: #FEF3C7;
 }
 
-.kala-strength-badge.strong {
-  background-color: #dcfce7;
-  color: #15803d;
+.kala-strength-pill.good {
+  color: var(--kala-peacock-blue, #173F52);
+  background-color: #E0F2FE;
+}
+
+.kala-strength-pill.strong {
+  color: var(--kala-royal-emerald, #103B35);
+  background-color: #DCFCE7;
 }
 
 .kala-strength-track {
-  height: 4px;
-  background-color: #e5e7eb;
   width: 100%;
+  height: 3px;
+  background-color: rgba(185, 154, 98, 0.25);
+  margin-bottom: 0.65rem;
   overflow: hidden;
 }
 
@@ -729,98 +548,905 @@
 }
 
 .kala-strength-bar.weak {
-  background-color: #ef4444;
+  background-color: #DC2626;
 }
 
 .kala-strength-bar.fair {
-  background-color: #f97316;
+  background-color: #D97706;
 }
 
 .kala-strength-bar.good {
-  background-color: #eab308;
+  background-color: var(--kala-peacock-blue, #173F52);
 }
 
 .kala-strength-bar.strong {
-  background-color: #22c55e;
+  background-color: var(--kala-royal-emerald, #103B35);
 }
 
-.kala-strength-criteria {
+.kala-strength-criteria-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.35rem;
-  margin-top: 0.25rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem 0.75rem;
 }
 
-@media (min-width: 480px) {
-  .kala-strength-criteria {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.kala-criterion-item {
+.kala-criterion {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  font-size: 0.75rem;
-  color: var(--kala-text-secondary);
-  transition: color var(--kala-transition-fast);
+  gap: 0.35rem;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.6875rem;
+  color: var(--kala-text-muted, #727F7A);
+  transition: color 0.2s ease;
 }
 
-.kala-criterion-item.valid {
-  color: #15803d;
+.kala-criterion.met {
+  color: var(--kala-royal-emerald, #103B35);
   font-weight: 600;
 }
 
-.kala-criterion-icon {
-  width: 13px;
-  height: 13px;
+.kala-criterion-bullet {
+  font-weight: bold;
+}
+
+/* Options Row: Remember Me & Forgot Password */
+.kala-account-options-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.25rem;
+}
+
+.kala-account-checkbox-label {
   display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.kala-account-checkbox {
+  accent-color: var(--kala-royal-emerald, #103B35);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.kala-account-checkbox-text {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.8125rem;
+  color: var(--kala-text-secondary, #4A5652);
+}
+
+.kala-account-forgot-btn {
+  background: transparent;
+  border: none;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.8125rem;
+  color: var(--kala-antique-gold, #B99A62);
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  transition: color var(--kala-transition-fast, 0.2s ease);
+}
+
+.kala-account-forgot-btn:hover {
+  color: var(--kala-royal-emerald, #103B35);
+}
+
+/* Form Action Button */
+.kala-account-submit-btn {
+  background-color: var(--kala-royal-emerald, #103B35);
+  color: #FFFFFF;
+  border: 1px solid var(--kala-gold-hairline, rgba(185, 154, 98, 0.35));
+  padding: 0.95rem 1.75rem;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 100%;
+  margin-top: 0.5rem;
+  transition: all var(--kala-transition-fast, 0.2s ease);
+}
+
+.kala-account-submit-btn:hover:not(:disabled) {
+  background-color: var(--kala-emerald-deep, #0B2925);
+  border-color: var(--kala-antique-gold, #B99A62);
+}
+
+.kala-account-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.kala-account-btn-arrow {
+  font-size: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.kala-account-submit-btn:hover:not(:disabled) .kala-account-btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Switch Links */
+.kala-account-switch-wrap {
+  text-align: center;
+  margin-top: 1.25rem;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.8125rem;
+  color: var(--kala-text-secondary, #4A5652);
+}
+
+.kala-account-switch-btn {
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  color: var(--kala-royal-emerald, #103B35);
+  cursor: pointer;
+  padding: 0;
+  margin-left: 0.35rem;
+  text-decoration: underline;
+}
+
+.kala-account-switch-btn:hover {
+  color: var(--kala-antique-gold, #B99A62);
+}
+
+.kala-account-switch-inline-btn {
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+  margin-left: 0.25rem;
+}
+
+.kala-account-vendor-footer {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(185, 154, 98, 0.25);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.kala-account-vendor-footer-text {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.78rem;
+  color: var(--kala-text-secondary, #4A5652);
+}
+
+.kala-account-vendor-footer-link {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--kala-peacock-blue, #173F52);
+  text-decoration: none;
+  transition: color var(--kala-transition-fast, 0.2s ease);
+}
+
+.kala-account-vendor-footer-link:hover {
+  color: var(--kala-royal-emerald, #103B35);
+  text-decoration: underline;
+}
+
+/* Vendor Onboarding Notice Box in Registration Tab */
+.kala-account-vendor-notice-box {
+  background-color: rgba(23, 63, 82, 0.05);
+  border: 1px solid rgba(23, 63, 82, 0.25);
+  padding: 1.15rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.kala-account-vendor-notice-title {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--kala-peacock-blue, #173F52);
+  margin-bottom: 0.35rem;
+}
+
+.kala-account-vendor-notice-desc {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.8125rem;
+  color: var(--kala-text-secondary, #4A5652);
+  margin: 0 0 0.85rem 0;
+  line-height: 1.45;
+}
+
+.kala-account-vendor-notice-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: var(--kala-peacock-blue, #173F52);
+  color: #FFFFFF;
+  padding: 0.55rem 1.15rem;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color var(--kala-transition-fast, 0.2s ease);
+}
+
+.kala-account-vendor-notice-btn:hover {
+  background-color: var(--kala-royal-emerald, #103B35);
+}
+
+/* --------------------------------------------------------------------------
+   3. AUTHENTICATED CUSTOMER DASHBOARD
+   -------------------------------------------------------------------------- */
+.kala-account-welcome-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #FFFFFF;
+  border: 1px solid var(--kala-gold-hairline, rgba(185, 154, 98, 0.35));
+  padding: 1rem clamp(1.25rem, 2.5vw, 1.75rem);
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.kala-account-welcome-info {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.kala-account-welcome-greeting {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.95rem;
+  color: var(--kala-text-secondary, #4A5652);
+}
+
+.kala-account-welcome-name {
+  color: var(--kala-royal-emerald, #103B35);
+}
+
+.kala-account-patron-badge {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--kala-antique-gold, #B99A62);
+  background-color: rgba(185, 154, 98, 0.12);
+  padding: 0.25rem 0.65rem;
+}
+
+.kala-account-logout-btn {
+  background: transparent;
+  border: 1px solid rgba(16, 59, 53, 0.35);
+  color: var(--kala-royal-emerald, #103B35);
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: all var(--kala-transition-fast, 0.2s ease);
+}
+
+.kala-account-logout-btn:hover {
+  background-color: var(--kala-royal-emerald, #103B35);
+  color: #FFFFFF;
+}
+
+/* Vendor Banner */
+.kala-account-vendor-banner {
+  background-color: #FFFFFF;
+  border: 1px solid var(--kala-gold-hairline, rgba(185, 154, 98, 0.35));
+  padding: 1.15rem 1.5rem;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.kala-account-vendor-banner.active-partner {
+  background-color: #173F52;
+  border-color: var(--kala-antique-gold, #B99A62);
+  color: #FFFFFF;
+}
+
+.kala-account-vendor-banner-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.kala-account-vendor-banner-eyebrow {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--kala-antique-gold, #B99A62);
+}
+
+.kala-account-vendor-banner-title {
+  font-family: var(--kala-font-editorial, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.kala-account-vendor-banner-text {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.875rem;
+  color: var(--kala-text-secondary, #4A5652);
+}
+
+.kala-account-vendor-link {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--kala-peacock-blue, #173F52);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.kala-account-vendor-link:hover {
+  text-decoration: underline;
+  color: var(--kala-royal-emerald, #103B35);
+}
+
+.kala-account-vendor-banner-btn {
+  background-color: var(--kala-antique-gold, #B99A62);
+  color: #103B35;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.65rem 1.25rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all var(--kala-transition-fast, 0.2s ease);
+}
+
+.kala-account-vendor-banner-btn:hover {
+  background-color: #FFFFFF;
+  color: var(--kala-peacock-blue, #173F52);
+}
+
+/* Dashboard Two-Column Grid */
+.kala-account-dashboard-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .kala-account-dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* Generic Account Card */
+.kala-account-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--kala-gold-hairline, rgba(185, 154, 98, 0.35));
+  padding: clamp(1.5rem, 3vw, 2rem);
+  box-shadow: 
+    0 8px 24px rgba(16, 59, 53, 0.03),
+    0 2px 4px rgba(16, 59, 53, 0.02);
+}
+
+.kala-account-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(185, 154, 98, 0.25);
+}
+
+.kala-account-card-emblem {
+  color: var(--kala-antique-gold, #B99A62);
+  font-size: 0.75rem;
+}
+
+.kala-account-card-title {
+  font-family: var(--kala-font-editorial, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--kala-royal-emerald, #103B35);
+  margin: 0;
+  text-transform: uppercase;
+}
+
+/* Customer Profile Column */
+.kala-account-avatar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.kala-account-avatar-monogram {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: rgba(185, 154, 98, 0.12);
+  border: 1px solid var(--kala-antique-gold, #B99A62);
+  color: var(--kala-royal-emerald, #103B35);
+  font-family: var(--kala-font-editorial, 'Cormorant Garamond', serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
-/* Mobile Responsive Optimization */
-@media (max-width: 480px) {
-  .kala-account-page {
-    padding-top: 1.25rem;
-    padding-bottom: 2.5rem;
-  }
-
-  .kala-auth-card {
-    padding: 1.25rem 1rem;
-    border-radius: 8px;
-  }
-
-  .kala-auth-title {
-    font-size: 1.2rem;
-  }
-
-  .kala-auth-desc {
-    font-size: 0.825rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .kala-auth-submit-btn {
-    min-height: 48px;
-    font-size: 0.85rem;
-  }
-
-  .kala-password-toggle-btn {
-    min-width: 44px;
-    min-height: 44px;
-    right: 0.25rem;
-  }
-
-  .kala-auth-banner-error {
-    font-size: 0.8125rem;
-    padding: 0.65rem 0.85rem;
-    overflow-wrap: break-word;
-  }
-
-  .kala-profile-card,
-  .kala-order-summary-card {
-    padding: 1rem;
-  }
+.kala-account-avatar-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
 }
 
+.kala-account-avatar-name {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--kala-royal-emerald, #103B35);
+}
+
+.kala-account-avatar-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.72rem;
+  color: var(--kala-text-secondary, #4A5652);
+}
+
+.kala-account-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #10B981;
+}
+
+.kala-account-details-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(185, 154, 98, 0.22);
+  margin-bottom: 1.5rem;
+}
+
+.kala-account-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.kala-account-detail-label {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--kala-antique-gold, #B99A62);
+}
+
+.kala-account-detail-val {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.925rem;
+  font-weight: 600;
+  color: var(--kala-royal-emerald, #103B35);
+  word-break: break-all;
+}
+
+.kala-account-quick-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.kala-account-quick-title {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--kala-text-secondary, #4A5652);
+}
+
+.kala-account-quick-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.kala-account-quick-pill {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--kala-royal-emerald, #103B35);
+  background-color: rgba(185, 154, 98, 0.08);
+  border: 1px solid rgba(185, 154, 98, 0.25);
+  padding: 0.35rem 0.65rem;
+  text-decoration: none;
+  transition: all var(--kala-transition-fast, 0.2s ease);
+}
+
+.kala-account-quick-pill:hover {
+  background-color: var(--kala-royal-emerald, #103B35);
+  color: #FFFFFF;
+}
+
+/* Orders Column */
+.kala-account-orders-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.kala-account-orders-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--kala-gold-hairline, rgba(185, 154, 98, 0.35));
+  gap: 1rem;
+}
+
+.kala-account-orders-eyebrow {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--kala-antique-gold, #B99A62);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.kala-account-orders-title {
+  font-family: var(--kala-font-editorial, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.5rem, 2.8vw, 1.95rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--kala-royal-emerald, #103B35);
+  margin: 0;
+  line-height: 1.1;
+}
+
+.kala-account-view-all-orders-btn {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--kala-royal-emerald, #103B35);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--kala-antique-gold, #B99A62);
+  transition: all var(--kala-transition-fast, 0.2s ease);
+}
+
+.kala-account-view-all-orders-btn:hover {
+  color: var(--kala-antique-gold, #B99A62);
+}
+
+.kala-account-orders-loading {
+  background-color: #FFFFFF;
+  border: 1px solid var(--kala-gold-hairline, rgba(185, 154, 98, 0.35));
+  padding: 3.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.kala-account-retry-btn {
+  background: transparent;
+  border: 1px solid currentColor;
+  color: inherit;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Empty Orders State */
+.kala-account-orders-empty {
+  text-align: center;
+  padding: clamp(2.5rem, 5vw, 4rem) 1.5rem;
+}
+
+.kala-account-empty-emblem {
+  color: var(--kala-antique-gold, #B99A62);
+  font-size: 1.25rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.kala-account-empty-eyebrow {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--kala-antique-gold, #B99A62);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.kala-account-empty-title {
+  font-family: var(--kala-font-editorial, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--kala-royal-emerald, #103B35);
+  margin: 0 0 0.75rem 0;
+  text-transform: uppercase;
+}
+
+.kala-account-empty-desc {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.875rem;
+  color: var(--kala-text-secondary, #4A5652);
+  max-width: 440px;
+  margin: 0 auto 1.75rem auto;
+  line-height: 1.6;
+}
+
+.kala-account-empty-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.kala-account-empty-btn-primary {
+  background-color: var(--kala-royal-emerald, #103B35);
+  color: #FFFFFF;
+  border: 1px solid var(--kala-gold-hairline, rgba(185, 154, 98, 0.35));
+  padding: 0.75rem 1.45rem;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all var(--kala-transition-fast, 0.2s ease);
+}
+
+.kala-account-empty-btn-primary:hover {
+  background-color: var(--kala-emerald-deep, #0B2925);
+  border-color: var(--kala-antique-gold, #B99A62);
+}
+
+.kala-account-empty-btn-secondary {
+  background-color: transparent;
+  color: var(--kala-royal-emerald, #103B35);
+  border: 1px solid var(--kala-royal-emerald, #103B35);
+  padding: 0.75rem 1.45rem;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all var(--kala-transition-fast, 0.2s ease);
+}
+
+.kala-account-empty-btn-secondary:hover {
+  background-color: var(--kala-royal-emerald, #103B35);
+  color: #FFFFFF;
+}
+
+/* Order Summary Cards */
+.kala-account-orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.kala-account-order-card {
+  padding: 1.25rem 1.5rem;
+  transition: border-color var(--kala-transition-fast, 0.2s ease), box-shadow var(--kala-transition-fast, 0.2s ease);
+}
+
+.kala-account-order-card:hover {
+  border-color: var(--kala-antique-gold, #B99A62);
+  box-shadow: 0 6px 18px rgba(16, 59, 53, 0.05);
+}
+
+.kala-account-order-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(185, 154, 98, 0.22);
+  margin-bottom: 0.85rem;
+}
+
+.kala-account-order-id-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.kala-account-order-label {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--kala-antique-gold, #B99A62);
+}
+
+.kala-account-order-id {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--kala-royal-emerald, #103B35);
+}
+
+.kala-account-order-date {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  color: var(--kala-text-muted, #727F7A);
+}
+
+.kala-account-order-card-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.kala-account-order-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.kala-account-order-badge-row {
+  display: flex;
+  align-items: center;
+}
+
+.kala-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+}
+
+.kala-status-pill .kala-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.kala-status-pill.status-pending {
+  background-color: #FEF3C7;
+  color: #92400E;
+}
+.kala-status-pill.status-pending .kala-status-dot {
+  background-color: #D97706;
+}
+
+.kala-status-pill.status-confirmed,
+.kala-status-pill.status-processing {
+  background-color: #E0F2FE;
+  color: #0369A1;
+}
+.kala-status-pill.status-confirmed .kala-status-dot,
+.kala-status-pill.status-processing .kala-status-dot {
+  background-color: #0284C7;
+}
+
+.kala-status-pill.status-shipped,
+.kala-status-pill.status-delivered {
+  background-color: #DCFCE7;
+  color: #15803D;
+}
+.kala-status-pill.status-shipped .kala-status-dot,
+.kala-status-pill.status-delivered .kala-status-dot {
+  background-color: #10B981;
+}
+
+.kala-status-pill.status-cancelled {
+  background-color: #FEE2E2;
+  color: #991B1B;
+}
+.kala-status-pill.status-cancelled .kala-status-dot {
+  background-color: #DC2626;
+}
+
+.kala-account-order-items-count {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.8125rem;
+  color: var(--kala-text-secondary, #4A5652);
+}
+
+.kala-account-order-action-col {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.kala-account-order-total-price {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--kala-royal-emerald, #103B35);
+  letter-spacing: -0.01em;
+}
+
+.kala-account-order-detail-btn {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--kala-royal-emerald, #103B35);
+  border: 1px solid rgba(16, 59, 53, 0.35);
+  padding: 0.45rem 0.85rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all var(--kala-transition-fast, 0.2s ease);
+}
+
+.kala-account-order-detail-btn:hover {
+  background-color: var(--kala-royal-emerald, #103B35);
+  color: #FFFFFF;
+}

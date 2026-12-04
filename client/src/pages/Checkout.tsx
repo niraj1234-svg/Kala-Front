@@ -308,8 +308,8 @@ export const Checkout: React.FC = () => {
           <p className="kala-cart-empty-desc">
             Your cart has no items to checkout. Add items from the collection to proceed.
           </p>
-          <Link to="/shop" className="kala-btn kala-btn-primary">
-            CONTINUE SHOPPING
+          <Link to="/" className="kala-btn kala-btn-primary">
+            RETURN TO HOME
           </Link>
         </div>
       </main>
@@ -475,6 +475,34 @@ export const Checkout: React.FC = () => {
       return
     }
 
+    // Guard: Verify all custom apparel artwork is safely uploaded to cloud storage before placing order
+    const unreadyCustomItem = checkoutItems.find((item: any) => {
+      if (item.customization?.productionReady === false) return true
+      if (item.customization?.layers) {
+        const layers = item.customization.layers
+        for (const view of Object.keys(layers)) {
+          const list = layers[view]
+          if (Array.isArray(list)) {
+            for (const layer of list) {
+              if (layer.type === 'image' && layer.visible !== false) {
+                if (!layer.assetKey || layer.uploadStatus === 'pending' || layer.uploadStatus === 'failed') {
+                  return true
+                }
+              }
+            }
+          }
+        }
+      }
+      return false
+    })
+
+    if (unreadyCustomItem) {
+      setOrderError(
+        `Artwork for "${unreadyCustomItem.name || 'custom item'}" is not fully stored in cloud storage. Please return to your cart and edit/re-upload before checking out.`
+      )
+      return
+    }
+
     setIsSubmitting(true)
 
     // Construct server-safe payload (server authoritatively calculates discount & total)
@@ -517,6 +545,55 @@ export const Checkout: React.FC = () => {
         setPendingOrderId(response.orderId)
       }
 
+      // 1.1 Zero-Rupee Checkout Bypass: Skip Razorpay completely for ₹0 orders
+      if (activeOrder?.pricing?.total === 0 || activeOrder?.payment?.method === 'zero_value_checkout') {
+        if (activeOrder) {
+          try {
+            saveOrder({
+              orderId: activeOrder.orderId,
+              createdAt: activeOrder.createdAt,
+              customer: {
+                firstName: activeOrder.customer.firstName,
+                lastName: activeOrder.customer.lastName,
+                email: activeOrder.customer.email,
+                phone: activeOrder.customer.phone,
+              },
+              shippingAddress: {
+                addressLine1: formData.addressLine1.trim(),
+                addressLine2: formData.addressLine2.trim() || undefined,
+                city: formData.city.trim(),
+                state: formData.state.trim(),
+                pinCode: formData.pinCode.trim(),
+              },
+              items: activeOrder.items.map((it: any) => ({
+                productId: it.productId,
+                name: it.name,
+                size: it.size,
+                quantity: it.quantity,
+                price: it.price,
+                image: it.image,
+                customization: it.customization,
+              })),
+              subtotal: activeOrder.pricing.subtotal,
+              shipping: activeOrder.pricing.shipping,
+              total: activeOrder.pricing.total,
+              status: 'confirmed',
+            })
+          } catch {
+            // Ignore localStorage failure
+          }
+        }
+
+        if (isBundleCheckout) {
+          sessionStorage.removeItem('kala_active_bundle')
+        } else {
+          clearCart()
+        }
+        setPendingOrderId(null)
+        navigate(`/order-confirmation/${targetOrderId}`)
+        return
+      }
+
       // 2. Ensure Razorpay Checkout SDK is loaded
       const isLoaded = await loadRazorpayScript()
       if (!isLoaded || typeof window === 'undefined' || !window.Razorpay) {
@@ -530,6 +607,25 @@ export const Checkout: React.FC = () => {
 
       if (!razorpayOrder || !razorpayOrder.order_id) {
         throw new Error(razorpayOrder?.message || 'Failed to initialize Razorpay checkout.')
+      }
+
+      // 3.1 Simulated Local Test Mode Bypass for Localhost Development
+      if ((razorpayOrder as any).isSimulated) {
+        console.log('[Checkout] Processing simulated local test payment for order:', targetOrderId)
+        await verifyRazorpayPayment({
+          razorpay_order_id: razorpayOrder.order_id,
+          razorpay_payment_id: `pay_test_${Date.now()}`,
+          razorpay_signature: 'mock_test_signature',
+          orderId: targetOrderId,
+        })
+        if (isBundleCheckout) {
+          sessionStorage.removeItem('kala_active_bundle')
+        } else {
+          clearCart()
+        }
+        setPendingOrderId(null)
+        navigate(`/order-confirmation/${targetOrderId}`)
+        return
       }
 
       // 4. Configure Razorpay Standard Web Checkout Modal
@@ -1071,7 +1167,14 @@ export const Checkout: React.FC = () => {
             className="kala-btn kala-btn-primary kala-place-order-btn"
           >
             {isSubmitting ? (
-              'PROCESSING PAYMENT...'
+              displayTotal === 0 ? 'CREATING ORDER...' : 'PROCESSING PAYMENT...'
+            ) : displayTotal === 0 ? (
+              <span className="kala-place-order-content">
+                <span className="kala-place-order-title">PLACE ORDER</span>
+                <span className="kala-place-order-dot">•</span>
+                <span className="kala-place-order-amount">FREE</span>
+                <span className="kala-place-order-arrow" aria-hidden="true">→</span>
+              </span>
             ) : pendingOrderId && orderError ? (
               <span className="kala-place-order-content">
                 <span>RETRY PAYMENT</span>
@@ -1100,8 +1203,14 @@ export const Checkout: React.FC = () => {
               gap: '0.35rem',
             }}
           >
-            <span>🔒</span>
-            <span>Secured by <strong>Razorpay</strong> · UPI, Cards, NetBanking, Wallets</span>
+            {displayTotal === 0 ? (
+              <span>🔒 Verified Zero-Rupee Checkout</span>
+            ) : (
+              <>
+                <span>🔒</span>
+                <span>Secured by <strong>Razorpay</strong> · UPI, Cards, NetBanking, Wallets</span>
+              </>
+            )}
           </div>
 
           <Link to="/cart" className="kala-back-to-cart-link">

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { fetchOrderById, cancelOrderApi, requestReturnApi, type BackendOrder } from '../services/orderApi'
+import { getProductImage } from '../data/products'
 import { OrderTrackingTimeline } from '../components/orders/OrderTrackingTimeline'
 import '../styles/OrderDetails.css'
 
@@ -121,10 +122,19 @@ export const OrderDetails: React.FC = () => {
 
   const resolveImageUrl = (img?: string): string => {
     if (!img) return ''
-    if (img.startsWith('http://') || img.startsWith('https://') || img.startsWith('data:') || img.startsWith('/')) {
+    if (img.startsWith('http://') || img.startsWith('https://') || img.startsWith('data:')) {
       return img
     }
-    return `/${img}`
+    let clean = img
+    if (clean.startsWith('/images/')) {
+      clean = clean.replace('/images/', '')
+    } else if (clean.startsWith('/')) {
+      if (clean.startsWith('/assets/') || clean.startsWith('/products/') || clean.startsWith('/mockups/') || clean.startsWith('/custom-apparel/')) {
+        return clean
+      }
+      clean = clean.slice(1)
+    }
+    return getProductImage(clean) || (img.startsWith('/') ? img : `/${img}`)
   }
 
   // --------------------------------------------------------------------------
@@ -180,8 +190,8 @@ export const OrderDetails: React.FC = () => {
               <Link to="/account" className="kala-btn kala-btn-primary">
                 Back to My Orders
               </Link>
-              <Link to="/shop" className="kala-btn kala-btn-secondary">
-                Explore Shop
+              <Link to="/custom-apparel" className="kala-btn kala-btn-secondary">
+                Explore Apparel
               </Link>
             </div>
           </div>
@@ -359,6 +369,16 @@ export const OrderDetails: React.FC = () => {
                           alt={item.name}
                           className="kala-order-item-thumb"
                           loading="lazy"
+                          onError={(e) => {
+                            const target = e.currentTarget as HTMLImageElement
+                            if (!target.dataset.fallbackTried) {
+                              target.dataset.fallbackTried = '1'
+                              target.src = '/products/kala-bihari-story-front.png'
+                            } else if (target.dataset.fallbackTried === '1') {
+                              target.dataset.fallbackTried = '2'
+                              target.src = '/images/kala-bihari-story-front.png'
+                            }
+                          }}
                         />
                       ) : (
                         <div className="kala-order-item-thumb-fallback">👕</div>
@@ -519,8 +539,8 @@ export const OrderDetails: React.FC = () => {
                 >
                   ✉️ Email Support
                 </a>
-                <Link to="/shop" className="kala-support-btn">
-                  🛍️ Shop More
+                <Link to="/custom-apparel" className="kala-support-btn">
+                  🛍️ Explore Apparel
                 </Link>
               </div>
             </section>

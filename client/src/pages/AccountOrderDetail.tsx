@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { fetchOrderById } from '../services/orderApi'
 import type { BackendOrder } from '../services/orderApi'
+import { getProductImage } from '../data/products'
 import { OrderTrackingTimeline } from '../components/orders/OrderTrackingTimeline'
 import '../styles/OrderConfirmation.css'
 import '../styles/OrderTracking.css'
@@ -217,6 +218,23 @@ export const AccountOrderDetail: React.FC = () => {
   const shipping = order.pricing?.shipping ?? 0
   const total = order.pricing?.total ?? 0
 
+  const resolveItemImage = (img?: string): string => {
+    if (!img) return '/products/kala-bihari-story-front.png'
+    if (img.startsWith('http://') || img.startsWith('https://') || img.startsWith('data:')) {
+      return img
+    }
+    let clean = img
+    if (clean.startsWith('/images/')) {
+      clean = clean.replace('/images/', '')
+    } else if (clean.startsWith('/')) {
+      if (clean.startsWith('/assets/') || clean.startsWith('/products/') || clean.startsWith('/mockups/') || clean.startsWith('/custom-apparel/')) {
+        return clean
+      }
+      clean = clean.slice(1)
+    }
+    return getProductImage(clean) || (img.startsWith('/') ? img : `/${img}`)
+  }
+
   return (
     <main className="kala-container kala-confirmation-page">
       <div style={{ marginBottom: '1.5rem' }}>
@@ -296,9 +314,16 @@ export const AccountOrderDetail: React.FC = () => {
                 role="listitem"
               >
                 <img
-                  src={item.image}
+                  src={resolveItemImage(item.image)}
                   alt={item.name}
                   className="kala-order-item-img"
+                  onError={(e) => {
+                    const target = e.currentTarget as HTMLImageElement
+                    if (!target.dataset.fallbackTried) {
+                      target.dataset.fallbackTried = '1'
+                      target.src = '/products/kala-bihari-story-front.png'
+                    }
+                  }}
                 />
                 <div className="kala-order-item-desc">
                   <div className="kala-order-item-name">{item.name}</div>

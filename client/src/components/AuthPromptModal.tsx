@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import logoImg from '../assets/logo.png'
 import '../styles/AuthPromptModal.css'
 
 const DISMISSED_SESSION_KEY = 'kala_login_prompt_dismissed'
@@ -189,12 +190,12 @@ export const AuthPromptModal: React.FC = () => {
           aria-label="Close dialog"
         >
           <svg
-            width="20"
-            height="20"
+            width="18"
+            height="18"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2"
+            strokeWidth="1.75"
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
@@ -204,17 +205,27 @@ export const AuthPromptModal: React.FC = () => {
           </svg>
         </button>
 
-        {/* Brand Badge */}
-        <span className="kala-auth-modal-badge">KALA</span>
+        {/* Brand Treatment: Original KALA Logo & Monogram Label */}
+        <div className="kala-auth-modal-brand">
+          <img src={logoImg} alt="KALA" className="kala-auth-modal-logo" />
+          <span className="kala-auth-modal-brand-label">THE HOUSE OF KALA</span>
+        </div>
+
+        {/* Decorative Motif */}
+        <div className="kala-auth-modal-motif" aria-hidden="true">
+          <span className="kala-auth-modal-motif-line" />
+          <span className="kala-auth-modal-motif-diamond">◆</span>
+          <span className="kala-auth-modal-motif-line" />
+        </div>
 
         {/* Heading */}
         <h2 id="kala-auth-modal-title" className="kala-auth-modal-title">
-          Join KALA Today
+          Discover the World of KALA
         </h2>
 
         {/* Subtitle / Value Proposition */}
         <p id="kala-auth-modal-desc" className="kala-auth-modal-desc">
-          Create an account to get personalized orders, saved items and more.
+          Create your account to explore collections, save your favourites and experience KALA.
         </p>
 
         {/* Actions Stack */}
@@ -224,7 +235,8 @@ export const AuthPromptModal: React.FC = () => {
             className="kala-auth-modal-btn-primary"
             onClick={handleCreateAccount}
           >
-            CREATE ACCOUNT
+            <span>CREATE YOUR ACCOUNT</span>
+            <span className="kala-auth-modal-btn-arrow" aria-hidden="true">&rarr;</span>
           </button>
 
           <button
@@ -232,7 +244,7 @@ export const AuthPromptModal: React.FC = () => {
             className="kala-auth-modal-btn-secondary"
             onClick={handleLogin}
           >
-            LOGIN
+            <span>SIGN IN</span>
           </button>
 
           <button

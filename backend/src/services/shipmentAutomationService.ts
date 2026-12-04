@@ -18,6 +18,7 @@ import {
   MIN_SHIPMENT_WEIGHT_KG,
   MAX_SHIPMENT_WEIGHT_KG,
   SHIPROCKET_PICKUP_POSTCODE,
+  getShiprocketPickupLocation,
   isShiprocketAutoFulfillmentEnabled,
   isShiprocketAutoAwbEnabled,
   isShiprocketAutoPickupEnabled,
@@ -330,6 +331,7 @@ async function executeShipmentWorkflow(
       order.shiprocketOrder.orderId = shiprocketOrderId
       order.shiprocketOrder.shipmentId = shipmentId
       order.shiprocketOrder.status = 'created'
+      order.shiprocketOrder.pickupLocation = getShiprocketPickupLocation()
       order.shiprocketOrder.lastError = undefined
       order.shiprocketOrder.updatedAt = new Date()
       await order.save()
@@ -395,6 +397,8 @@ async function executeShipmentWorkflow(
         order.shiprocketOrder.courierId = awbResult.courierCompanyId
         order.shiprocketOrder.awbAssignedAt = new Date()
         order.shiprocketOrder.status = 'awb_assigned'
+        order.shiprocketOrder.trackingUrl =
+          order.shiprocketOrder.trackingUrl || `https://shiprocket.co/tracking/${awbCode}`
 
         // Synchronize tracking fields on root Order
         if (!order.tracking) {

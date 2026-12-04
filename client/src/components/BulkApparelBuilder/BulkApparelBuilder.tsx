@@ -31,7 +31,9 @@ interface BulkApparelBuilderProps {
   initialMode?: OrderMode
 }
 
-export const BulkApparelBuilder: React.FC<BulkApparelBuilderProps> = ({ initialMode = 'bulk' }) => {
+export const BulkApparelBuilder: React.FC<BulkApparelBuilderProps> = ({
+  initialMode = 'bulk',
+}) => {
   const navigate = useNavigate()
   const { addToCart, addMultipleToCart } = useCart()
 

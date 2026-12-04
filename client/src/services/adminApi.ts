@@ -1299,9 +1299,13 @@ export {
 /**
  * Retries or triggers fulfillment and AWB assignment for an order via Shiprocket.
  */
-export async function retryAdminOrderShipment(orderId: string): Promise<AdminShippingActionResponse> {
+export async function retryAdminOrderShipment(
+  orderId: string,
+  options?: { forceAwb?: boolean; forcePickup?: boolean }
+): Promise<AdminShippingActionResponse> {
   return adminFetch<AdminShippingActionResponse>(`/admin/shipping/retry/${encodeURIComponent(orderId)}`, {
     method: 'POST',
+    body: options ? JSON.stringify(options) : undefined,
   })
 }
 
@@ -1337,10 +1341,17 @@ export async function getAdminOrderInvoice(orderId: string): Promise<AdminShippi
  */
 export async function scheduleAdminOrderPickup(
   orderId: string,
-  pickupDate?: string
+  options?: { pickupDate?: string; forcePickup?: boolean } | string
 ): Promise<AdminShippingPickupResponse> {
+  const payload =
+    typeof options === 'string'
+      ? { pickupDate: options, forcePickup: true }
+      : options
+      ? { forcePickup: true, ...options }
+      : { forcePickup: true }
+
   return adminFetch<AdminShippingPickupResponse>(`/admin/shipping/pickup/${encodeURIComponent(orderId)}`, {
     method: 'POST',
-    body: JSON.stringify(pickupDate ? { pickupDate } : {}),
+    body: JSON.stringify(payload),
   })
 }

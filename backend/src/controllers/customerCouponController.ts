@@ -5,7 +5,7 @@ import { Product } from '../models/Product'
 import { Order } from '../models/Order'
 import { AuthenticatedUser } from '../middleware/authMiddleware'
 
-const VALID_SIZES = ['S', 'M', 'L', 'XL', 'XXL']
+const VALID_SIZES = ['S', 'M', 'L', 'XL', 'XXL', '2XL', '3XL', 'BULK', 'BULK (MIXED S-XXL)', 'FREE SIZE', 'CUSTOM']
 
 interface AuthResult {
   user?: AuthenticatedUser
@@ -149,15 +149,17 @@ export const validateCustomerCoupon = async (
 
     // 6. Verify All Product IDs Exist and Are Available
     for (const item of items) {
+      const pid = item.productId.trim().toLowerCase()
       const dbProduct = productMap.get(item.productId.trim())
-      if (!dbProduct) {
+      const isCustomCatalog = pid.startsWith('custom-') || pid.startsWith('bulk-')
+      if (!dbProduct && !isCustomCatalog) {
         res.status(404).json({
           success: false,
           message: `Product not found: Product '${item.productId}' does not exist.`,
         })
         return
       }
-      if (dbProduct.available === false) {
+      if (dbProduct && dbProduct.available === false) {
         res.status(400).json({
           success: false,
           message: `Product '${dbProduct.name}' is currently unavailable.`,
@@ -184,8 +186,9 @@ export const validateCustomerCoupon = async (
     const subtotal = bundlePrice !== null
       ? bundlePrice
       : items.reduce((sum: number, item: { productId: string; quantity: number }) => {
-          const dbProduct = productMap.get(item.productId.trim())!
-          return sum + dbProduct.price * Math.floor(Number(item.quantity))
+          const dbProduct = productMap.get(item.productId.trim())
+          const itemPrice = dbProduct ? dbProduct.price : 349
+          return sum + itemPrice * Math.floor(Number(item.quantity))
         }, 0)
 
     // 8. Find Coupon by normalized uppercase code

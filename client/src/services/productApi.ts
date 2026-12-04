@@ -9,7 +9,9 @@ import { API_BASE_URL } from '../config/api'
 function normalizeApiProduct(p: any): Product {
   // If the image is a filename (e.g. "Streetwear 01.png" or "/images/..."), resolve through getProductImage
   let filename = p.image || ''
-  if (filename.startsWith('/images/')) {
+  if (filename.startsWith('/images/products/yuga/')) {
+    // Already resolved public asset
+  } else if (filename.startsWith('/images/')) {
     filename = filename.replace('/images/', '')
   }
 
@@ -63,9 +65,11 @@ function normalizeApiProduct(p: any): Product {
     id: p.id,
     name: p.name,
     category: p.category,
+    series: p.series || PRODUCTS.find((pr) => pr.id === p.id)?.series,
     badge: p.badge || PRODUCTS.find((pr) => pr.id === p.id)?.badge,
     price: p.price,
     image: resolvedImage,
+    secondaryImage: p.secondaryImage || PRODUCTS.find((pr) => pr.id === p.id)?.secondaryImage,
     images: resolvedImages,
     description: p.description,
     available: p.available ?? true,
@@ -86,6 +90,9 @@ function normalizeApiProduct(p: any): Product {
               : undefined)),
     customPrintTextEnabled: p.customPrintTextEnabled ?? (p.id === 'kala-bihari-story-premium-t-shirt'),
     customPrintTextPrice: p.customPrintTextPrice ?? 25,
+    stock: p.stock,
+    sizes: p.sizes,
+    colors: p.colors,
   }
 }
 
@@ -122,8 +129,20 @@ export async function fetchProducts(category?: string): Promise<Product[]> {
         )
         .map(normalizeApiProduct)
 
-      // Ensure AI & Data Science Polo T-Shirt is always the FIRST product, followed by KALA Bihari Story Premium T-Shirt
+      const yugaIds = ['rani-ki-vav', 'kathakali', 'ellora-caves', 'theyyam']
+      const yugaApproved = PRODUCTS.filter((p) => yugaIds.includes(p.id))
+      yugaApproved.forEach((yp) => {
+        if (!normalized.some((p: Product) => p.id === yp.id)) {
+          normalized.unshift(yp)
+        }
+      })
+
+      // Ensure YUGA tees appear prominently, followed by AI & Data Science and Bihari Story
       return normalized.sort((a: Product, b: Product) => {
+        const aIsYuga = yugaIds.includes(a.id)
+        const bIsYuga = yugaIds.includes(b.id)
+        if (aIsYuga && !bIsYuga) return -1
+        if (!aIsYuga && bIsYuga) return 1
         if (a.id === 'ai-data-science-polo-t-shirt') return -1
         if (b.id === 'ai-data-science-polo-t-shirt') return 1
         if (a.id === 'kala-bihari-story-premium-t-shirt') return -1
@@ -158,7 +177,7 @@ export async function fetchProductById(id: string): Promise<Product | null> {
     clearTimeout(timeoutId)
 
     if (response.status === 404) {
-      return null
+      return PRODUCTS.find((p) => p.id === targetId) || null
     }
 
     if (!response.ok) {

@@ -34,8 +34,10 @@ import adminVendorRouter from './routes/adminVendorRoutes'
 import marketplaceRouter from './routes/marketplaceRoutes'
 import shopRouter from './routes/shopRoutes'
 import adminSettingsRouter from './routes/adminSettingsRoutes'
+import uploadRouter from './routes/uploadRoutes'
 import shippingRouter from './routes/shippingRoutes'
 import adminShippingRouter from './routes/adminShippingRoutes'
+import mockShiprocketRouter from './routes/mockShiprocketRoutes'
 
 // Validate required environment configuration at startup
 validateEnv()
@@ -118,7 +120,13 @@ app.use('/api/vendors', vendorRouter)
 app.use('/api/vendor', vendorRouter)
 app.use('/api/marketplace', marketplaceRouter)
 app.use('/api/shops', shopRouter)
+app.use('/api/uploads', uploadRouter)
 app.use('/api/shipping', shippingRouter)
+
+// Mock Shiprocket Provider for Localhost Development & Safe E2E Testing
+if (process.env.NODE_ENV !== 'production') {
+  app.use('/api/mock-shiprocket', mockShiprocketRouter)
+}
 
 // Admin Management Routes (Protected by requireAuth + requireAdmin)
 app.use('/api/admin/shipping', adminShippingRouter)
@@ -176,6 +184,15 @@ app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
 app.listen(PORT, async () => {
   await connectDB()
   await seedProducts()
+  if (process.env.NODE_ENV === 'test') {
+    try {
+      const { seedTestProduct } = await import('./scripts/seedTestProduct.js')
+      await seedTestProduct({ silent: true })
+      console.log('[KALA Backend] Test product seeded in kala_integration_test.')
+    } catch (seedErr: any) {
+      console.warn('[KALA Backend] Test product auto-seed error:', seedErr?.message || seedErr)
+    }
+  }
   if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
     try {
       await seedAdmin()

@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import type { BackendOrder } from '../../services/orderApi'
+import { getProductImage } from '../../data/products'
 import '../../styles/OrderDetails.css'
 
 interface OrderCardProps {
@@ -26,10 +27,19 @@ export const OrderCard: React.FC<OrderCardProps> = ({ order }) => {
 
   const resolveImageUrl = (img?: string): string => {
     if (!img) return ''
-    if (img.startsWith('http://') || img.startsWith('https://') || img.startsWith('data:') || img.startsWith('/')) {
+    if (img.startsWith('http://') || img.startsWith('https://') || img.startsWith('data:')) {
       return img
     }
-    return `/${img}`
+    let clean = img
+    if (clean.startsWith('/images/')) {
+      clean = clean.replace('/images/', '')
+    } else if (clean.startsWith('/')) {
+      if (clean.startsWith('/assets/') || clean.startsWith('/products/') || clean.startsWith('/mockups/') || clean.startsWith('/custom-apparel/')) {
+        return clean
+      }
+      clean = clean.slice(1)
+    }
+    return getProductImage(clean) || (img.startsWith('/') ? img : `/${img}`)
   }
 
   const isCancelled = order.status?.toLowerCase() === 'cancelled'
@@ -86,6 +96,13 @@ export const OrderCard: React.FC<OrderCardProps> = ({ order }) => {
                     src={imgUrl}
                     alt={item.name}
                     style={{ width: '48px', height: '52px', objectFit: 'cover', borderRadius: '4px', border: '1px solid #e5e7eb', flexShrink: 0 }}
+                    onError={(e) => {
+                      const target = e.currentTarget as HTMLImageElement
+                      if (!target.dataset.fallbackTried) {
+                        target.dataset.fallbackTried = '1'
+                        target.src = '/products/kala-bihari-story-front.png'
+                      }
+                    }}
                   />
                 ) : (
                   <div style={{ width: '48px', height: '52px', backgroundColor: '#f3f4f6', borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem', flexShrink: 0 }}>

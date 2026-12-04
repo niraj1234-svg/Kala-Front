@@ -6,6 +6,9 @@ import {
   getOrderShippingLabel,
   getOrderInvoice,
   scheduleOrderPickup,
+  cancelOrderShipment,
+  getShiprocketPickupAddresses,
+  getShiprocketDiscrepancyData,
 } from '../controllers/adminShippingController'
 
 const router = Router()
@@ -42,5 +45,23 @@ router.get('/invoice/:orderId', getOrderInvoice)
  * Schedules or reschedules courier pickup.
  */
 router.post('/pickup/:orderId', scheduleOrderPickup)
+
+/**
+ * POST /api/admin/shipping/cancel/:orderId
+ * Cancels an unshipped Shiprocket order.
+ */
+router.post('/cancel/:orderId', cancelOrderShipment)
+
+/**
+ * GET /api/admin/shipping/pickup-locations
+ * Retrieves registered Shiprocket pickup locations.
+ */
+router.get('/pickup-locations', getShiprocketPickupAddresses)
+
+/**
+ * GET /api/admin/shipping/discrepancy
+ * Retrieves Shiprocket billing/weight discrepancy records.
+ */
+router.get('/discrepancy', getShiprocketDiscrepancyData)
 
 export default router

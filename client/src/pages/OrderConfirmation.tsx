@@ -133,8 +133,8 @@ export const OrderConfirmation: React.FC = () => {
           <p className="kala-body" style={{ color: 'var(--kala-text-secondary)', marginBottom: '2rem' }}>
             The order you are looking for does not exist in our system.
           </p>
-          <Link to="/shop" className="kala-btn kala-btn-primary">
-            RETURN TO SHOP
+          <Link to="/" className="kala-btn kala-btn-primary">
+            RETURN TO HOME
           </Link>
         </div>
       </main>
@@ -148,12 +148,21 @@ export const OrderConfirmation: React.FC = () => {
   })
 
   // Normalize image paths for display
-  const resolveItemImage = (img: string) => {
-    let clean = img || ''
+  const resolveItemImage = (img?: string): string => {
+    if (!img) return '/products/kala-bihari-story-front.png'
+    if (img.startsWith('http://') || img.startsWith('https://') || img.startsWith('data:')) {
+      return img
+    }
+    let clean = img
     if (clean.startsWith('/images/')) {
       clean = clean.replace('/images/', '')
+    } else if (clean.startsWith('/')) {
+      if (clean.startsWith('/assets/') || clean.startsWith('/products/') || clean.startsWith('/mockups/') || clean.startsWith('/custom-apparel/')) {
+        return clean
+      }
+      clean = clean.slice(1)
     }
-    return getProductImage(clean)
+    return getProductImage(clean) || (img.startsWith('/') ? img : `/${img}`)
   }
 
   const subtotal = order.pricing?.subtotal ?? 0
@@ -284,6 +293,13 @@ export const OrderConfirmation: React.FC = () => {
                   src={resolveItemImage(item.image)}
                   alt={item.name}
                   className="kala-order-item-img"
+                  onError={(e) => {
+                    const target = e.currentTarget as HTMLImageElement
+                    if (!target.dataset.fallbackTried) {
+                      target.dataset.fallbackTried = '1'
+                      target.src = '/products/kala-bihari-story-front.png'
+                    }
+                  }}
                 />
                 <div className="kala-order-item-desc">
                   <div className="kala-order-item-name">{item.name}</div>
@@ -340,8 +356,8 @@ export const OrderConfirmation: React.FC = () => {
           <Link to={`/account/orders/${order.orderId}`} className="kala-btn kala-btn-secondary kala-confirmation-shop-btn">
             TRACK ORDER
           </Link>
-          <Link to="/shop" className="kala-btn kala-btn-primary kala-confirmation-shop-btn">
-            CONTINUE SHOPPING
+          <Link to="/" className="kala-btn kala-btn-primary kala-confirmation-shop-btn">
+            CONTINUE BROWSING
           </Link>
         </footer>
       </div>

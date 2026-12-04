@@ -1,0 +1,197 @@
+<USER_REQUEST>
+# KALA — FINAL PRODUCTION E-COMMERCE INTEGRATION
+
+Our actual business objective is to make KALA a fully operational e-commerce platform.
+
+A customer must be able to:
+1. Visit KALA website.
+2. Select products and add them to cart.
+3. Enter delivery address and PIN code.
+4. Pay using Razorpay directly on KALA website.
+5. Receive order confirmation.
+6. Have the paid order automatically processed through Shiprocket.
+7. Receive AWB, courier and tracking details.
+8. Track delivery until successful delivery.
+
+Repository: niraj1234-svg/Kala-Front
+Branch: qikink-live-integration
+Latest known commit: d689de23e45df5827b655795dcdf19cad5316429
+
+## PHASE 1 — COMPLETE SYSTEM AUDIT
+
+Inspect the entire existing implementation before changing anything.
+
+Audit:
+- Product catalog and stock management.
+- Cart and checkout.
+- Razorpay order creation.
+- Razorpay payment signature verification.
+- Razorpay webhook handling.
+- MongoDB order persistence.
+- Admin order management.
+- Shiprocket authentication and API integration.
+- PIN code serviceability.
+- Shipping charge calculation.
+- Package weight and dimensions.
+- Shipment creation.
+- AWB generation and courier assignment.
+- Pickup scheduling.
+- Tracking and webhook updates.
+- Customer order confirmation and tracking page.
+
+Identify every incomplete, disconnected or incorrectly configured part.
+
+Do not assume that an API integration is functional merely because its code exists.
+
+## PHASE 2 — RAZORPAY PAYMENT FLOW
+
+Ensure:
+- Razorpay order is created securely from backend.
+- Payment success is verified server-side using Razorpay signature.
+- Webhook signature is independently verified.
+- Duplicate webhook events cannot create duplicate orders or shipments.
+- Only genuinely captured payments can enter paid-order fulfillment.
+- Failed, pending, cancelled and unpaid orders never enter Shiprocket fulfillment.
+- Order amount is validated against the server-calculated amount.
+- Existing Razorpay integration and checkout design are preserved.
+
+## PHASE 3 — SHIPROCKET AUTOMATIC FULFILLMENT
+
+After verified payment capture:
+
+1. Create the corresponding Shiprocket order.
+2. Send correct customer name, phone, address and PIN code.
+3. Send correct product names, SKU, quantity and selling price.
+4. Use the saved per-unit product weight and multiply by quantity exactly once.
+5. Use correct parcel dimensions.
+6. Validate pickup and delivery PIN codes.
+7. Check courier serviceability.
+8. Create shipment and obtain Shiprocket shipment ID.
+9. Generate/assign AWB and courier.
+10. Schedule pickup when shipment is ready and eligible.
+11. Save all Shiprocket IDs, AWB, courier, pickup details and tracking data in MongoDB.
+
+Implement idempotency and retry handling. A retry must never create duplicate shipments, AWBs or pickups.
+
+Handle Shiprocket API failures without losing the original paid order. Provide safe admin retry functionality.
+
+## PHASE 4 — CUSTOMER AND ADMIN EXPERIENCE
+
+Customer:
+- Payment confirmation.
+- Order confirmation.
+- Order history.
+- Shipment tracking.
+- Courier and AWB details when available.
+- Delivery status updates.
+
+Admin:
+- Payment status.
+- Shiprocket order ID.
+- Shipment ID.
+- AWB.
+- Courier.
+- Pickup status.
+- Tracking events.
+- Shipment errors.
+- Safe retry controls.
+
+Never show an order as shipped or delivered merely because payment succeeded.
+
+## PHASE 5 — SHIPPING AND PACKAGE ACCURACY
+
+Verify:
+- Product weight is stored in grams in product catalog.
+- Order snapshot stores weight in kg.
+- Quantity is multiplied exactly once.
+- Custom apparel weights are clearly identified as provisional until physically measured.
+- Legacy products use the documented fallback.
+- Shipping dimensions are valid.
+- Shipping fee is calculated transparently.
+- No GSM value is used as garment weight.
+
+## PHASE 6 — SECURITY AND BUSINESS SAFETY
+
+Preserve:
+- Existing Razorpay integration.
+- Cloudflare R2.
+- MongoDB.
+- Existing orders and historical records.
+- Custom Apparel Studio.
+- Qikink integration.
+- Existing admin/vendor features.
+- Zero-rupee checkout behavior.
+- Manual tracking and existing order workflows.
+
+Never expose API secrets or credentials in frontend code or logs.
+
+Use environment variables for Razorpay and Shiprocket credentials.
+
+Do not modify main branch.
+Do not stage all files.
+Do not overwrite or discard unrelated local work.
+Commit only relevant integration files to qikink-live-integration.
+
+## PHASE 7 — TESTING
+
+Create and run comprehensive tests for:
+- Razorpay signature verification.
+- Payment capture and webhook handling.
+- Duplicate webhook protection.
+- Duplicate fulfillment protection.
+- Order persistence.
+- Shiprocket order payload.
+- Package weight calculation.
+- PIN validation and serviceability.
+- AWB and pickup workflow.
+- Retry and failure handling.
+- Tracking webhook updates.
+- Existing checkout regression.
+
+Run backend tests, frontend TypeScript checks and production builds.
+
+## PHASE 8 — PRODUCTION READINESS AND GO-LIVE
+
+Inspect Render and Vercel deployment configuration and required environment variables.
+
+Do not invent credentials or claim integrations are live without successful API verification.
+
+The business objective is real customer orders and real deliveries. Therefore:
+- Clearly identify which live Shiprocket operations can incur wallet charges.
+- Do not use dummy customer data for real shipments.
+- Do not create any real shipment, AWB or pickup as a test.
+- Do not recharge Shiprocket wallet.
+- Do not change production fulfillment flags without reporting the exact required change and obtaining my final confirmation.
+- Keep the current production fulfillment flags disabled until final go-live approval.
+
+## FINAL REPORT
+
+Return:
+1. Complete audit findings.
+2. Every incomplete component.
+3. Files changed.
+4. Tests and results.
+5. Commit SHA and branch.
+6. Render deployment status.
+7. Vercel deployment status.
+8. Razorpay live verification status.
+9. Shiprocket live verification status.
+10. Exact remaining steps before accepting the first real customer order.
+
+Do not stop after a superficial audit. Implement all safe and necessary code fixes in this task. Preserve existing functionality and avoid unrelated changes.
+
+Our final goal is a complete KALA customer-to-delivery workflow, not just an API connection.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-22T19:33:57+05:30.
+
+The user's current state is as follows:
+Active Document: f:\Final kala\backend\.env (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 10
+Other open documents:
+- f:\Final kala\.env (LANGUAGE_UNSPECIFIED)
+- f:\Final kala\.gitignore (LANGUAGE_UNSPECIFIED)
+- f:\Final kala\backend\.env.example (LANGUAGE_UNSPECIFIED)
+- f:\Final kala\backend\.gitignore (LANGUAGE_UNSPECIFIED)
+- f:\Final kala\index.html (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>

@@ -12,15 +12,10 @@ export const BottomNav: React.FC = () => {
 
   // Determine active route state
   const isHomeActive = pathname === '/'
-  const isShopActive =
-    pathname === '/shop' ||
-    pathname.startsWith('/product/') ||
-    pathname.startsWith('/products/') ||
-    pathname === '/bundle'
-  const isCreateActive =
-    pathname === '/custom-apparel' ||
-    pathname === '/customize' ||
+  const isBusinessActive =
+    pathname === '/business-branding' ||
     pathname === '/bulk-order'
+  const isCreateActive = pathname === '/custom-apparel'
   const isWishlistActive = pathname === '/wishlist'
   const isCartActive = pathname === '/cart'
 
@@ -52,11 +47,11 @@ export const BottomNav: React.FC = () => {
           <span className="kala-bottom-nav-label">HOME</span>
         </Link>
 
-        {/* 2. SHOP */}
+        {/* 2. BUSINESS BRANDING */}
         <Link
-          to="/shop"
-          className={`kala-bottom-nav-item ${isShopActive ? 'active' : ''}`}
-          aria-label="Shop"
+          to="/business-branding"
+          className={`kala-bottom-nav-item ${isBusinessActive ? 'active' : ''}`}
+          aria-label="Business Branding"
         >
           <span className="kala-bottom-nav-icon">
             <svg
@@ -70,12 +65,11 @@ export const BottomNav: React.FC = () => {
               strokeLinejoin="round"
               aria-hidden="true"
             >
-              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <path d="M16 10a4 4 0 0 1-8 0" />
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
             </svg>
           </span>
-          <span className="kala-bottom-nav-label">SHOP</span>
+          <span className="kala-bottom-nav-label">BUSINESS</span>
         </Link>
 
         {/* 3. CREATE (ELEVATED CENTER CTA) */}

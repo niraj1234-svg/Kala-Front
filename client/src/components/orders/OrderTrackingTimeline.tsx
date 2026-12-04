@@ -23,15 +23,57 @@ const MILESTONES: MilestoneDef[] = [
 
 const STATUS_ORDER = ['pending', 'confirmed', 'processing', 'shipped', 'delivered']
 
+function formatShipmentStatus(status?: string): string {
+  if (!status) return 'Preparing'
+  switch (status.toLowerCase()) {
+    case 'created':
+      return 'Shipment Created'
+    case 'awb_assigned':
+      return 'AWB Assigned'
+    case 'label_generated':
+      return 'Label Ready'
+    case 'pickup_scheduled':
+      return 'Pickup Scheduled'
+    case 'pickup_completed':
+      return 'Pickup Completed'
+    case 'in_transit':
+      return 'In Transit'
+    case 'out_for_delivery':
+      return 'Out For Delivery'
+    case 'delivered':
+      return 'Delivered'
+    case 'rto_initiated':
+      return 'RTO Initiated'
+    case 'rto_delivered':
+      return 'RTO Delivered'
+    case 'cancelled':
+      return 'Cancelled'
+    default:
+      return status.replace(/_/g, ' ').toUpperCase()
+  }
+}
+
 export const OrderTrackingTimeline: React.FC<OrderTrackingTimelineProps> = ({
   order,
   onRefresh,
   isRefreshing = false,
 }) => {
   const [copied, setCopied] = useState<boolean>(false)
+  const [showAllScans, setShowAllScans] = useState<boolean>(false)
 
   const normalizedStatus = (order.status || 'pending').toLowerCase()
   const isCancelled = normalizedStatus === 'cancelled'
+
+  const sr = order.shiprocketOrder
+  const rawAwb = sr?.awbCode || order.tracking?.trackingNumber || ''
+  const awbCode = rawAwb.trim()
+  const courierName = (sr?.courierName || order.tracking?.carrier || '').trim()
+  const trackingUrl = sr?.trackingUrl || (awbCode ? `https://shiprocket.co/tracking/${encodeURIComponent(awbCode)}` : '')
+  const hasTrackingInfo = Boolean(awbCode || courierName)
+  const isPaid = order.payment?.status === 'paid' || (order.pricing && order.pricing.total === 0)
+
+  const scans = sr?.trackingScans || []
+  const latestScan = scans.length > 0 ? scans[scans.length - 1] : null
 
   const formatTimestamp = (dateStr?: string): string => {
     if (!dateStr) return ''
@@ -89,7 +131,6 @@ export const OrderTrackingTimeline: React.FC<OrderTrackingTimelineProps> = ({
     if (!order.statusHistory || !Array.isArray(order.statusHistory)) {
       return undefined
     }
-    // Return latest history entry for this status
     const matching = order.statusHistory.filter(
       (h) => (h.status || '').toLowerCase() === statusKey.toLowerCase()
     )
@@ -121,17 +162,25 @@ export const OrderTrackingTimeline: React.FC<OrderTrackingTimelineProps> = ({
       ? 'Cancelled'
       : order.status.toUpperCase()
 
-  const hasTrackingNumber = Boolean(order.tracking?.trackingNumber?.trim())
-  const hasCarrier = Boolean(order.tracking?.carrier?.trim())
-  const hasTrackingInfo = hasTrackingNumber || hasCarrier
-
   return (
     <section className="kala-tracking-card" aria-label="Order Tracking and Fulfillment Status">
       {/* Top Bar: Title & Current Status Badge */}
       <div className="kala-tracking-topbar">
         <div className="kala-tracking-title-wrap">
-          <span className="kala-tracking-tag">Live Fulfillment Status</span>
-          <h2 className="kala-tracking-title">Track Order</h2>
+          <div className="kala-tracking-meta-badges">
+            <span className="kala-tracking-tag">Live Fulfillment Status</span>
+            {isPaid ? (
+              <span className="kala-pill-badge kala-pill-paid">Payment Verified · PAID</span>
+            ) : (
+              <span className="kala-pill-badge kala-pill-unpaid">Payment Pending</span>
+            )}
+            {sr?.status && (
+              <span className="kala-pill-badge kala-pill-logistics">
+                {formatShipmentStatus(sr.status)}
+              </span>
+            )}
+          </div>
+          <h2 className="kala-tracking-title">Track Order #{order.orderId}</h2>
         </div>
 
         <div className="kala-tracking-controls">
@@ -158,7 +207,7 @@ export const OrderTrackingTimeline: React.FC<OrderTrackingTimelineProps> = ({
         </div>
       </div>
 
-      {/* Cancelled Notice (Represented Separately) */}
+      {/* Cancelled Notice */}
       {isCancelled && (
         <div className="kala-cancelled-alert" role="alert">
           <div className="kala-cancelled-icon" aria-hidden="true">
@@ -191,7 +240,6 @@ export const OrderTrackingTimeline: React.FC<OrderTrackingTimelineProps> = ({
           {MILESTONES.map((milestone, idx) => {
             const historyItem = getHistoryEntry(milestone.key)
 
-            // Determine step state
             let isCompleted = false
             let isCurrent = false
 
@@ -202,7 +250,6 @@ export const OrderTrackingTimeline: React.FC<OrderTrackingTimelineProps> = ({
                 isCurrent = true
               }
             } else if (isCancelled) {
-              // For cancelled orders, steps with history entries prior to cancellation are completed
               if (historyItem) {
                 isCompleted = true
               }
@@ -246,31 +293,43 @@ export const OrderTrackingTimeline: React.FC<OrderTrackingTimelineProps> = ({
 
       {/* Shipping / Logistics Information Card */}
       <div className="kala-shipping-card" aria-labelledby="shipping-info-heading">
-        <h3 id="shipping-info-heading" className="kala-shipping-title">
-          <span>📦</span> Shipping Information
-        </h3>
+        <div className="kala-shipping-header">
+          <h3 id="shipping-info-heading" className="kala-shipping-title">
+            <span>📦</span> Shipment & Logistics Details
+          </h3>
+          {trackingUrl && (
+            <a
+              href={trackingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="kala-tracking-ext-btn"
+              title="Open real-time tracking on carrier website"
+            >
+              <span>Track Live Package</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
 
         {hasTrackingInfo ? (
           <div className="kala-shipping-grid">
             <div>
-              <div className="kala-shipping-field-label">Carrier</div>
+              <div className="kala-shipping-field-label">Courier Partner</div>
               <div className="kala-shipping-field-val">
-                {order.tracking?.carrier || 'Standard Courier'}
+                {courierName || 'Shiprocket Express'}
               </div>
             </div>
 
             <div>
-              <div className="kala-shipping-field-label">Tracking Number</div>
+              <div className="kala-shipping-field-label">AWB Tracking Number</div>
               <div className="kala-shipping-field-val">
-                {hasTrackingNumber ? (
+                {awbCode ? (
                   <div className="kala-tracking-num-wrap">
-                    <span className="kala-tracking-code">
-                      {order.tracking!.trackingNumber}
-                    </span>
+                    <span className="kala-tracking-code">{awbCode}</span>
                     <button
                       type="button"
                       className={`kala-copy-btn ${copied ? 'copied' : ''}`}
-                      onClick={() => handleCopyTracking(order.tracking!.trackingNumber!)}
+                      onClick={() => handleCopyTracking(awbCode)}
                       aria-label={
                         copied
                           ? 'Tracking number copied to clipboard'
@@ -287,18 +346,98 @@ export const OrderTrackingTimeline: React.FC<OrderTrackingTimelineProps> = ({
             </div>
 
             <div>
-              <div className="kala-shipping-field-label">Last Updated</div>
+              <div className="kala-shipping-field-label">Pickup Status</div>
               <div className="kala-shipping-field-val" style={{ fontSize: '0.875rem' }}>
-                {order.tracking?.updatedAt
-                  ? formatTimestamp(order.tracking.updatedAt)
-                  : formatTimestamp(order.updatedAt || order.createdAt)}
+                {sr?.pickupTokenNumber ? (
+                  <span className="kala-pickup-status-scheduled">
+                    Scheduled (Token #{sr.pickupTokenNumber})
+                    {sr.pickupScheduledDate && ` · ${sr.pickupScheduledDate}`}
+                  </span>
+                ) : sr?.status === 'awb_assigned' ? (
+                  <span style={{ color: '#0369a1' }}>AWB Assigned · Awaiting Pickup</span>
+                ) : (
+                  <span style={{ color: '#6b7280' }}>Preparing Warehouse Pickup</span>
+                )}
+              </div>
+            </div>
+
+            {sr?.currentTrackingStatus && (
+              <div>
+                <div className="kala-shipping-field-label">Carrier Status</div>
+                <div className="kala-shipping-field-val" style={{ fontSize: '0.875rem' }}>
+                  {sr.currentTrackingStatus}
+                </div>
+              </div>
+            )}
+
+            <div>
+              <div className="kala-shipping-field-label">Last Synchronization</div>
+              <div className="kala-shipping-field-val" style={{ fontSize: '0.875rem' }}>
+                {formatTimestamp(
+                  sr?.lastTrackingSyncAt ||
+                    order.tracking?.updatedAt ||
+                    order.updatedAt ||
+                    order.createdAt
+                )}
               </div>
             </div>
           </div>
         ) : (
-          <p className="kala-shipping-empty-note">
-            Tracking information will appear once your order is shipped.
-          </p>
+          <div className="kala-shipping-pending-wrap">
+            <div className="kala-pending-indicator" aria-hidden="true">⏱</div>
+            <p className="kala-shipping-empty-note">
+              <strong>Order Confirmed & Queued for Fulfillment:</strong> Your package is being prepared at our Bilaspur facility. Real-time courier assignment, AWB number, and live tracking will update automatically right here once scheduled.
+            </p>
+          </div>
+        )}
+
+        {/* Real-time Tracking Activity Scans (if available) */}
+        {latestScan && (
+          <div className="kala-scans-section">
+            <div className="kala-scans-header">
+              <span className="kala-scans-title">Latest Transit Activity</span>
+              {scans.length > 1 && (
+                <button
+                  type="button"
+                  className="kala-scans-toggle-btn"
+                  onClick={() => setShowAllScans((prev) => !prev)}
+                >
+                  {showAllScans ? 'Hide Activity History' : `View Full History (${scans.length} updates)`}
+                </button>
+              )}
+            </div>
+
+            <div className="kala-latest-scan-item">
+              <div className="kala-scan-dot" />
+              <div className="kala-scan-details">
+                <div className="kala-scan-activity">{latestScan.activity || latestScan.status}</div>
+                <div className="kala-scan-meta">
+                  {latestScan.location && <span>{latestScan.location} · </span>}
+                  <span>{formatTimestamp(latestScan.date)}</span>
+                </div>
+              </div>
+            </div>
+
+            {showAllScans && scans.length > 1 && (
+              <div className="kala-scans-history-list">
+                {scans
+                  .slice(0, -1)
+                  .reverse()
+                  .map((scan, sIdx) => (
+                    <div key={sIdx} className="kala-scan-history-item">
+                      <div className="kala-scan-subdot" />
+                      <div className="kala-scan-details">
+                        <div className="kala-scan-activity">{scan.activity || scan.status}</div>
+                        <div className="kala-scan-meta">
+                          {scan.location && <span>{scan.location} · </span>}
+                          <span>{formatTimestamp(scan.date)}</span>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            )}
+          </div>
         )}
       </div>
     </section>

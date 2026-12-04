@@ -45,8 +45,8 @@ export const Orders: React.FC = () => {
       <main className="kala-order-details-page">
         <div className="kala-order-details-container">
           <div className="kala-order-loading-box">
-            <div className="kala-order-spinner" />
-            <div className="kala-order-loading-text">Loading your orders...</div>
+            <span style={{ fontSize: '1.25rem', color: '#B99A62', display: 'block', marginBottom: '0.75rem' }}>◆</span>
+            <div className="kala-order-loading-text">RETRIEVING ORDER ARCHIVE...</div>
           </div>
         </div>
       </main>
@@ -57,14 +57,29 @@ export const Orders: React.FC = () => {
     return (
       <main className="kala-order-details-page">
         <div className="kala-order-details-container">
-          <div className="kala-order-error-box">
-            <div className="kala-order-error-icon">🔒</div>
-            <h1 className="kala-order-error-title">My Orders</h1>
-            <p className="kala-order-error-msg">
-              Please sign in with your email to view your order history, invoices, and shipment tracking.
+          <div className="kala-order-error-box" style={{ background: '#ffffff', border: '1px solid rgba(185, 154, 98, 0.35)', padding: '3.5rem 2rem', textAlign: 'center' }}>
+            <span style={{ fontSize: '1.5rem', color: '#B99A62', display: 'block', marginBottom: '0.5rem' }}>◆</span>
+            <h1 style={{ fontFamily: 'var(--kala-font-editorial, "Cormorant Garamond", serif)', fontSize: '2rem', color: '#103B35', textTransform: 'uppercase', margin: '0 0 0.5rem 0' }}>
+              CLIENT ACCESS REQUIRED
+            </h1>
+            <p style={{ color: 'rgba(16, 59, 53, 0.75)', maxWidth: '450px', margin: '0 auto 1.75rem auto', fontSize: '0.9rem', lineHeight: 1.6 }}>
+              Please sign in to your client account to inspect your acquired garments, tracking telemetry, and tax invoices.
             </p>
-            <Link to="/account?redirect=/orders" className="kala-btn kala-btn-primary">
-              Log In to View Orders
+            <Link
+              to="/account?redirect=/orders"
+              style={{
+                display: 'inline-block',
+                backgroundColor: '#103B35',
+                color: '#ffffff',
+                padding: '0.85rem 1.75rem',
+                fontSize: '0.75rem',
+                fontWeight: 700,
+                letterSpacing: '0.14em',
+                textTransform: 'uppercase',
+                textDecoration: 'none',
+              }}
+            >
+              Sign In to View Archive
             </Link>
           </div>
         </div>
@@ -76,11 +91,16 @@ export const Orders: React.FC = () => {
     <main className="kala-order-details-page">
       <div className="kala-order-details-container">
         {/* Page Header */}
-        <div className="kala-orders-header-row">
+        <div className="kala-orders-header-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', borderBottom: '1px solid rgba(185, 154, 98, 0.35)', paddingBottom: '1.25rem', marginBottom: '2rem', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
-            <h1 className="kala-orders-title">MY ORDERS ({orders.length})</h1>
-            <p style={{ fontSize: '0.85rem', color: '#6b7280', margin: '0.25rem 0 0 0' }}>
-              Track active shipments and review your purchase history.
+            <span style={{ fontFamily: 'var(--kala-font-functional, "Inter", sans-serif)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#B99A62', display: 'block', marginBottom: '0.25rem' }}>
+              CLIENT HISTORY
+            </span>
+            <h1 style={{ fontFamily: 'var(--kala-font-editorial, "Cormorant Garamond", serif)', fontSize: '2.4rem', fontWeight: 600, color: '#103B35', margin: 0, textTransform: 'uppercase' }}>
+              ORDER ARCHIVE ({orders.length})
+            </h1>
+            <p style={{ fontSize: '0.875rem', color: 'rgba(16, 59, 53, 0.7)', margin: '0.35rem 0 0 0' }}>
+              Chronicle of active dispatches, fulfillment telemetry, and historical commissions.
             </p>
           </div>
 
@@ -88,17 +108,34 @@ export const Orders: React.FC = () => {
             <button
               onClick={handleRefresh}
               disabled={isRefreshing}
-              className="kala-btn kala-btn-secondary"
-              style={{ fontSize: '0.75rem', padding: '0.45rem 0.85rem' }}
+              style={{
+                backgroundColor: 'transparent',
+                border: '1px solid rgba(16, 59, 53, 0.35)',
+                color: '#103B35',
+                padding: '0.65rem 1rem',
+                fontSize: '0.7rem',
+                fontWeight: 700,
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+                cursor: 'pointer',
+              }}
             >
-              {isRefreshing ? 'REFRESHING...' : '↻ REFRESH'}
+              {isRefreshing ? 'REFRESHING...' : '↻ SYNC ARCHIVE'}
             </button>
             <Link
               to="/shop"
-              className="kala-btn kala-btn-primary"
-              style={{ fontSize: '0.75rem', padding: '0.45rem 1rem' }}
+              style={{
+                backgroundColor: '#103B35',
+                color: '#ffffff',
+                padding: '0.65rem 1.25rem',
+                fontSize: '0.7rem',
+                fontWeight: 700,
+                letterSpacing: '0.14em',
+                textTransform: 'uppercase',
+                textDecoration: 'none',
+              }}
             >
-              SHOP MORE
+              EXPLORE ATELIER
             </Link>
           </div>
         </div>
@@ -113,7 +150,6 @@ export const Orders: React.FC = () => {
               border: '1px solid #fecaca',
               color: '#b91c1c',
               fontSize: '0.875rem',
-              borderRadius: '6px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -124,27 +160,57 @@ export const Orders: React.FC = () => {
               onClick={loadOrders}
               style={{ fontWeight: 700, textDecoration: 'underline', background: 'none', border: 'none', cursor: 'pointer', color: '#991b1b' }}
             >
-              Try Again
+              Retry
             </button>
           </div>
         )}
 
         {/* Orders List or Empty State */}
         {orders.length === 0 ? (
-          <div className="kala-order-card" style={{ textAlign: 'center', padding: '4rem 1.5rem' }}>
-            <div style={{ fontSize: '2.5rem', marginBottom: '0.75rem' }}>📦</div>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 800, textTransform: 'uppercase', color: '#111111', marginBottom: '0.5rem' }}>
-              No Orders Found
+          <div style={{ textAlign: 'center', padding: '4.5rem 1.5rem', backgroundColor: '#ffffff', border: '1px solid rgba(185, 154, 98, 0.3)' }}>
+            <span style={{ fontSize: '1.5rem', color: '#B99A62', display: 'block', marginBottom: '0.75rem' }}>◆</span>
+            <h2 style={{ fontFamily: 'var(--kala-font-editorial, "Cormorant Garamond", serif)', fontSize: '2rem', fontWeight: 600, textTransform: 'uppercase', color: '#103B35', marginBottom: '0.5rem' }}>
+              NO ARCHIVED ACQUISITIONS
             </h2>
-            <p style={{ fontSize: '0.875rem', color: '#6b7280', maxWidth: '400px', margin: '0 auto 1.5rem auto' }}>
-              You haven't placed any orders yet. Discover our latest oversized tees and custom apparel.
+            <p style={{ fontSize: '0.9rem', color: 'rgba(16, 59, 53, 0.75)', maxWidth: '420px', margin: '0 auto 1.75rem auto', lineHeight: 1.6 }}>
+              You have not placed any orders yet. Discover our couture collections or customize bespoke team apparel.
             </p>
-            <Link to="/shop" className="kala-btn kala-btn-primary">
-              EXPLORE COLLECTION
-            </Link>
+            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+              <Link
+                to="/shop"
+                style={{
+                  backgroundColor: '#103B35',
+                  color: '#ffffff',
+                  padding: '0.85rem 1.5rem',
+                  fontSize: '0.75rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.14em',
+                  textTransform: 'uppercase',
+                  textDecoration: 'none',
+                }}
+              >
+                EXPLORE ATELIER
+              </Link>
+              <Link
+                to="/custom-apparel"
+                style={{
+                  backgroundColor: 'transparent',
+                  border: '1px solid rgba(16, 59, 53, 0.4)',
+                  color: '#103B35',
+                  padding: '0.85rem 1.5rem',
+                  fontSize: '0.75rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.14em',
+                  textTransform: 'uppercase',
+                  textDecoration: 'none',
+                }}
+              >
+                CUSTOM APPAREL
+              </Link>
+            </div>
           </div>
         ) : (
-          <div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             {orders.map((order) => (
               <OrderCard key={order.orderId} order={order} />
             ))}

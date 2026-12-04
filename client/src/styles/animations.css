@@ -1,0 +1,273 @@
+/* ==========================================================================
+   KALA GLOBAL MOTION & ANIMATION SYSTEM — PHASE 9
+   Editorial, Smooth, High-Performance CSS Transitions & Transforms
+   Respects Indian Luxury Palette, 60fps Performance & Prefers-Reduced-Motion
+   ========================================================================== */
+
+:root {
+  /* Motion Duration Tokens per Phase 9 Spec */
+  --kala-motion-btn: 240ms;
+  --kala-motion-img: 380ms;
+  --kala-motion-section: 650ms;
+  --kala-motion-video: 480ms;
+
+  /* Editorial Easing Functions */
+  --kala-ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --kala-ease-smooth: cubic-bezier(0.25, 1, 0.5, 1);
+  --kala-ease-bounce-soft: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* --------------------------------------------------------------------------
+   1. SCROLL REVEAL SYSTEM (INTERSECTION OBSERVER DRIVEN)
+   -------------------------------------------------------------------------- */
+.kala-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity var(--kala-motion-section) var(--kala-ease-editorial),
+              transform var(--kala-motion-section) var(--kala-ease-editorial);
+  will-change: opacity, transform;
+}
+
+.kala-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Fade only (no vertical movement) */
+.kala-reveal-fade {
+  opacity: 0;
+  transition: opacity var(--kala-motion-section) var(--kala-ease-editorial);
+  will-change: opacity;
+}
+
+.kala-reveal-fade.is-revealed {
+  opacity: 1;
+}
+
+/* Gentle scale up */
+.kala-reveal-scale {
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity var(--kala-motion-section) var(--kala-ease-editorial),
+              transform var(--kala-motion-section) var(--kala-ease-editorial);
+  will-change: opacity, transform;
+}
+
+.kala-reveal-scale.is-revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Staggered Delay Utilities */
+.kala-stagger-1 {
+  transition-delay: 80ms;
+}
+
+.kala-stagger-2 {
+  transition-delay: 160ms;
+}
+
+.kala-stagger-3 {
+  transition-delay: 240ms;
+}
+
+.kala-stagger-4 {
+  transition-delay: 320ms;
+}
+
+.kala-stagger-5 {
+  transition-delay: 400ms;
+}
+
+/* --------------------------------------------------------------------------
+   2. HERO LOAD ANIMATIONS
+   -------------------------------------------------------------------------- */
+@keyframes kalaHeroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kalaHeroImageReveal {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes kalaBadgeGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(185, 154, 98, 0);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(185, 154, 98, 0.35);
+  }
+}
+
+.kala-hero-animate-badge {
+  animation: kalaHeroFadeUp 0.6s var(--kala-ease-editorial) 0.1s both;
+}
+
+.kala-hero-animate-title {
+  animation: kalaHeroFadeUp 0.75s var(--kala-ease-editorial) 0.22s both;
+}
+
+.kala-hero-animate-desc {
+  animation: kalaHeroFadeUp 0.75s var(--kala-ease-editorial) 0.35s both;
+}
+
+.kala-hero-animate-actions {
+  animation: kalaHeroFadeUp 0.75s var(--kala-ease-editorial) 0.48s both;
+}
+
+.kala-hero-animate-metrics {
+  animation: kalaHeroFadeUp 0.75s var(--kala-ease-editorial) 0.6s both;
+}
+
+.kala-hero-animate-img {
+  animation: kalaHeroImageReveal 1s var(--kala-ease-editorial) 0.15s both;
+}
+
+/* --------------------------------------------------------------------------
+   3. CARD & IMAGE HOVER MICRO-INTERACTIONS
+   -------------------------------------------------------------------------- */
+/* Smooth subtle image zoom on card hover */
+.kala-hover-zoom {
+  overflow: hidden;
+}
+
+.kala-hover-zoom img {
+  transition: transform var(--kala-motion-img) var(--kala-ease-editorial);
+  will-change: transform;
+}
+
+.kala-hover-zoom:hover img {
+  transform: scale(1.035);
+}
+
+/* Button arrow nudge */
+.kala-btn-arrow,
+.kala-arrow-icon {
+  display: inline-block;
+  transition: transform var(--kala-motion-btn) var(--kala-ease-editorial);
+}
+
+button:hover .kala-btn-arrow,
+a:hover .kala-btn-arrow,
+.kala-card-luxury:hover .kala-btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Micro-press click feedback */
+.kala-btn-press:active,
+.kala-card-luxury:active {
+  transform: scale(0.985);
+  transition: transform 120ms ease;
+}
+
+/* --------------------------------------------------------------------------
+   4. TOAST & NOTIFICATION ANIMATIONS
+   -------------------------------------------------------------------------- */
+@keyframes kalaToastPop {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.kala-toast-pop {
+  animation: kalaToastPop 0.32s var(--kala-ease-editorial) forwards;
+}
+
+/* Wishlist Heart Pulse Animation */
+@keyframes kalaHeartPop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.28);
+    color: #991b1b;
+  }
+  70% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.kala-heart-pulse {
+  animation: kalaHeartPop 0.45s var(--kala-ease-bounce-soft) forwards;
+}
+
+/* --------------------------------------------------------------------------
+   5. VIDEO PLAYER ANIMATIONS
+   -------------------------------------------------------------------------- */
+@keyframes kalaPlayButtonPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(185, 154, 98, 0.4);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 12px rgba(185, 154, 98, 0);
+  }
+}
+
+.kala-video-play-pulse {
+  animation: kalaPlayButtonPulse 2.8s infinite var(--kala-ease-smooth);
+}
+
+/* --------------------------------------------------------------------------
+   6. ACCESSIBILITY: PREFERS-REDUCED-MOTION OVERRIDE
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .kala-reveal,
+  .kala-reveal-fade,
+  .kala-reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .kala-hero-animate-badge,
+  .kala-hero-animate-title,
+  .kala-hero-animate-desc,
+  .kala-hero-animate-actions,
+  .kala-hero-animate-metrics,
+  .kala-hero-animate-img {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .kala-video-play-pulse {
+    animation: none !important;
+  }
+}

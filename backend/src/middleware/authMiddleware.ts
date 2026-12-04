@@ -76,6 +76,7 @@ export function getAuthenticatedUser(req: Request): AuthResult {
       user: {
         userId: decoded.userId.trim(),
         email: decoded.email.trim(),
+        role: typeof decoded.role === 'string' ? decoded.role.trim() : undefined,
       },
     }
   } catch {
@@ -149,6 +150,7 @@ export const requireAuth = (
     req.user = {
       userId: decoded.userId.trim(),
       email: decoded.email.trim(),
+      role: typeof decoded.role === 'string' ? decoded.role.trim() : undefined,
     }
 
     next()
@@ -202,6 +204,7 @@ export const requireAdmin = async (
     }
 
     // 5. User is verified admin; proceed to next handler
+    req.user.role = user.role
     next()
   } catch (error: unknown) {
     console.error(

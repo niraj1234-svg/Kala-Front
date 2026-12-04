@@ -9,8 +9,19 @@ import {
   syncServerCart,
   type ServerCartItem,
 } from '../services/cartApi'
+import type {
+  DesignLayersByView,
+  SerializedDesignLayersByView,
+  StoredPreviewsByView,
+} from '../types/customApparelStudio'
+import { areDesignLayersEqual } from '../types/customApparelStudio'
 
 export interface CartItemCustomization {
+  schemaVersion?: number
+  designId?: string
+  layers?: SerializedDesignLayersByView | DesignLayersByView
+  previewAssets?: StoredPreviewsByView
+  productionReady?: boolean
   frontText?: string
   backText?: string
   frontPosition?: { x: number; y: number }
@@ -57,6 +68,7 @@ export interface CartItemCustomization {
 }
 
 export interface CartItem {
+  id?: string
   productId: string
   name: string
   image: string
@@ -87,8 +99,8 @@ export interface CartContextType {
       customization?: CartItemCustomization
     }>
   ) => void
-  removeFromCart: (productId: string, size: string, image?: string, backText?: string) => void
-  updateQuantity: (productId: string, size: string, quantity: number, image?: string, backText?: string) => void
+  removeFromCart: (productId: string, size: string, image?: string, backText?: string, id?: string) => void
+  updateQuantity: (productId: string, size: string, quantity: number, image?: string, backText?: string, id?: string) => void
   clearCart: () => void
 }
 
@@ -117,6 +129,27 @@ export function areCartItemsEqual(a: CartItem, b: CartItem): boolean {
   if (!aCustom && !bCustom) return true
   if (!aCustom || !bCustom) return false
 
+  // If both have designId, compare designId directly (deterministic hash of layers, apparel and color)
+  if (aCustom.designId && bCustom.designId) {
+    return aCustom.designId === bCustom.designId
+  }
+
+  // If either has designId (and the other does not), they represent different design schemas
+  if (Boolean(aCustom.designId) !== Boolean(bCustom.designId)) {
+    return false
+  }
+
+  // If both have layers, compare using areDesignLayersEqual
+  if (aCustom.layers && bCustom.layers) {
+    return areDesignLayersEqual(aCustom.layers, bCustom.layers)
+  }
+
+  // If either has layers (and the other does not), they represent different design schemas
+  if (Boolean(aCustom.layers) !== Boolean(bCustom.layers)) {
+    return false
+  }
+
+  // Fallback to legacy field comparisons
   if ((aCustom.frontText || '').trim() !== (bCustom.frontText || '').trim()) return false
   if ((aCustom.backText || '').trim() !== (bCustom.backText || '').trim()) return false
   if ((aCustom.artworkUrl || '') !== (bCustom.artworkUrl || '')) return false
@@ -168,7 +201,8 @@ export function mergeCartItems(baseItems: CartItem[], incomingItems: CartItem[])
 }
 
 function mapServerToCartItems(items: ServerCartItem[]): CartItem[] {
-  return items.map((it) => ({
+  return items.map((it, idx) => ({
+    id: (it as any).id || (it.customization as any)?.designId ? `item-${(it.customization as any).designId}-${it.size.toLowerCase()}` : `item-${it.productId}-${it.size.toLowerCase()}-${idx}`,
     productId: it.productId,
     name: it.name,
     image: it.image,
@@ -225,7 +259,10 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (stored) {
         const parsed = JSON.parse(stored)
         if (Array.isArray(parsed)) {
-          return parsed
+          return parsed.map((item: any, idx: number) => ({
+            ...item,
+            id: item.id || (item.customization?.designId ? `item-${item.customization.designId}-${item.size.toLowerCase()}` : `item-${item.productId}-${item.size.toLowerCase()}-${idx}`),
+          }))
         }
       }
     } catch (err) {
@@ -483,18 +520,19 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     const itemColor = product.color || customization?.color || ''
 
+    const targetItem: CartItem = {
+      productId: product.id,
+      name: product.name,
+      image: product.image,
+      price: finalUnitPrice,
+      size,
+      color: itemColor,
+      quantity: validQuantity,
+      ...(finalCustomization ? { customization: finalCustomization } : {}),
+    }
+
     setCartItems((prevItems) => {
-      const existingIndex = prevItems.findIndex(
-        (item) =>
-          item.productId === product.id &&
-          item.size.trim().toUpperCase() === size.trim().toUpperCase() &&
-          (!item.image || item.image === product.image) &&
-          (item.color || '').trim().toLowerCase() === itemColor.trim().toLowerCase() &&
-          (item.customization?.frontText || '') === cleanFrontText &&
-          (item.customization?.backText || '') === cleanBackText &&
-          (!item.customization?.artworkUrl || item.customization.artworkUrl === customization?.artworkUrl) &&
-          (item.customization?.position || '') === (customization?.position || '')
-      )
+      const existingIndex = prevItems.findIndex((item) => areCartItemsEqual(item, targetItem))
 
       let updated: CartItem[]
       if (existingIndex > -1) {
@@ -508,7 +546,12 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
           ...(finalCustomization ? { customization: finalCustomization } : {}),
         }
       } else {
+        const newItemId = finalCustomization?.designId
+          ? `item-${finalCustomization.designId}-${size.toLowerCase()}`
+          : `item-${product.id}-${size.toLowerCase()}-${Date.now()}`
+
         const newItem: CartItem = {
+          id: newItemId,
           productId: product.id,
           name: product.name,
           image: product.image,
@@ -586,18 +629,18 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
         const itemColor = entry.product.color || entry.customization?.color || ''
 
-        const existingIndex = updated.findIndex(
-          (item) =>
-            item.productId === entry.product.id &&
-            item.size.trim().toUpperCase() === entry.size.trim().toUpperCase() &&
-            (!item.image || item.image === entry.product.image) &&
-            (item.color || '').trim().toLowerCase() === itemColor.trim().toLowerCase() &&
-            (item.customization?.frontText || '') === cleanFrontText &&
-            (item.customization?.backText || '') === cleanBackText &&
-            (!item.customization?.artworkUrl ||
-              item.customization.artworkUrl === entry.customization?.artworkUrl) &&
-            (item.customization?.position || '') === (entry.customization?.position || '')
-        )
+        const targetEntryItem: CartItem = {
+          productId: entry.product.id,
+          name: entry.product.name,
+          image: entry.product.image,
+          price: finalUnitPrice,
+          size: entry.size,
+          color: itemColor,
+          quantity: validQuantity,
+          ...(finalCustomization ? { customization: finalCustomization } : {}),
+        }
+
+        const existingIndex = updated.findIndex((item) => areCartItemsEqual(item, targetEntryItem))
 
         if (existingIndex > -1) {
           const currentQty = updated[existingIndex].quantity
@@ -609,7 +652,12 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
             ...(finalCustomization ? { customization: finalCustomization } : {}),
           }
         } else {
+          const newItemId = finalCustomization?.designId
+            ? `item-${finalCustomization.designId}-${entry.size.toLowerCase()}`
+            : `item-${entry.product.id}-${entry.size.toLowerCase()}-${Date.now()}`
+
           const newItem: CartItem = {
+            id: newItemId,
             productId: entry.product.id,
             name: entry.product.name,
             image: entry.product.image,
@@ -680,17 +728,25 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }
 
-  const removeFromCart = (productId: string, size: string, image?: string, backText?: string) => {
+  const removeFromCart = (
+    productId: string,
+    size: string,
+    image?: string,
+    backText?: string,
+    id?: string
+  ) => {
     setCartItems((prevItems) => {
-      const updated = prevItems.filter(
-        (item) =>
-          !(
-            item.productId === productId &&
-            item.size.trim().toUpperCase() === size.trim().toUpperCase() &&
-            (!image || item.image === image) &&
-            (backText === undefined || (item.customization?.backText || '') === backText)
-          )
-      )
+      const updated = prevItems.filter((item) => {
+        if (id && item.id) {
+          return item.id !== id
+        }
+        return !(
+          item.productId === productId &&
+          item.size.trim().toUpperCase() === size.trim().toUpperCase() &&
+          (!image || item.image === image) &&
+          (backText === undefined || (item.customization?.backText || '') === backText)
+        )
+      })
       try {
         const storageKey = getUserCartKey(activeUserId)
         localStorage.setItem(storageKey, JSON.stringify(updated))
@@ -711,10 +767,11 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     size: string,
     quantity: number,
     image?: string,
-    backText?: string
+    backText?: string,
+    id?: string
   ) => {
     if (quantity <= 0) {
-      removeFromCart(productId, size, image, backText)
+      removeFromCart(productId, size, image, backText, id)
       return
     }
 
@@ -722,12 +779,16 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     setCartItems((prevItems) => {
       const updated = prevItems.map((item) => {
-        if (
-          item.productId === productId &&
-          item.size.trim().toUpperCase() === size.trim().toUpperCase() &&
-          (!image || item.image === image) &&
-          (backText === undefined || (item.customization?.backText || '') === backText)
-        ) {
+        const matches = (id && item.id)
+          ? item.id === id
+          : (
+            item.productId === productId &&
+            item.size.trim().toUpperCase() === size.trim().toUpperCase() &&
+            (!image || item.image === image) &&
+            (backText === undefined || (item.customization?.backText || '') === backText)
+          )
+
+        if (matches) {
           return { ...item, quantity: finalQuantity }
         }
         return item

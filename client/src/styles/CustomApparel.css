@@ -1,762 +1,1443 @@
 /* ==========================================================================
-   KALA CUSTOM APPAREL HUB STYLES
-   Enhanced with dynamic VFX, ambient lighting, floating badges,
-   interactive features, and connected visual 4-step workflow.
+   KALA CUSTOM APPAREL — MODERN INDIAN LUXURY REDESIGN (PHASE 5)
+   Royal Emerald (#103B35) • Peacock Blue (#173F52) • Antique Gold (#B99A62)
+   Warm Ivory (#F2EBDD) • Heritage Wine (#4C2934) • Original Logo Orange (#D94700)
    ========================================================================== */
 
+/* Page Base */
 .kala-custom-apparel-hub {
   width: 100%;
-  background-color: #FAF9F6;
-  color: #111111;
+  min-height: 100vh;
+  background-color: #FAF8F5;
+  color: #1A1A1A;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   overflow-x: hidden;
   box-sizing: border-box;
 }
 
-/* Outer Container */
+/* Master Container */
 .kala-custom-container {
   width: 100%;
-  max-width: 1260px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 0 clamp(1rem, 3vw, 2.5rem);
+  padding: 0 clamp(1rem, 3.5vw, 2.5rem);
   box-sizing: border-box;
 }
 
-/* Base Part Section */
-.kala-hub-part {
+/* Base Section Spacing */
+.kala-custom-section {
   width: 100%;
+  padding: clamp(3.5rem, 6vw, 6rem) 0;
   box-sizing: border-box;
-}
-
-/* ==========================================================================
-   PART 1: WHAT IS CUSTOM APPAREL? (Interactive Visual Hero Showcase)
-   ========================================================================== */
-.kala-hub-part-1 {
-  padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(2.5rem, 4vw, 4rem) 0;
-  border-bottom: 1px solid #ECEAE4;
-  background: radial-gradient(circle at 85% 15%, rgba(217, 71, 0, 0.06) 0%, transparent 50%),
-              radial-gradient(circle at 10% 85%, rgba(217, 71, 0, 0.03) 0%, transparent 40%),
-              #FAF9F6;
   position: relative;
 }
 
-.kala-hero-showcase-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.95fr;
-  gap: clamp(2rem, 4vw, 3.5rem);
-  align-items: center;
-}
-
-/* Left Column Content */
-.kala-hero-content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.kala-part-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.3rem 0.85rem;
-  background-color: rgba(217, 71, 0, 0.08);
-  border: 1px solid rgba(217, 71, 0, 0.22);
-  border-radius: 9999px;
-  margin-bottom: 0.85rem;
-  box-shadow: 0 2px 6px rgba(217, 71, 0, 0.04);
-}
-
-.kala-badge-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: #D94700;
-  box-shadow: 0 0 8px #D94700;
-  animation: pulseDot 2s ease-in-out infinite;
-  flex-shrink: 0;
-}
-
-@keyframes pulseDot {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.3);
-    opacity: 0.7;
-  }
-}
-
-.kala-badge-text {
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #D94700;
-}
-
-.kala-part-main-title {
-  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
-  font-weight: 900;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-  color: #111111;
-  text-transform: uppercase;
-  margin: 0 0 1rem 0;
-}
-
-.title-gradient-accent {
-  background: linear-gradient(135deg, #111111 20%, #D94700 85%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.kala-part-main-desc {
-  font-size: clamp(0.92rem, 1.25vw, 1.05rem);
-  line-height: 1.6;
-  color: #4B5563;
-  margin: 0 0 1.75rem 0;
-  max-width: 620px;
-}
-
-/* Enhanced 2x2 Feature Cards */
-.kala-features-interactive-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
-  width: 100%;
-  max-width: 620px;
-  margin-bottom: 2rem;
-}
-
-.kala-feat-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: 0.85rem 1rem;
-  background-color: #FFFFFF;
-  border: 1px solid #ECEAE4;
-  border-radius: 12px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.kala-feat-card:hover {
-  transform: translateY(-2px);
-  border-color: #FED7AA;
-  box-shadow: 0 6px 16px -2px rgba(217, 71, 0, 0.08);
-}
-
-.kala-feat-card-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
-  background: #FFF7ED;
-  border: 1px solid #FED7AA;
-  color: #D94700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.kala-feat-card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-
-.kala-feat-title {
-  font-size: 0.84rem;
-  font-weight: 850;
-  color: #111111;
-  letter-spacing: -0.01em;
-}
-
-.kala-feat-desc {
-  font-size: 0.73rem;
-  line-height: 1.35;
-  color: #6B7280;
-}
-
-/* Hero Action CTA Buttons */
-.kala-hero-action-row {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  flex-wrap: wrap;
-}
-
-.kala-hero-cta-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: 10px;
-  font-size: 0.85rem;
-  font-weight: 800;
-  cursor: pointer;
-  padding: 0.85rem 1.35rem;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  letter-spacing: 0.02em;
-}
-
-.kala-hero-cta-btn.primary {
-  background-color: #D94700;
-  color: #FFFFFF;
-  border: none;
-  box-shadow: 0 4px 16px rgba(217, 71, 0, 0.32);
-}
-
-.kala-hero-cta-btn.primary:hover {
-  background-color: #B83800;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(217, 71, 0, 0.4);
-}
-
-.kala-hero-cta-btn.secondary {
-  background-color: #FFFFFF;
-  color: #27272A;
-  border: 1px solid #D1D5DB;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
-}
-
-.kala-hero-cta-btn.secondary:hover {
-  border-color: #D94700;
-  color: #D94700;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(217, 71, 0, 0.08);
-}
-
-.cta-arrow {
-  transition: transform 0.2s ease;
-}
-
-.kala-hero-cta-btn.secondary:hover .cta-arrow {
-  transform: translateX(3px);
-}
-
-/* Right Column Spotlight Stage */
-.kala-hero-spotlight-col {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-}
-
-.kala-spotlight-stage {
-  position: relative;
-  width: 100%;
-  max-width: 490px;
-  height: 480px;
-  background: radial-gradient(circle at 50% 40%, #FFFFFF 0%, #F5F1E8 100%);
-  border: 1px solid rgba(217, 71, 0, 0.16);
-  border-radius: 28px;
-  box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.08),
-              0 0 0 1px rgba(255, 255, 255, 0.8) inset;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-  box-sizing: border-box;
-  overflow: hidden;
-}
-
-/* Glowing Ambient Center Aura */
-.kala-stage-aura {
-  position: absolute;
-  width: 320px;
-  height: 320px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(217, 71, 0, 0.16) 0%, rgba(217, 71, 0, 0.02) 65%, transparent 70%);
-  filter: blur(24px);
-  pointer-events: none;
-  animation: pulseAura 5s ease-in-out infinite alternate;
-}
-
-@keyframes pulseAura {
-  0% { transform: scale(0.9); opacity: 0.6; }
-  100% { transform: scale(1.15); opacity: 1; }
-}
-
-/* Floating VFX Badges */
-.kala-vfx-badge {
-  position: absolute;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 0.85rem;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.08),
-              0 0 0 1px rgba(217, 71, 0, 0.08);
-  border-radius: 9999px;
-  pointer-events: none;
-}
-
-.kala-vfx-badge strong {
-  display: block;
-  font-size: 0.72rem;
-  font-weight: 850;
-  color: #111111;
-  line-height: 1.2;
-}
-
-.kala-vfx-badge span {
-  display: block;
-  font-size: 0.65rem;
-  color: #6B7280;
-  line-height: 1.2;
-}
-
-.vfx-badge-top-right {
-  top: 24px;
-  right: 20px;
-  animation: floatBadge1 4s ease-in-out infinite;
-}
-
-.vfx-badge-bottom-left {
-  bottom: 68px;
-  left: 18px;
-  animation: floatBadge2 4.5s ease-in-out infinite 0.5s;
-}
-
-.vfx-badge-bottom-right {
-  top: 85px;
-  left: 20px;
-  animation: floatBadge3 5s ease-in-out infinite 1s;
-}
-
-.vfx-icon {
-  font-size: 0.9rem;
-}
-
-.vfx-pulse-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: #10B981;
-  box-shadow: 0 0 8px #10B981;
-  flex-shrink: 0;
-  animation: pulseDot 1.8s infinite;
-}
-
-@keyframes floatBadge1 {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
-}
-
-@keyframes floatBadge2 {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
-}
-
-@keyframes floatBadge3 {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(6px); }
-}
-
-/* Floating Garment Mockup */
-.kala-spotlight-image-wrapper {
-  position: relative;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 330px;
-}
-
-.kala-spotlight-garment-img {
-  max-width: 290px;
-  max-height: 290px;
-  object-fit: contain;
-  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.16));
-  animation: kalaFloatGarment 4.2s ease-in-out infinite;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-@keyframes kalaFloatGarment {
-  0%, 100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-9px) rotate(0.6deg);
-  }
-}
-
-.kala-garment-drop-shadow {
-  position: absolute;
-  bottom: 12px;
-  width: 200px;
-  height: 24px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.22) 0%, transparent 70%);
-  filter: blur(6px);
-  animation: kalaShadowBreath 4.2s ease-in-out infinite;
-  pointer-events: none;
-}
-
-@keyframes kalaShadowBreath {
-  0%, 100% { transform: scale(1); opacity: 0.7; }
-  50% { transform: scale(0.85); opacity: 0.4; }
-}
-
-/* Interactive Color Controls in Spotlight */
-.kala-spotlight-controls {
-  position: absolute;
-  bottom: 16px;
-  z-index: 12;
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(8px);
-  padding: 0.35rem 0.75rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-}
-
-.controls-label {
-  font-size: 0.7rem;
-  font-weight: 750;
-  color: #4B5563;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.color-toggle-group {
-  display: flex;
-  gap: 0.35rem;
-}
-
-.color-toggle-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  border: 1px solid #E5E7EB;
-  background: #FFFFFF;
-  border-radius: 9999px;
-  padding: 0.25rem 0.6rem;
-  font-size: 0.68rem;
-  font-weight: 750;
-  color: #374151;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.color-toggle-pill:hover {
-  border-color: #FED7AA;
-}
-
-.color-toggle-pill.active {
-  background: #FFF7ED;
-  border-color: #D94700;
-  color: #D94700;
-}
-
-.swatch-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  display: inline-block;
-}
-
-.dot-black {
-  background-color: #111111;
-  box-shadow: 0 0 0 1px #4B5563 inset;
-}
-
-.dot-white {
-  background-color: #FFFFFF;
-  box-shadow: 0 0 0 1px #D1D5DB inset;
-}
-
-/* ==========================================================================
-   PART 2: HOW TO USE THIS (Connected 4-Step Interactive Journey)
-   ========================================================================== */
-.kala-hub-part-2 {
-  padding: clamp(3rem, 5vw, 4.5rem) 0;
-  background-color: #FAF9F6;
-  border-bottom: 1px solid #ECEAE4;
-  position: relative;
-}
-
-.kala-part-header {
+/* Section Header Typography */
+.kala-section-header {
   text-align: center;
-  max-width: 820px;
-  margin: 0 auto;
+  max-width: 760px;
+  margin: 0 auto clamp(2.5rem, 4.5vw, 4rem) auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.kala-part-header.compact {
-  max-width: 680px;
-  margin-bottom: clamp(2rem, 3.5vw, 3rem);
-}
-
-.kala-part-kicker {
+.kala-section-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #B99A62;
+  margin-bottom: 0.65rem;
   display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 850;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: #D94700;
-  margin-bottom: 0.4rem;
 }
 
-.kala-part-section-title {
-  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
-  font-weight: 900;
-  letter-spacing: -0.025em;
-  color: #111111;
-  text-transform: uppercase;
+.kala-section-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 700;
+  color: #103B35;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
   margin: 0 0 0.5rem 0;
+  text-transform: uppercase;
 }
 
-.kala-part-subtitle {
-  font-size: clamp(0.88rem, 1.25vw, 1.02rem);
-  color: #6B7280;
+.kala-section-subtitle {
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  color: #4A4A4A;
+  line-height: 1.6;
   margin: 0;
 }
 
-/* Workflow Container & Track */
-.kala-workflow-steps-container {
-  position: relative;
-  width: 100%;
-}
-
-.kala-how-steps-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.25rem;
-  position: relative;
-  z-index: 2;
-}
-
-/* Individual Step Card */
-.kala-step-card {
-  background-color: #FFFFFF;
-  border: 1px solid #ECEAE4;
-  border-radius: 18px;
-  padding: 1.35rem 1.15rem 1.25rem 1.15rem;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.25s ease;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
-}
-
-.kala-step-card:hover {
-  transform: translateY(-4px);
-  border-color: #D94700;
-  box-shadow: 0 14px 30px -6px rgba(217, 71, 0, 0.12),
-              0 0 0 1px rgba(217, 71, 0, 0.15);
-}
-
-.kala-step-top-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.75rem;
-}
-
-.kala-step-number {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
-  border: 1px solid #FED7AA;
-  color: #C2410C;
-  font-size: 0.9rem;
-  font-weight: 900;
-  box-shadow: 0 2px 6px rgba(217, 71, 0, 0.08);
-}
-
-.kala-step-tag {
-  font-size: 0.65rem;
-  font-weight: 850;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #9CA3AF;
-}
-
-.kala-step-card:hover .kala-step-tag {
-  color: #D94700;
-}
-
-/* Media Box */
-.kala-step-media-container {
-  width: 100%;
-  height: 125px;
+/* Gold Motif Divider */
+.kala-gold-divider-motif {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(145deg, #FAF9F6 0%, #F5F2EB 100%);
-  border-radius: 12px;
-  margin-bottom: 1rem;
-  overflow: hidden;
-  border: 1px solid rgba(0, 0, 0, 0.04);
+  gap: 0.75rem;
+  margin: 0.75rem 0 1.25rem 0;
+  width: 100%;
 }
 
-.kala-step-media-img {
-  max-width: 90%;
-  max-height: 95px;
-  object-fit: contain;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.06));
+.kala-gold-divider-motif .motif-line {
+  height: 1px;
+  width: 48px;
+  background: linear-gradient(90deg, transparent, #B99A62, transparent);
 }
 
-.kala-step-card:hover .kala-step-media-img {
-  transform: scale(1.08) translateY(-2px);
-}
-
-/* Content */
-.kala-step-content {
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.kala-step-card-title {
-  font-size: 0.98rem;
-  font-weight: 850;
-  color: #111111;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  margin: 0 0 0.45rem 0;
-}
-
-.kala-step-card-desc {
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: #4B5563;
-  margin: 0 0 1rem 0;
-}
-
-.kala-step-card-desc strong {
-  color: #111111;
-}
-
-/* Card Footer Pill */
-.kala-step-footer-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.3rem 0.65rem;
-  background-color: #FAF9F6;
-  border: 1px solid #E5E7EB;
-  border-radius: 9999px;
-  font-size: 0.68rem;
-  font-weight: 750;
-  color: #4B5563;
-  margin-top: auto;
-  align-self: flex-start;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.kala-step-card:hover .kala-step-footer-pill {
-  background-color: #FFF7ED;
-  border-color: #FED7AA;
-  color: #D94700;
-}
-
-.pill-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background-color: #9CA3AF;
-}
-
-.kala-step-card:hover .pill-dot {
-  background-color: #D94700;
+.kala-gold-divider-motif .motif-diamond {
+  font-size: 0.8rem;
+  color: #B99A62;
+  transform: translateY(-1px);
 }
 
 /* ==========================================================================
-   PART 3: BUILDER BOX
+   BUTTON SYSTEM (Royal, Gold Outline, WhatsApp)
    ========================================================================== */
-.kala-hub-part-3 {
-  padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(3rem, 6vw, 5rem) 0;
-  background-color: #FFFFFF;
+.kala-btn-royal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #103B35;
+  color: #F2EBDD;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.95rem 1.95rem;
+  border: 1px solid #103B35;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(16, 59, 53, 0.15);
 }
 
-/* Responsive Breakpoints */
-@media (max-width: 1024px) {
-  .kala-hero-showcase-grid {
+.kala-btn-royal:hover:not(:disabled) {
+  background-color: #173F52;
+  border-color: #173F52;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(23, 63, 82, 0.25);
+}
+
+.kala-btn-outline-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: #103B35;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.95rem 1.95rem;
+  border: 1px solid #B99A62;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-decoration: none;
+}
+
+.kala-btn-outline-gold:hover {
+  background-color: #B99A62;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(185, 154, 98, 0.25);
+}
+
+.kala-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #B99A62;
+  color: #103B35;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.95rem 2rem;
+  border: 1px solid #B99A62;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-decoration: none;
+}
+
+.kala-btn-gold:hover {
+  background-color: #A0824B;
+  color: #FFFFFF;
+  border-color: #A0824B;
+  transform: translateY(-2px);
+}
+
+.kala-btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background-color: #128C7E;
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.95rem 1.85rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(18, 140, 126, 0.2);
+}
+
+.kala-btn-whatsapp:hover {
+  background-color: #075E54;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(7, 94, 84, 0.3);
+}
+
+/* ==========================================================================
+   SECTION A: SIMPLE CUSTOM HERO (Single Tagline + Single Action Button)
+   ========================================================================== */
+.kala-custom-hero-section.kala-custom-hero-simple {
+  position: relative;
+  min-height: clamp(460px, 68vh, 620px);
+  display: flex;
+  align-items: center;
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 25% 15%, rgba(185, 154, 98, 0.14) 0%, transparent 70%),
+    linear-gradient(160deg, #F8F5EE 0%, #F2EBDD 55%, #FAF8F5 100%);
+  border-bottom: 1px solid rgba(185, 154, 98, 0.28);
+  overflow: hidden;
+}
+
+.kala-custom-simple-hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+.kala-custom-simple-hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: clamp(1.4rem, 2.6vw, 2rem);
+}
+
+.kala-custom-simple-tagline {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.15rem, 4.2vw, 3.65rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: #103B35;
+}
+
+.kala-custom-simple-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1rem 2.25rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+}
+
+.kala-custom-simple-btn .btn-arrow {
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kala-custom-simple-btn:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+.kala-custom-simple-visual-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.kala-custom-simple-arch-frame {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50% 50% 16px 16px / 96px 96px 16px 16px;
+  overflow: hidden;
+  border: 1.5px solid rgba(185, 154, 98, 0.72);
+  background-color: #F2EBDD;
+  box-shadow:
+    0 22px 54px rgba(16, 59, 53, 0.16),
+    0 4px 14px rgba(185, 154, 98, 0.14);
+}
+
+.kala-custom-simple-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .kala-custom-simple-hero-grid {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
+    gap: 2rem;
   }
 
-  .kala-hero-content {
+  .kala-custom-simple-hero-inner {
     align-items: center;
     text-align: center;
   }
 
-  .kala-part-main-desc {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .kala-features-interactive-grid {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .kala-hero-action-row {
-    justify-content: center;
-  }
-
-  .kala-how-steps-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.15rem;
+  .kala-custom-simple-arch-frame {
+    max-width: 390px;
+    border-radius: 50% 50% 12px 12px / 68px 68px 12px 12px;
   }
 }
 
-@media (max-width: 640px) {
-  .kala-part-main-title {
-    font-size: 2rem;
+.kala-custom-arch-backdrop {
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 600px;
+  height: 700px;
+  border-radius: 300px 300px 0 0;
+  border: 1px solid rgba(185, 154, 98, 0.12);
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.kala-custom-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.kala-custom-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #B99A62;
+  background-color: rgba(185, 154, 98, 0.1);
+  padding: 0.4rem 0.95rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(185, 154, 98, 0.3);
+  margin-bottom: 1.25rem;
+}
+
+.kala-eyebrow-accent {
+  color: #D94700;
+}
+
+.kala-custom-hero-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.75rem, 5.2vw, 4.5rem);
+  font-weight: 700;
+  color: #103B35;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  margin: 0 0 1.25rem 0;
+  text-transform: uppercase;
+}
+
+.kala-custom-hero-title-accent {
+  color: #D94700;
+  font-style: italic;
+}
+
+.kala-custom-hero-desc {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  line-height: 1.65;
+  color: #333333;
+  margin: 0 0 2rem 0;
+  max-width: 540px;
+}
+
+.kala-custom-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.75rem;
+}
+
+/* Trust Bar */
+.kala-custom-hero-trust-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(185, 154, 98, 0.25);
+  border-radius: 8px;
+  max-width: 600px;
+}
+
+.kala-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.kala-trust-item .kala-trust-icon {
+  font-size: 1.1rem;
+  color: #B99A62;
+  flex-shrink: 0;
+}
+
+.kala-trust-item strong {
+  display: block;
+  font-size: 0.82rem;
+  color: #103B35;
+  line-height: 1.2;
+}
+
+.kala-trust-item span {
+  display: block;
+  font-size: 0.72rem;
+  color: #666666;
+}
+
+.kala-trust-divider {
+  width: 1px;
+  height: 28px;
+  background-color: rgba(185, 154, 98, 0.3);
+  flex-shrink: 0;
+}
+
+/* Jharokha Framing Hero Visual */
+.kala-custom-hero-visual-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.kala-custom-jharokha-frame {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 4/5;
+  border-radius: 200px 200px 16px 16px;
+  padding: 10px;
+  background: linear-gradient(180deg, #F2EBDD 0%, #E8DFC8 100%);
+  border: 1px solid #B99A62;
+  box-shadow: 0 16px 40px rgba(16, 59, 53, 0.12),
+              0 4px 12px rgba(185, 154, 98, 0.15);
+  overflow: hidden;
+}
+
+.kala-jharokha-gold-hairline {
+  position: absolute;
+  inset: 5px;
+  border-radius: 195px 195px 12px 12px;
+  border: 1px dashed rgba(185, 154, 98, 0.6);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.kala-custom-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 190px 190px 10px 10px;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kala-custom-jharokha-frame:hover .kala-custom-hero-img {
+  transform: scale(1.03);
+}
+
+.kala-custom-hero-tag {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1rem;
+  background: rgba(16, 59, 53, 0.9);
+  backdrop-filter: blur(6px);
+  color: #F2EBDD;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  border-radius: 9999px;
+  border: 1px solid #B99A62;
+  white-space: nowrap;
+  z-index: 4;
+}
+
+.kala-tag-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #D94700;
+}
+
+/* ==========================================================================
+   SECTION B: WHAT WE CREATE (4 Premium Service Cards)
+   ========================================================================== */
+.kala-what-we-create-section {
+  background-color: #FAF8F5;
+  border-bottom: 1px solid #EDE8DF;
+}
+
+.kala-services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+
+.kala-service-card {
+  background: #FFFFFF;
+  border: 1px solid #E8E2D6;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+}
+
+.kala-service-card:hover {
+  transform: translateY(-4px);
+  border-color: #B99A62;
+  box-shadow: 0 12px 28px rgba(16, 59, 53, 0.08);
+}
+
+.kala-service-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  background-color: #F4EFEB;
+  overflow: hidden;
+}
+
+.kala-service-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.kala-service-img.contain-pad {
+  object-fit: contain;
+  padding: 1.25rem;
+}
+
+.kala-service-card:hover .kala-service-img {
+  transform: scale(1.04);
+}
+
+.kala-service-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(16, 59, 53, 0.85);
+  color: #F2EBDD;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 3px;
+  border: 1px solid rgba(185, 154, 98, 0.4);
+}
+
+.kala-service-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.kala-service-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #103B35;
+  margin: 0 0 0.5rem 0;
+  letter-spacing: 0.02em;
+}
+
+.kala-service-desc {
+  font-size: 0.85rem;
+  color: #555555;
+  line-height: 1.55;
+  margin: 0 0 1.25rem 0;
+}
+
+.kala-service-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+
+.kala-service-features li {
+  font-size: 0.82rem;
+  color: #2A2A2A;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.kala-service-features .feat-check {
+  color: #B99A62;
+  font-weight: 800;
+  font-size: 0.75rem;
+}
+
+.kala-service-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid #F0ECE4;
+}
+
+.kala-service-cta-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #103B35;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.kala-service-cta-btn:hover {
+  color: #D94700;
+  gap: 0.65rem;
+}
+
+/* ==========================================================================
+   SECTION C: HOW IT WORKS (4-Step Process)
+   ========================================================================== */
+.kala-how-it-works-section {
+  background-color: #F5EFE6;
+  border-bottom: 1px solid #E6DDCF;
+}
+
+.kala-process-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1rem, 2.5vw, 2rem);
+  margin-bottom: 2.5rem;
+}
+
+.kala-process-card {
+  background: #FAF8F5;
+  border: 1px solid #E0D7C8;
+  border-radius: 8px;
+  padding: 1.75rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.kala-process-card:hover {
+  border-color: #B99A62;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(16, 59, 53, 0.06);
+}
+
+.kala-process-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.kala-process-number {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #B99A62;
+  line-height: 1;
+}
+
+.kala-process-pill {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #103B35;
+  background: rgba(16, 59, 53, 0.08);
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+}
+
+.kala-process-icon-box {
+  width: 56px;
+  height: 56px;
+  background-color: #FFFFFF;
+  border: 1px solid #E8DFD0;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.kala-process-img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.kala-process-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #103B35;
+  margin: 0 0 0.5rem 0;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.kala-process-desc {
+  font-size: 0.85rem;
+  color: #555555;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Production Notice Banner */
+.kala-production-notice-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background-color: #FFFFFF;
+  border: 1px solid #B99A62;
+  border-left: 4px solid #103B35;
+  padding: 1rem 1.5rem;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.kala-production-notice-banner .notice-icon {
+  font-size: 1.2rem;
+  color: #103B35;
+  flex-shrink: 0;
+}
+
+.kala-production-notice-banner .notice-text {
+  font-size: 0.88rem;
+  color: #333333;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   SECTION D: MINIMUM ORDER QUANTITY (MOQ: 25 PIECES)
+   ========================================================================== */
+.kala-moq-section {
+  background-color: #FAF8F5;
+  padding: clamp(2.5rem, 4vw, 4rem) 0;
+}
+
+.kala-moq-card {
+  background: linear-gradient(135deg, #103B35 0%, #173F52 100%);
+  color: #F2EBDD;
+  border-radius: 12px;
+  padding: clamp(2rem, 4vw, 3.25rem);
+  text-align: center;
+  border: 1px solid #B99A62;
+  box-shadow: 0 12px 36px rgba(16, 59, 53, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.kala-moq-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #B99A62;
+  background: rgba(185, 154, 98, 0.15);
+  border: 1px solid rgba(185, 154, 98, 0.4);
+  padding: 0.35rem 0.95rem;
+  border-radius: 9999px;
+  margin-bottom: 1rem;
+}
+
+.kala-moq-headline {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 700;
+  color: #F2EBDD;
+  margin: 0 0 1rem 0;
+  letter-spacing: 0.02em;
+}
+
+.kala-moq-divider {
+  width: 60px;
+  height: 2px;
+  background: #B99A62;
+  margin: 0 auto 1.25rem auto;
+}
+
+.kala-moq-lead {
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  color: rgba(242, 235, 221, 0.92);
+  max-width: 640px;
+  margin: 0 auto 2.5rem auto;
+  line-height: 1.6;
+}
+
+.kala-moq-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 2vw, 2rem);
+  text-align: left;
+  border-top: 1px solid rgba(185, 154, 98, 0.3);
+  padding-top: 2rem;
+}
+
+.kala-moq-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.kala-moq-item .moq-item-icon {
+  font-size: 0.9rem;
+  color: #B99A62;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.kala-moq-item strong {
+  display: block;
+  font-size: 0.92rem;
+  color: #F2EBDD;
+  margin-bottom: 0.25rem;
+  letter-spacing: 0.02em;
+}
+
+.kala-moq-item span {
+  font-size: 0.8rem;
+  color: rgba(242, 235, 221, 0.75);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   SECTION E: CUSTOM PROJECT ENQUIRY (Premium Inline Form)
+   ========================================================================== */
+.kala-enquiry-section {
+  background-color: #F8F5EE;
+  border-top: 1px solid #E8DFD0;
+  border-bottom: 1px solid #E8DFD0;
+}
+
+.kala-enquiry-wrapper {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.kala-enquiry-form {
+  background: #FFFFFF;
+  border: 1px solid #DCD3C3;
+  border-radius: 10px;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  box-shadow: 0 10px 30px rgba(16, 59, 53, 0.06);
+}
+
+.kala-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.kala-form-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.kala-form-field.full-width {
+  grid-column: 1 / -1;
+  margin-bottom: 1.5rem;
+}
+
+.kala-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #103B35;
+  margin-bottom: 0.45rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.kala-label .req {
+  color: #D94700;
+}
+
+.kala-label .opt {
+  font-size: 0.72rem;
+  color: #777777;
+  font-weight: 500;
+  text-transform: none;
+}
+
+.kala-input,
+.kala-select,
+.kala-textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: #111111;
+  background-color: #FAF8F5;
+  border: 1px solid #D0C7B8;
+  border-radius: 4px;
+  padding: 0.8rem 1rem;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.kala-input:focus,
+.kala-select:focus,
+.kala-textarea:focus {
+  outline: none;
+  background-color: #FFFFFF;
+  border-color: #103B35;
+  box-shadow: 0 0 0 3px rgba(16, 59, 53, 0.1);
+}
+
+.kala-input.has-error,
+.kala-textarea.has-error {
+  border-color: #C0392B;
+  background-color: #FDF4F4;
+}
+
+.field-error-text {
+  font-size: 0.76rem;
+  color: #C0392B;
+  margin-top: 0.35rem;
+  font-weight: 500;
+}
+
+.kala-file-input {
+  font-size: 0.82rem;
+  color: #444444;
+  padding: 0.5rem 0;
+}
+
+.file-attached-info {
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  color: #103B35;
+  font-weight: 600;
+}
+
+.kala-textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.kala-form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #ECE4D6;
+}
+
+.kala-form-footer-note {
+  font-size: 0.78rem;
+  color: #666666;
+  max-width: 440px;
+}
+
+.kala-submit-btn {
+  padding: 1.05rem 2.5rem;
+  font-size: 0.88rem;
+  letter-spacing: 0.12em;
+  flex-shrink: 0;
+}
+
+.btn-spinner-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.spinner-dot {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  animation: spinSpinner 0.8s linear infinite;
+}
+
+@keyframes spinSpinner {
+  to { transform: rotate(360deg); }
+}
+
+.kala-form-alert {
+  padding: 1rem 1.25rem;
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.kala-form-alert.error {
+  background-color: #FDEDEC;
+  border: 1px solid #F5B7B1;
+  color: #922B21;
+}
+
+/* Success Card */
+.kala-enquiry-success-card {
+  background: #FFFFFF;
+  border: 1px solid #B99A62;
+  border-radius: 10px;
+  padding: clamp(2rem, 5vw, 3.5rem);
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(16, 59, 53, 0.08);
+}
+
+.kala-success-icon-wrap {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: #103B35;
+  color: #B99A62;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem auto;
+  border: 2px solid #B99A62;
+}
+
+.kala-success-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  color: #103B35;
+  margin: 0 0 0.75rem 0;
+}
+
+.kala-success-desc {
+  font-size: 1.05rem;
+  color: #444444;
+  max-width: 580px;
+  margin: 0 auto 1.5rem auto;
+  line-height: 1.6;
+}
+
+.kala-reference-badge {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.85rem 2rem;
+  background: #F4EFEB;
+  border: 1px dashed #B99A62;
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
+}
+
+.kala-reference-badge .badge-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #B99A62;
+}
+
+.kala-reference-badge .badge-value {
+  font-family: monospace;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #103B35;
+  letter-spacing: 0.05em;
+}
+
+.kala-success-subnote {
+  font-size: 0.85rem;
+  color: #666666;
+  max-width: 520px;
+  margin: 0 auto 2rem auto;
+  line-height: 1.55;
+}
+
+.kala-success-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.kala-btn-secondary {
+  background: transparent;
+  border: 1px solid #999999;
+  color: #333333;
+  padding: 0.95rem 1.75rem;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.kala-btn-secondary:hover {
+  border-color: #103B35;
+  color: #103B35;
+}
+
+/* ==========================================================================
+   SECTION F: BUSINESS BRANDING (Enterprise Callout)
+   ========================================================================== */
+.kala-business-callout-section {
+  background-color: #FAF8F5;
+  padding: clamp(2.5rem, 4.5vw, 4rem) 0;
+}
+
+.kala-business-callout-card {
+  background: linear-gradient(135deg, #173F52 0%, #103B35 100%);
+  border: 1px solid #B99A62;
+  border-radius: 10px;
+  padding: clamp(2rem, 4vw, 3rem);
+  color: #F2EBDD;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  box-shadow: 0 10px 30px rgba(23, 63, 82, 0.15);
+}
+
+.kala-business-callout-content {
+  max-width: 680px;
+}
+
+.callout-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #B99A62;
+  margin-bottom: 0.45rem;
+  display: block;
+}
+
+.callout-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  font-weight: 700;
+  color: #F2EBDD;
+  line-height: 1.15;
+  margin: 0 0 0.85rem 0;
+}
+
+.callout-desc {
+  font-size: 0.95rem;
+  color: rgba(242, 235, 221, 0.85);
+  line-height: 1.6;
+  margin: 0 0 1.25rem 0;
+}
+
+.callout-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-size: 0.82rem;
+  color: #B99A62;
+  font-weight: 600;
+}
+
+.kala-business-callout-actions {
+  flex-shrink: 0;
+}
+
+.callout-btn {
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   INTERACTIVE 3D STUDIO EXPANDER (Preserved Functionality)
+   ========================================================================== */
+.kala-studio-collapsible-section {
+  background-color: #FAF8F5;
+  border-top: 1px solid #ECE5D8;
+  padding-top: clamp(2rem, 3.5vw, 3rem);
+}
+
+.kala-studio-header-card {
+  background: #FFFFFF;
+  border: 1px solid #DCD3C3;
+  border-radius: 8px;
+  padding: 1.75rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.studio-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #B99A62;
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.studio-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #103B35;
+  margin: 0 0 0.4rem 0;
+}
+
+.studio-desc {
+  font-size: 0.88rem;
+  color: #555555;
+  margin: 0;
+  max-width: 620px;
+  line-height: 1.5;
+}
+
+.studio-toggle-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.kala-studio-drawer-open {
+  animation: fadeInDrawer 0.35s ease;
+}
+
+@keyframes fadeInDrawer {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   SECTION G: CLOSING CTA
+   ========================================================================== */
+.kala-closing-cta-section {
+  background: linear-gradient(180deg, #F5EFE6 0%, #EDE5D6 100%);
+  border-top: 1px solid #E2D7C5;
+  text-align: center;
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+}
+
+.kala-closing-cta-card {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.closing-cta-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 700;
+  color: #103B35;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 1rem 0;
+  text-transform: uppercase;
+}
+
+.closing-cta-desc {
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  color: #4A4A4A;
+  line-height: 1.6;
+  margin: 0 0 2.25rem 0;
+  max-width: 580px;
+}
+
+.closing-cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-bottom: 2.25rem;
+}
+
+.closing-cta-btn {
+  padding: 1.05rem 2.25rem;
+}
+
+.closing-direct-contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: #555555;
+  flex-wrap: wrap;
+}
+
+.closing-direct-contact .bullet {
+  color: #B99A62;
+}
+
+.closing-direct-contact strong {
+  color: #103B35;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN SYSTEM (1440px, 1280px, 768px, 390px, 360px)
+   Strictly Zero Horizontal Overflow
+   ========================================================================== */
+
+/* Laptop & Desktop adjustments */
+@media (max-width: 1200px) {
+  .kala-services-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .kala-features-interactive-grid {
+  .kala-process-steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Tablet (768px) */
+@media (max-width: 900px) {
+  .kala-custom-hero-grid {
     grid-template-columns: 1fr;
-    gap: 0.65rem;
+    text-align: center;
   }
 
-  .kala-spotlight-stage {
-    height: 380px;
-    max-width: 100%;
+  .kala-custom-hero-content {
+    align-items: center;
   }
 
-  .kala-spotlight-garment-img {
-    max-width: 220px;
-    max-height: 220px;
+  .kala-custom-hero-desc {
+    margin-left: auto;
+    margin-right: auto;
   }
 
-  .kala-vfx-badge {
-    padding: 0.35rem 0.65rem;
+  .kala-custom-hero-ctas {
+    justify-content: center;
   }
 
-  .vfx-badge-bottom-right {
-    display: none;
+  .kala-custom-hero-trust-bar {
+    margin: 0 auto;
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
-  .kala-how-steps-grid {
+  .kala-business-callout-card {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+
+  .callout-features {
+    justify-content: center;
+  }
+
+  .kala-studio-header-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .kala-moq-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+/* Mobile Devices (390px & below) */
+@media (max-width: 640px) {
+  .kala-services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kala-process-steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kala-form-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
 
-  .kala-hero-action-row {
+  .kala-form-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .kala-submit-btn {
+    width: 100%;
+  }
+
+  .kala-custom-hero-ctas {
     flex-direction: column;
     width: 100%;
   }
 
-  .kala-hero-cta-btn {
+  .kala-custom-hero-btn {
+    width: 100%;
+  }
+
+  .kala-closing-cta-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .closing-cta-btn {
+    width: 100%;
+  }
+
+  .kala-custom-hero-trust-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .kala-trust-divider {
+    display: none;
+  }
+
+  .callout-btn {
+    width: 100%;
+  }
+
+  .studio-toggle-btn {
     width: 100%;
   }
 }

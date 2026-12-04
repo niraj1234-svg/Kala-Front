@@ -79,8 +79,12 @@ export function getMaskedShiprocketEmail(email?: string): string {
 
 /**
  * Shiprocket API base URL for external logistics integration.
+ * In local/staging development, points to local mock endpoint if configured via SHIPROCKET_API_BASE_URL.
  */
-export const SHIPROCKET_API_BASE_URL = 'https://apiv2.shiprocket.in/v1/external'
+export const SHIPROCKET_API_BASE_URL =
+  sanitizeCredential(process.env.SHIPROCKET_API_BASE_URL) ||
+  sanitizeCredential(process.env.SHIPROCKET_BASE_URL) ||
+  'https://apiv2.shiprocket.in/v1/external'
 
 /**
  * Package Dimensions Interface for Logistics Rate Calculations
@@ -96,6 +100,14 @@ export interface PackageDimensions {
  * Warehouse location: Bilaspur, Chhattisgarh, India (495004).
  */
 export const SHIPROCKET_PICKUP_POSTCODE = '495004'
+
+/**
+ * Retrieves configured Shiprocket pickup pincode from environment or falls back to default.
+ */
+export function getShiprocketPickupPostcode(): string {
+  const envPostcode = sanitizeCredential(process.env.SHIPROCKET_PICKUP_POSTCODE)
+  return envPostcode || SHIPROCKET_PICKUP_POSTCODE
+}
 
 /**
  * Default shipment weight in kilograms for standard single apparel items (500g).
@@ -126,7 +138,7 @@ export const DEFAULT_PACKAGE_DIMENSIONS: PackageDimensions = {
  * Configured under Shiprocket Dashboard -> Settings -> Pickup Address.
  * Defaults to 'Primary' or warehouse location.
  */
-export const DEFAULT_SHIPROCKET_PICKUP_LOCATION = 'Primary'
+export const DEFAULT_SHIPROCKET_PICKUP_LOCATION = 'work'
 
 /**
  * Retrieves the configured Shiprocket pickup location nickname.

@@ -1,0 +1,458 @@
+/* ==========================================================================
+   KALA PHASE 9.1: EMBROIDERED NATURE & HERITAGE SCROLL ANIMATIONS
+   Artisanal Indian Luxury Stitchwork, SVG Styling & Scroll Linkage
+   ========================================================================== */
+
+.kala-embroidered-craft-section {
+  position: relative;
+  width: 100%;
+  padding: 5rem 1.5rem;
+  background-color: var(--color-warm-ivory, #F2EBDD);
+  border-top: 1px solid rgba(185, 154, 98, 0.25);
+  border-bottom: 1px solid rgba(185, 154, 98, 0.25);
+  overflow: hidden;
+}
+
+.kala-craft-section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   INTERACTIVE STATUS & SCRUBBER STRIP
+   ========================================================================== */
+
+.kala-embroidery-status-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(185, 154, 98, 0.35);
+  border-radius: 40px;
+  padding: 0.75rem 1.5rem;
+  margin: 2.5rem 0 3.5rem;
+  box-shadow: 0 4px 20px rgba(16, 59, 53, 0.05);
+}
+
+.kala-status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.kala-status-icon {
+  color: var(--color-antique-gold, #B99A62);
+  font-size: 1.1rem;
+  animation: kalaScrollIndicatorBounce 2s infinite ease-in-out;
+}
+
+@keyframes kalaScrollIndicatorBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+.kala-status-text {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-royal-emerald, #103B35);
+}
+
+.kala-status-progress-box {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  max-width: 420px;
+}
+
+.kala-status-label {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #666;
+  white-space: nowrap;
+}
+
+.kala-status-progress-track {
+  flex: 1;
+  height: 6px;
+  background: rgba(185, 154, 98, 0.2);
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+
+.kala-status-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #103B35, #B99A62);
+  border-radius: 6px;
+  transition: width 0.1s linear;
+}
+
+.kala-status-percent {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-royal-emerald, #103B35);
+  min-width: 38px;
+  text-align: right;
+}
+
+.kala-status-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.kala-scrub-toggle-btn {
+  background: transparent;
+  border: 1px solid var(--color-antique-gold, #B99A62);
+  color: var(--color-royal-emerald, #103B35);
+  padding: 0.35rem 0.85rem;
+  border-radius: 20px;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.kala-scrub-toggle-btn:hover,
+.kala-scrub-toggle-btn.active {
+  background: var(--color-royal-emerald, #103B35);
+  color: #fff;
+  border-color: var(--color-royal-emerald, #103B35);
+}
+
+.kala-scrub-slider {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 120px;
+  height: 5px;
+  background: rgba(185, 154, 98, 0.35);
+  border-radius: 5px;
+  outline: none;
+}
+
+.kala-scrub-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--color-antique-gold, #B99A62);
+  cursor: pointer;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================================
+   EDITORIAL CARDS GRID (LOTUS + PEACOCK)
+   ========================================================================== */
+
+.kala-embroidery-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+  align-items: stretch;
+}
+
+.kala-embroidery-card {
+  background: #FFFDFC;
+  border: 1px solid rgba(185, 154, 98, 0.3);
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 12px 36px rgba(16, 59, 53, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.kala-embroidery-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 44px rgba(16, 59, 53, 0.1);
+  border-color: rgba(185, 154, 98, 0.6);
+}
+
+.kala-card-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.kala-stage-pill {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-royal-emerald, #103B35);
+  background: rgba(185, 154, 98, 0.15);
+  padding: 0.3rem 0.75rem;
+  border-radius: 20px;
+  border: 1px solid rgba(185, 154, 98, 0.3);
+}
+
+/* ==========================================================================
+   EMBROIDERY SVG CANVAS WRAPPERS
+   ========================================================================== */
+
+.kala-motif-stage-canvas {
+  width: 100%;
+  height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, rgba(242, 235, 221, 0.6) 0%, rgba(255, 253, 252, 0) 70%);
+  border-radius: 16px;
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: visible;
+}
+
+.kala-embroidered-flower-wrap,
+.kala-embroidered-peacock-wrap {
+  width: 100%;
+  max-width: 320px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kala-embroidered-flower-svg,
+.kala-embroidered-peacock-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 330px;
+  overflow: visible;
+}
+
+/* ==========================================================================
+   CARD EDITORIAL CONTENT
+   ========================================================================== */
+
+.kala-motif-card-info {
+  margin-top: auto;
+  border-top: 1px solid rgba(185, 154, 98, 0.2);
+  padding-top: 1.5rem;
+}
+
+.kala-motif-card-title {
+  font-family: var(--font-heading, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-royal-emerald, #103B35);
+  margin-bottom: 0.35rem;
+}
+
+.kala-motif-card-subtitle {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-antique-gold, #B99A62);
+  margin-bottom: 0.85rem;
+}
+
+.kala-motif-card-desc {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #4A4A4A;
+  margin-bottom: 1.25rem;
+}
+
+.kala-motif-specs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.kala-motif-spec {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-royal-emerald, #103B35);
+}
+
+/* ==========================================================================
+   VINE & FLORAL CLUSTER EMBELLISHMENT STYLES
+   ========================================================================== */
+
+.kala-embroidered-vine-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  pointer-events: none;
+}
+
+.kala-vine-horizontal {
+  max-width: 440px;
+  height: 60px;
+  margin: 1.5rem auto;
+}
+
+.kala-vine-vertical {
+  width: 80px;
+  height: 280px;
+}
+
+.kala-embroidered-vine-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.kala-embroidered-cluster-wrap {
+  width: 100%;
+  max-width: 160px;
+  height: 160px;
+  margin: 1rem auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kala-embroidered-cluster-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Dedicated Vine Section Divider */
+.kala-vine-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   BESPOKE CRAFT SHOWCASE (THE LIVING THREAD)
+   ========================================================================== */
+
+.kala-bespoke-craft-showcase {
+  background: var(--kala-ivory-light, #FAF7F0);
+  border-top: 1px solid rgba(185, 154, 98, 0.25);
+  border-bottom: 1px solid rgba(185, 154, 98, 0.25);
+  padding: 4.5rem 1.5rem;
+}
+
+.kala-bespoke-craft-card {
+  background: #FFFDFC;
+  border: 1px solid rgba(185, 154, 98, 0.35);
+  border-radius: 24px;
+  padding: 3rem 2rem;
+  text-align: center;
+  max-width: 860px;
+  margin: 0 auto;
+  box-shadow: 0 12px 36px rgba(16, 59, 53, 0.05);
+}
+
+.kala-bespoke-cluster-stage {
+  margin: 2rem auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.kala-bespoke-cluster-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.kala-cluster-caption-text {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-royal-emerald, #103B35);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (TABLETS & MOBILE)
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .kala-embroidery-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .kala-embroidery-status-strip {
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: 20px;
+    padding: 1rem;
+  }
+
+  .kala-status-progress-box {
+    max-width: 100%;
+  }
+
+  .kala-status-controls {
+    justify-content: space-between;
+  }
+
+  .kala-motif-stage-canvas {
+    height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .kala-embroidered-craft-section {
+    padding: 3.5rem 1rem;
+  }
+
+  .kala-embroidery-card {
+    padding: 1.75rem 1.25rem;
+    border-radius: 20px;
+  }
+
+  .kala-motif-stage-canvas {
+    height: 260px;
+  }
+
+  .kala-motif-card-title {
+    font-size: 1.45rem;
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION SUPPORT (WCAG 2.1 AA)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .kala-embroidered-flower-svg *,
+  .kala-embroidered-peacock-svg *,
+  .kala-embroidered-vine-svg *,
+  .kala-embroidered-cluster-svg * {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .kala-status-icon {
+    animation: none !important;
+  }
+}

@@ -1,21 +1,98 @@
 /* ==========================================================================
-   KALA CART PAGE STYLES
+   KALA SHOPPING BAG (CART) STYLES - MODERN INDIAN LUXURY
+   Palette: Royal Emerald #103B35, Peacock Blue #173F52, Antique Gold #B99A62,
+            Warm Ivory #F2EBDD, Heritage Wine #4C2934
    ========================================================================== */
 
 .kala-cart-page {
+  background-color: var(--kala-warm-ivory, #F2EBDD);
+  min-height: calc(100vh - 76px);
   padding-top: clamp(2rem, 4vw, 3.5rem);
   padding-bottom: clamp(3rem, 6vw, 5rem);
+  color: var(--kala-royal-emerald, #103B35);
+  box-sizing: border-box;
 }
 
+.kala-cart-loading-state {
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.kala-cart-loading-text {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.8125rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(16, 59, 53, 0.7);
+}
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
 .kala-cart-header {
-  margin-bottom: 2rem;
-  border-bottom: 1px solid var(--kala-border);
+  margin-bottom: 2.25rem;
+  border-bottom: 1px solid rgba(185, 154, 98, 0.35);
   padding-bottom: 1.25rem;
   display: flex;
-  align-items: baseline;
+  align-items: flex-end;
   justify-content: space-between;
+  gap: 1.5rem;
 }
 
+.kala-cart-header-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.kala-cart-eyebrow {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--kala-antique-gold, #B99A62);
+  margin-bottom: 0.35rem;
+}
+
+.kala-cart-title-main {
+  font-family: var(--kala-font-editorial, 'Cormorant Garamond', serif);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--kala-royal-emerald, #103B35);
+  margin: 0 0 0.4rem 0;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.kala-cart-subtitle {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.875rem;
+  color: rgba(16, 59, 53, 0.75);
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.kala-cart-count-badge {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--kala-royal-emerald, #103B35);
+  background-color: rgba(185, 154, 98, 0.15);
+  border: 1px solid rgba(185, 154, 98, 0.4);
+  padding: 0.4rem 0.85rem;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   LAYOUT GRID
+   ========================================================================== */
 .kala-cart-layout {
   display: grid;
   grid-template-columns: 1fr;
@@ -23,34 +100,147 @@
   align-items: start;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 960px) {
   .kala-cart-layout {
-    grid-template-columns: 1.8fr 1fr;
+    grid-template-columns: 1.7fr 1fr;
   }
 }
 
-/* Cart Items List */
+/* ==========================================================================
+   EMPTY STATE
+   ========================================================================== */
+.kala-cart-empty-luxury {
+  text-align: center;
+  padding: clamp(3.5rem, 7vw, 5.5rem) clamp(1.5rem, 4vw, 3rem);
+  background: #ffffff;
+  border: 1px solid rgba(185, 154, 98, 0.35);
+  box-shadow: 0 12px 36px rgba(16, 59, 53, 0.04);
+  max-width: 620px;
+  margin: 2rem auto;
+  position: relative;
+}
+
+.kala-cart-emblem {
+  display: block;
+  font-size: 1.25rem;
+  color: var(--kala-antique-gold, #B99A62);
+  margin-bottom: 0.75rem;
+  line-height: 1;
+}
+
+.kala-cart-empty-eyebrow {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--kala-antique-gold, #B99A62);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.kala-cart-empty-title {
+  font-family: var(--kala-font-editorial, 'Cormorant Garamond', serif);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--kala-royal-emerald, #103B35);
+  margin: 0 0 1rem 0;
+}
+
+.kala-cart-empty-desc {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: rgba(16, 59, 53, 0.8);
+  max-width: 480px;
+  margin: 0 auto 2rem auto;
+}
+
+.kala-cart-empty-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.kala-cart-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--kala-royal-emerald, #103B35);
+  color: #ffffff;
+  border: 1px solid var(--kala-royal-emerald, #103B35);
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.75rem;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.kala-cart-btn-primary:hover {
+  background-color: var(--kala-antique-gold, #B99A62);
+  border-color: var(--kala-antique-gold, #B99A62);
+  color: #ffffff;
+}
+
+.kala-cart-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: var(--kala-royal-emerald, #103B35);
+  border: 1px solid rgba(16, 59, 53, 0.4);
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.75rem;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.kala-cart-btn-secondary:hover {
+  border-color: var(--kala-royal-emerald, #103B35);
+  background-color: rgba(16, 59, 53, 0.05);
+}
+
+/* ==========================================================================
+   CART LINE ITEMS
+   ========================================================================== */
 .kala-cart-items-list {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
 }
 
-.kala-cart-item {
+.kala-cart-item-card {
   display: flex;
   gap: 1.25rem;
-  padding: 1.25rem;
-  background-color: var(--kala-white);
-  border: 1px solid var(--kala-border);
+  padding: 1.35rem;
+  background-color: #ffffff;
+  border: 1px solid rgba(185, 154, 98, 0.25);
+  box-shadow: 0 4px 16px rgba(16, 59, 53, 0.03);
   position: relative;
+  transition: border-color 0.2s ease;
+}
+
+.kala-cart-item-card:hover {
+  border-color: rgba(185, 154, 98, 0.5);
 }
 
 .kala-cart-item-img-wrap {
-  width: 96px;
-  min-width: 96px;
-  height: 120px;
-  background-color: #f2f0ec;
-  border: 1px solid var(--kala-border);
+  width: 105px;
+  min-width: 105px;
+  height: 130px;
+  background-color: #f7f5f0;
+  border: 1px solid rgba(185, 154, 98, 0.2);
   overflow: hidden;
 }
 
@@ -64,430 +254,376 @@
   flex: 1;
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .kala-cart-item-top {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 0.5rem;
-  margin-bottom: 0.35rem;
-  min-width: 0;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
 }
 
 .kala-cart-item-title {
-  font-size: 1rem;
+  font-family: var(--kala-font-editorial, 'Cormorant Garamond', serif);
+  font-size: 1.25rem;
   font-weight: 600;
-  color: var(--kala-black);
+  line-height: 1.2;
+  color: var(--kala-royal-emerald, #103B35);
   text-decoration: none;
-  line-height: 1.35;
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow-wrap: anywhere;
-  word-break: normal;
+  transition: color 0.2s ease;
 }
 
 .kala-cart-item-title:hover {
-  color: var(--kala-orange);
+  color: var(--kala-antique-gold, #B99A62);
 }
 
 .kala-cart-item-remove-btn {
   background: transparent;
-  border: 1px solid transparent;
-  color: var(--kala-text-secondary);
-  font-size: 0.75rem;
+  border: none;
+  color: rgba(16, 59, 53, 0.6);
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
-  padding: 0.25rem 0.5rem;
-  white-space: nowrap;
-  flex-shrink: 0;
+  padding: 0.2rem 0.4rem;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-height: 32px;
-  border-radius: 4px;
-  transition: all var(--kala-transition-fast);
+  gap: 4px;
+  transition: color 0.2s ease;
 }
 
 .kala-cart-item-remove-btn:hover {
-  color: #dc2626;
-  background-color: #fee2e2;
-  border-color: #fca5a5;
+  color: #991b1b;
 }
 
-.kala-cart-item-size {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--kala-text-secondary);
+.kala-cart-item-specs {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  color: rgba(16, 59, 53, 0.75);
+  margin-bottom: 0.65rem;
+}
+
+.kala-cart-item-specs strong {
+  color: var(--kala-royal-emerald, #103B35);
+  font-weight: 700;
+}
+
+/* Custom design box */
+.kala-cart-item-custom-box {
+  background-color: rgba(185, 154, 98, 0.08);
+  border: 1px solid rgba(185, 154, 98, 0.3);
+  padding: 0.6rem 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.kala-cart-custom-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
   margin-bottom: 0.35rem;
 }
 
-.kala-cart-item-customization {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  background-color: rgba(30, 61, 47, 0.08);
-  border: 1px dashed rgba(30, 61, 47, 0.35);
-  border-radius: 4px;
-  padding: 0.25rem 0.5rem;
-  font-size: 0.8125rem;
-  margin-bottom: 0.5rem;
-  width: fit-content;
+.kala-cart-custom-badge {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--kala-royal-emerald, #103B35);
 }
 
-.kala-cart-item-custom-box {
+.kala-cart-custom-edit-link {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--kala-antique-gold, #B99A62);
+  text-decoration: underline;
+}
+
+.kala-cart-custom-body {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  background-color: rgba(217, 71, 0, 0.05);
-  border: 1px solid rgba(217, 71, 0, 0.2);
-  border-radius: 6px;
-  padding: 0.4rem 0.65rem;
-  margin-bottom: 0.5rem;
-  width: fit-content;
-}
-
-.kala-cart-custom-badge {
-  font-size: 0.7rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--kala-orange);
+  gap: 0.2rem;
 }
 
 .kala-cart-custom-row {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  color: rgba(16, 59, 53, 0.85);
   display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.8rem;
-  color: var(--kala-black);
-}
-
-.kala-cart-custom-size {
-  font-size: 0.72rem;
-  color: var(--kala-text-secondary);
-  font-family: var(--kala-font-mono, monospace);
+  gap: 0.4rem;
 }
 
 .kala-cart-custom-label {
   font-weight: 600;
-  color: var(--kala-text-secondary);
+  color: rgba(16, 59, 53, 0.6);
   text-transform: uppercase;
-  font-size: 0.72rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.05em;
 }
 
-.kala-cart-custom-value {
-  color: #1e3d2f;
-  font-weight: 700;
-  font-family: inherit;
-}
-
-.kala-cart-custom-fee {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #166534;
-}
-
-.kala-cart-item-price {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--kala-black);
-  margin-bottom: 0.85rem;
-}
-
+/* Stepper & Pricing row */
 .kala-cart-item-bottom {
-  margin-top: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(185, 154, 98, 0.15);
 }
 
-.kala-cart-subtotal-cell {
-  font-size: 1rem;
+.kala-cart-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(16, 59, 53, 0.3);
+  background-color: #ffffff;
+}
+
+.kala-cart-stepper-btn {
+  background: transparent;
+  border: none;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--kala-royal-emerald, #103B35);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.kala-cart-stepper-btn:hover {
+  background-color: rgba(16, 59, 53, 0.08);
+}
+
+.kala-cart-stepper-input {
+  width: 40px;
+  height: 32px;
+  border: none;
+  border-left: 1px solid rgba(16, 59, 53, 0.2);
+  border-right: 1px solid rgba(16, 59, 53, 0.2);
+  text-align: center;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--kala-royal-emerald, #103B35);
+  background: transparent;
+  outline: none;
+}
+
+.kala-cart-item-price-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.kala-cart-unit-price {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.6875rem;
+  color: rgba(16, 59, 53, 0.6);
+}
+
+.kala-cart-total-price {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 1.15rem;
   font-weight: 700;
-  color: var(--kala-black);
+  color: var(--kala-royal-emerald, #103B35);
 }
 
-.kala-qty-btn.kala-qty-btn-remove:hover {
-  color: #dc2626;
-  background-color: rgba(220, 38, 38, 0.08);
-}
-
-/* Order Summary Box */
+/* ==========================================================================
+   ORDER SUMMARY CARD - ARCHITECTURAL LUXURY
+   ========================================================================== */
 .kala-cart-summary {
-  background-color: var(--kala-white);
-  border: 1px solid var(--kala-border);
+  background-color: #ffffff;
+  border: 1px solid rgba(185, 154, 98, 0.35);
   padding: 1.75rem;
+  box-shadow: 0 10px 30px rgba(16, 59, 53, 0.05);
+  position: sticky;
+  top: 96px;
+}
+
+.kala-cart-shipping-status {
+  padding: 0.75rem 1rem;
+  background-color: rgba(185, 154, 98, 0.12);
+  border: 1px solid rgba(185, 154, 98, 0.35);
+  margin-bottom: 1.5rem;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.75rem;
+}
+
+.kala-shipping-status-unlocked {
+  color: var(--kala-royal-emerald, #103B35);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  letter-spacing: 0.04em;
+}
+
+.kala-shipping-status-pending {
+  color: rgba(16, 59, 53, 0.85);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.kala-shipping-bullet {
+  color: var(--kala-antique-gold, #B99A62);
+  font-size: 0.75rem;
 }
 
 .kala-summary-title {
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-family: var(--kala-font-editorial, 'Cormorant Garamond', serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  margin-bottom: 1.25rem;
+  color: var(--kala-royal-emerald, #103B35);
+  margin: 0 0 1.25rem 0;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--kala-border);
+  border-bottom: 1px solid rgba(185, 154, 98, 0.25);
 }
 
 .kala-summary-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.925rem;
-  margin-bottom: 0.85rem;
-  color: var(--kala-text-secondary);
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.875rem;
+  color: rgba(16, 59, 53, 0.85);
+  margin-bottom: 0.75rem;
+}
+
+.kala-shipping-free {
+  color: #15803d;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.kala-summary-divider {
+  height: 1px;
+  background-color: rgba(185, 154, 98, 0.25);
+  margin: 1.15rem 0;
 }
 
 .kala-summary-row.total {
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: var(--kala-black);
-  margin-top: 1.25rem;
-  padding-top: 1rem;
-  border-top: 2px solid var(--kala-border);
-}
-
-/* Free Shipping Goal Bar */
-.kala-cart-shipping-goal {
-  background: #F0FDF4;
-  border: 1px solid #BBF7D0;
-  border-radius: 8px;
-  padding: 0.75rem 0.85rem;
-  margin-bottom: 0.85rem;
-}
-
-.kala-shipping-goal-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.45rem;
-  font-size: 0.76rem;
-  color: #166534;
-}
-
-.kala-shipping-goal-text strong {
-  font-weight: 800;
-}
-
-.kala-shipping-goal-text.unlocked {
-  color: #15803D;
-}
-
-.kala-shipping-goal-pct {
-  font-size: 0.7rem;
-  font-weight: 800;
-  color: #15803D;
-}
-
-.kala-shipping-goal-track {
-  width: 100%;
-  height: 6px;
-  background-color: #DCFCE7;
-  border-radius: 9999px;
-  overflow: hidden;
-}
-
-.kala-shipping-goal-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #16A34A, #22C55E);
-  border-radius: 9999px;
-  transition: width 0.4s ease;
-}
-
-.kala-shipping-goal-fill.complete {
-  background: linear-gradient(90deg, #15803D, #16A34A);
-}
-
-/* Cart Urgency Clock */
-.kala-cart-urgency-note {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.45rem 0.65rem;
-  background: #FFF7ED;
-  border: 1px solid #FED7AA;
-  border-radius: 6px;
-  margin-bottom: 1.15rem;
-  font-size: 0.74rem;
-  color: #9A3412;
-}
-
-.kala-cart-urgency-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: #EA580C;
-  box-shadow: 0 0 6px rgba(234, 88, 12, 0.8);
-  animation: cartPulse 1.6s infinite ease-in-out;
-}
-
-@keyframes cartPulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.3); opacity: 0.5; }
-}
-
-.kala-cart-urgency-text strong {
-  font-weight: 800;
-  color: #C2410C;
-}
-
-.kala-checkout-btn {
-  width: 100%;
-  margin-top: 1.5rem;
-  padding: 1rem;
-  font-size: 0.875rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  text-align: center;
+  color: var(--kala-royal-emerald, #103B35);
+  margin-bottom: 0.35rem;
 }
 
-/* Trust Badges in Cart */
-.kala-cart-trust-badges {
-  margin-top: 1.25rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--kala-border);
+.kala-summary-total-val {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--kala-royal-emerald, #103B35);
+}
+
+.kala-summary-tax-note {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.6875rem;
+  color: rgba(16, 59, 53, 0.6);
+  margin: 0 0 1.5rem 0;
+}
+
+.kala-checkout-btn-luxury {
+  width: 100%;
+  background-color: var(--kala-royal-emerald, #103B35);
+  color: #ffffff;
+  border: 1px solid var(--kala-royal-emerald, #103B35);
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kala-checkout-btn-luxury:hover {
+  background-color: var(--kala-antique-gold, #B99A62);
+  border-color: var(--kala-antique-gold, #B99A62);
+  color: #ffffff;
+}
+
+.kala-cart-trust-section {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(185, 154, 98, 0.2);
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.5rem;
 }
 
-.kala-cart-trust-item {
+.kala-cart-trust-row {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.5rem;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
   font-size: 0.75rem;
-  color: #4B5563;
-  font-weight: 500;
+  color: rgba(16, 59, 53, 0.8);
 }
 
-.kala-cart-trust-item svg {
-  color: #16A34A;
-  flex-shrink: 0;
+.kala-trust-icon {
+  color: var(--kala-antique-gold, #B99A62);
+  font-size: 0.65rem;
 }
 
-.kala-cart-payment-methods {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: #6B7280;
-  text-transform: uppercase;
-  margin-top: 0.35rem;
+.kala-cart-payment-methods-text {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: rgba(16, 59, 53, 0.55);
+  margin-top: 0.5rem;
   text-align: center;
 }
 
 .kala-continue-link {
   display: block;
   text-align: center;
-  margin-top: 1rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--kala-text-secondary);
-  text-decoration: underline;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  color: rgba(16, 59, 53, 0.7);
+  text-decoration: none;
+  margin-top: 1.25rem;
+  transition: color 0.2s ease;
 }
 
 .kala-continue-link:hover {
-  color: var(--kala-orange);
+  color: var(--kala-royal-emerald, #103B35);
 }
 
-/* Empty Cart View */
-.kala-cart-empty {
-  text-align: center;
-  padding: 5rem 1.5rem;
-  background-color: var(--kala-white);
-  border: 1px dashed var(--kala-border);
-}
-
-.kala-cart-empty-title {
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin-bottom: 0.75rem;
-  color: var(--kala-black);
-}
-
-.kala-cart-empty-desc {
-  color: var(--kala-text-secondary);
-  margin-bottom: 2rem;
-  max-width: 450px;
-  margin-left: auto;
-  margin-right: auto;
-  line-height: 1.6;
-}
-
-/* Mobile Responsive Optimization */
+/* Mobile responsive */
 @media (max-width: 640px) {
-  .kala-cart-item {
-    padding: 0.85rem;
+  .kala-cart-item-card {
+    padding: 1rem;
     gap: 0.75rem;
   }
 
   .kala-cart-item-img-wrap {
-    width: 76px;
-    min-width: 76px;
-    height: 96px;
+    width: 80px;
+    min-width: 80px;
+    height: 100px;
   }
 
   .kala-cart-item-title {
-    font-size: 0.88rem;
+    font-size: 1.1rem;
   }
 
-  .kala-cart-item-price {
-    font-size: 0.88rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .kala-cart-item-size {
-    font-size: 0.75rem;
-    margin-bottom: 0.35rem;
-  }
-
-  .kala-cart-item-remove-btn {
-    font-size: 0.7rem;
-    padding: 0.25rem 0.45rem;
-    min-height: 30px;
-    background-color: #f9f9fa;
-    border: 1px solid #e5e7eb;
-    color: #4b5563;
-    border-radius: 4px;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .kala-cart-summary {
-    padding: 1.15rem 1rem;
-  }
-
-  .kala-checkout-btn {
-    min-height: 48px;
-    font-size: 0.85rem;
-  }
-
-  .kala-cart-subtotal-cell {
-    font-size: 0.925rem;
-  }
-}
-
-@media (max-width: 350px) {
-  .kala-cart-item-img-wrap {
-    width: 64px;
-    min-width: 64px;
-    height: 80px;
-  }
-
-  .kala-cart-item {
-    padding: 0.65rem;
-    gap: 0.5rem;
+  .kala-cart-total-price {
+    font-size: 1rem;
   }
 }

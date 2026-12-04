@@ -110,8 +110,8 @@ export const VendorRegister: React.FC = () => {
             >
               Go to Vendor Dashboard
             </button>
-            <Link to="/shop" className="marketplace-btn-secondary" style={{ color: '#111', borderColor: '#111' }}>
-              Explore Shop
+            <Link to="/" className="marketplace-btn-secondary" style={{ color: '#111', borderColor: '#111' }}>
+              Return to Home
             </Link>
           </div>
         </div>

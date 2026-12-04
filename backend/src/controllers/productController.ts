@@ -13,7 +13,7 @@ export const getProducts = async (req: Request, res: Response) => {
       filter.category = category
     }
 
-    const rawProducts = await Product.find(filter)
+    const rawProducts = await Product.find(filter).select('-qikinkMappings')
     const idOrder = new Map(SEED_PRODUCTS.map((p, idx) => [p.id, idx]))
     const products = rawProducts.sort((a, b) => {
       const idxA = idOrder.get(a.id) ?? 9999
@@ -41,11 +41,11 @@ export const getProductById = async (req: Request, res: Response) => {
   try {
     const id = req.params.id as string
 
-    let product = await Product.findOne({ id })
+    let product: any = await Product.findOne({ id }).select('-qikinkMappings')
 
     // Fallback: If not found by slug string ID and param is a valid Mongo ObjectId
     if (!product && typeof id === 'string' && mongoose.Types.ObjectId.isValid(id)) {
-      product = await Product.findById(id)
+      product = await Product.findById(id).select('-qikinkMappings')
     }
 
     if (!product) {

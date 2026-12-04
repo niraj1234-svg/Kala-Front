@@ -9,10 +9,20 @@
   top: 0;
   left: 0;
   width: 100%;
-  background-color: var(--kala-bg-warm);
-  border-bottom: 1px solid var(--kala-border);
+  background-color: rgba(242, 235, 221, 0.95);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--kala-gold-hairline, rgba(185, 154, 98, 0.28));
   z-index: 1000;
-  transition: background-color var(--kala-transition-fast), border-color var(--kala-transition-fast);
+  transition: background-color var(--kala-transition-fast),
+              border-color var(--kala-transition-fast),
+              box-shadow var(--kala-transition-fast);
+}
+
+.kala-header.is-scrolled {
+  background-color: rgba(242, 235, 221, 0.98);
+  box-shadow: 0 8px 30px rgba(16, 59, 53, 0.08);
+  border-bottom-color: var(--kala-antique-gold, #B99A62);
 }
 
 .kala-navbar {
@@ -105,34 +115,56 @@
 
 .kala-nav-link {
   position: relative;
-  font-family: var(--kala-font-primary);
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
   font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--kala-black);
+  color: var(--kala-text-primary, #121A18);
   text-decoration: none;
   padding: 0.65rem 0.25rem;
   transition: color var(--kala-transition-fast);
 }
 
-.kala-nav-link:hover {
-  color: var(--kala-orange);
-}
-
-/* Active State with KALA Orange Underline */
-.kala-nav-link.active {
-  color: var(--kala-black);
-}
-
-.kala-nav-link.active::after {
+.kala-nav-link::after {
   content: '';
   position: absolute;
   bottom: 0;
   left: 0;
   width: 100%;
   height: 2px;
-  background-color: var(--kala-orange);
+  background-color: var(--kala-antique-gold, #B99A62);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kala-nav-link:hover {
+  color: var(--kala-antique-gold, #B99A62);
+}
+
+.kala-nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Active State with KALA Antique Gold Underline */
+.kala-nav-link.active {
+  color: var(--kala-royal-emerald, #103B35);
+}
+
+.kala-nav-link.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.kala-nav-link:focus-visible,
+.kala-nav-action-btn:focus-visible,
+.kala-logo:focus-visible {
+  outline: 2px solid var(--kala-royal-emerald, #103B35);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 /* --------------------------------------------------------------------------
@@ -159,15 +191,15 @@
   background: transparent;
   border: none;
   border-radius: 8px;
-  color: var(--kala-black);
+  color: var(--kala-text-primary, #121A18);
   cursor: pointer;
   position: relative;
   transition: color var(--kala-transition-fast), background-color var(--kala-transition-fast), transform var(--kala-transition-fast);
 }
 
 .kala-icon-btn:hover {
-  color: var(--kala-orange);
-  background-color: rgba(17, 17, 17, 0.05);
+  color: var(--kala-royal-emerald, #103B35);
+  background-color: var(--kala-antique-gold-light, rgba(185, 154, 98, 0.15));
   transform: translateY(-1px);
 }
 
@@ -176,7 +208,7 @@
 }
 
 .kala-icon-btn:focus-visible {
-  outline: 2px solid var(--kala-orange);
+  outline: 2px solid var(--kala-antique-gold);
   outline-offset: 2px;
 }
 
@@ -188,11 +220,12 @@
   min-width: 17px;
   height: 17px;
   padding: 0 4px;
-  background-color: var(--kala-orange);
-  color: var(--kala-white);
+  background-color: var(--kala-royal-emerald, #103B35);
+  color: var(--kala-warm-ivory, #F2EBDD);
+  border: 1px solid var(--kala-antique-gold, #B99A62);
   font-size: 0.65rem;
   font-weight: 700;
-  line-height: 17px;
+  line-height: 15px;
   text-align: center;
   border-radius: 999px;
   transition: transform var(--kala-transition-fast);
@@ -405,13 +438,13 @@
   text-decoration: none;
   padding: 1rem 0;
   min-height: 52px;
-  border-bottom: 1px solid rgba(229, 226, 221, 0.65);
+  border-bottom: 1px solid var(--kala-gold-hairline, rgba(185, 154, 98, 0.25));
   transition: color var(--kala-transition-fast), padding-left var(--kala-transition-fast);
 }
 
 .kala-mobile-link:hover,
 .kala-mobile-link.active {
-  color: var(--kala-orange);
+  color: var(--kala-royal-emerald, #103B35);
 }
 
 .kala-mobile-link:active {
@@ -422,7 +455,7 @@
   display: inline-block;
   width: 8px;
   height: 8px;
-  background-color: var(--kala-orange);
+  background-color: var(--kala-antique-gold, #B99A62);
   transform: rotate(45deg);
 }
 
@@ -438,10 +471,14 @@
   min-height: 50px;
   padding: 0.95rem 1.5rem;
   font-size: 0.9rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.12em;
   justify-content: center;
-  border-radius: 8px;
+  border-radius: 6px;
+  background-color: var(--kala-royal-emerald, #103B35);
+  border: 1px solid var(--kala-antique-gold, #B99A62);
+  color: var(--kala-warm-ivory, #F2EBDD);
+  box-shadow: 0 4px 14px rgba(16, 59, 53, 0.22);
 }
 
 .kala-mobile-utility-links {
@@ -637,4 +674,107 @@
   }
 }
 
+/* ==========================================================================
+   HOMEPAGE ROYAL EMERALD HEADER VARIANT (.kala-header--emerald)
+   ========================================================================== */
+.kala-header.kala-header--emerald {
+  background-color: #0b2621;
+  border-bottom-color: rgba(185, 154, 98, 0.34);
+}
+
+.kala-header.kala-header--emerald.is-scrolled {
+  background-color: rgba(9, 34, 29, 0.98);
+  border-bottom-color: rgba(185, 154, 98, 0.58);
+  box-shadow: 0 10px 28px rgba(4, 15, 13, 0.42);
+}
+
+.kala-navbar-filigree {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.nav-corner-scroll {
+  position: absolute;
+  top: 2px;
+  width: 78px;
+  height: auto;
+}
+
+.nav-corner-tl {
+  left: 4px;
+}
+
+.nav-corner-tr {
+  right: 4px;
+}
+
+.kala-header--emerald .kala-logo {
+  position: relative;
+  z-index: 2;
+  margin-left: clamp(0.4rem, 1.8vw, 1.75rem);
+}
+
+.kala-header--emerald .kala-logo-img {
+  width: 44px;
+  height: 44px;
+}
+
+.kala-header--emerald .kala-logo-text,
+.kala-header--emerald .kala-logo-accent {
+  display: none;
+}
+
+.kala-header--emerald .kala-nav-link {
+  color: rgba(246, 241, 230, 0.88);
+  text-transform: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.kala-header--emerald .kala-nav-link:hover,
+.kala-header--emerald .kala-nav-link.active {
+  color: #f9f5ec;
+}
+
+.kala-header--emerald .kala-nav-link::after {
+  background-color: #d8b06a;
+  height: 2px;
+}
+
+.kala-header--emerald .kala-icon-btn,
+.kala-header--emerald .kala-hamburger-btn {
+  color: #f6f1e6;
+}
+
+.kala-header--emerald .kala-icon-btn:hover,
+.kala-header--emerald .kala-hamburger-btn:hover {
+  color: #e2be79;
+  background-color: rgba(216, 176, 106, 0.14);
+}
+
+.kala-header--emerald .kala-cart-badge {
+  background-color: #d8b06a;
+  color: #0b2621;
+  border-color: #f6f1e6;
+}
+
+@media (max-width: 768px) {
+  .nav-corner-scroll {
+    width: 54px;
+    opacity: 0.72;
+  }
+
+  .kala-header--emerald .kala-logo {
+    margin-left: 0.85rem;
+  }
+
+  .kala-header--emerald .kala-logo-img {
+    width: 34px;
+    height: 34px;
+  }
+}
 

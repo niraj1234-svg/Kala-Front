@@ -231,21 +231,8 @@ export const ProductInspectionDrawer: React.FC<ProductInspectionDrawerProps> = (
   // Atelier Custom Apparel Studio Handoff
   const handleHandoffToCustomStudio = () => {
     if (!garment) return
-    const apparelType = garment.id.includes('hoodie')
-      ? 'hoodie'
-      : garment.id.includes('polo')
-      ? 'polo'
-      : 'tshirt'
-
     onClose()
-    navigate('/customize', {
-      state: {
-        apparelType,
-        color: activeVariant?.hex,
-        colorName: activeVariant?.name,
-        view: selectedPosition === 'back' ? 'back' : 'front',
-      },
-    })
+    navigate('/custom-apparel')
   }
 
   if (!isOpen || !garment) return null

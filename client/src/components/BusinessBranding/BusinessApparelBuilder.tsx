@@ -740,7 +740,7 @@ export const BusinessApparelBuilder: React.FC = () => {
                     </div>
 
                     <div className="form-group">
-                      <label htmlFor="biz-gstin">GSTIN (Optional, for Input Tax Credit)</label>
+                      <label htmlFor="biz-gstin">GSTIN (Optional, for Business Invoicing)</label>
                       <input
                         id="biz-gstin"
                         type="text"
@@ -863,9 +863,9 @@ export const BusinessApparelBuilder: React.FC = () => {
 
                     {/* Trust Footnotes */}
                     <div className="kala-biz-trust-strip">
-                      <span>✓ 100% GST Invoiced</span>
-                      <span>✓ Official Input Tax Credit</span>
-                      <span>✓ Bilaspur Studio &amp; Nationwide Delivery</span>
+                      <span>✓ Itemized Invoicing</span>
+                      <span>✓ Dedicated Coordination</span>
+                      <span>✓ Nationwide Delivery</span>
                     </div>
                   </div>
                 </form>

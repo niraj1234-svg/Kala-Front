@@ -15,6 +15,9 @@ export function getProductImage(filename: string): string {
   if (filename.includes('kala-custom-hero-floating.png')) {
     return '/custom-apparel/kala-custom-hero-floating.png'
   }
+  if (filename.startsWith('/images/products/yuga/') || filename.startsWith('images/products/yuga/')) {
+    return filename.startsWith('/') ? filename : `/${filename}`
+  }
   const cleanName = filename.replace(/^\/?(images\/)?/, '')
   const path = `/images/${cleanName}`
   return imageMap[path] || imageMap[decodeURIComponent(path)] || (filename.startsWith('/') ? filename : path)
@@ -29,10 +32,12 @@ export interface ProductColorVariant {
 export interface Product {
   id: string
   name: string
-  category: 'Streetwear' | 'Gaming' | 'Gymwear'
+  category: 'Streetwear' | 'Gaming' | 'Gymwear' | 'Test Products' | 'Architecture Series' | 'Arts Series' | string
+  series?: string
   badge?: string
   price: number
   image: string
+  secondaryImage?: string
   images?: string[]
   description: string
   available: boolean
@@ -41,6 +46,9 @@ export interface Product {
   freeShipping?: boolean
   customPrintTextEnabled?: boolean
   customPrintTextPrice?: number
+  stock?: number
+  sizes?: string[]
+  colors?: string[]
 }
 
 export interface ProductHighlight {
@@ -143,6 +151,275 @@ export function getProductHighlights(product: Product): ProductHighlight[] {
 }
 
 export const PRODUCTS: Product[] = [
+  // =========================================================================
+  // YUGA WEAR HERITAGE STREETWEAR COLLECTION (PHASE 8 APPROVED CATALOG)
+  // =========================================================================
+  {
+    id: 'rani-ki-vav',
+    name: 'Rani Ki Vav Oversized Tee',
+    category: 'Architecture Series',
+    series: 'Architecture Series',
+    badge: 'HERITAGE',
+    price: 1199,
+    image: '/images/products/yuga/rani-front.webp',
+    secondaryImage: '/images/products/yuga/rani-back.webp',
+    images: [
+      '/images/products/yuga/rani-front.webp',
+      '/images/products/yuga/rani-back.webp',
+      '/images/products/yuga/rani-ki-vav-white-front-model.webp',
+      '/images/products/yuga/rani-ki-vav-white-back-model.webp',
+      '/images/products/yuga/rani-ki-vav-white-front.webp',
+      '/images/products/yuga/rani-ki-vav-white-back.webp',
+    ],
+    description: 'Inspired by the 11th-century stepwell of Rani Ki Vav in Patan, Gujarat. A UNESCO World Heritage masterpiece of Maru-Gurjara architecture featuring over 500 principal sculptures, intricately translated into contemporary heavyweight streetwear.',
+    available: true,
+    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    colors: ['Classic White', 'Vintage Off-White'],
+    variants: [
+      {
+        color: '#FFFFFF',
+        colorName: 'Classic White',
+        image: '/images/products/yuga/rani-ki-vav-white-front.webp',
+      },
+      {
+        color: '#F2EBDD',
+        colorName: 'Vintage Off-White',
+        image: '/images/products/yuga/rani-ki-vav-offwhite-front.webp',
+      },
+    ],
+    highlights: [
+      { label: 'Fabric', value: '240 GSM Heavyweight 100% Super Combed Cotton' },
+      { label: 'Fit', value: 'Contemporary Oversized Silhouette (Unisex)' },
+      { label: 'Finish', value: 'Bio Washed & Pre-Shrunk' },
+      { label: 'Collar', value: 'Lycra Ribbed Crew Neck' },
+      { label: 'Print', value: 'High-Definition DTG Heritage Artwork' },
+      { label: 'Dispatch', value: 'Tracked Courier Delivery Across India' },
+    ],
+    freeShipping: true,
+    customPrintTextEnabled: false,
+  },
+  {
+    id: 'kathakali',
+    name: 'Kathakali Oversized Tee',
+    category: 'Arts Series',
+    series: 'Arts Series',
+    badge: 'HERITAGE',
+    price: 1199,
+    image: '/images/products/yuga/kathakali-front.webp',
+    secondaryImage: '/images/products/yuga/kathakali-back.webp',
+    images: [
+      '/images/products/yuga/kathakali-front.webp',
+      '/images/products/yuga/kathakali-back.webp',
+      '/images/products/yuga/kathakali-white-front-model.webp',
+      '/images/products/yuga/kathakali-white-back-model.webp',
+      '/images/products/yuga/kathakali-white-front.webp',
+      '/images/products/yuga/kathakali-white-back.webp',
+    ],
+    description: "Inspired by Kerala's legendary 17th-century Kathakali classical dance theatre. Featuring dramatic Paccha facial makeup and towering Kiritam headdress, transforming centuries of sacred temple storytelling into expressive modern streetwear.",
+    available: true,
+    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    colors: ['Classic White', 'Vintage Off-White', 'Classic Black', 'Navy Blue'],
+    variants: [
+      {
+        color: '#FFFFFF',
+        colorName: 'Classic White',
+        image: '/images/products/yuga/kathakali-white-front.webp',
+      },
+      {
+        color: '#F2EBDD',
+        colorName: 'Vintage Off-White',
+        image: '/images/products/yuga/kathakali-offwhite-front.webp',
+      },
+      {
+        color: '#111111',
+        colorName: 'Classic Black',
+        image: '/images/products/yuga/kathakali-black-front.webp',
+      },
+      {
+        color: '#1B2A4A',
+        colorName: 'Navy Blue',
+        image: '/images/products/yuga/kathakali-navy-front.webp',
+      },
+    ],
+    highlights: [
+      { label: 'Fabric', value: '240 GSM Heavyweight 100% Super Combed Cotton' },
+      { label: 'Fit', value: 'Contemporary Oversized Silhouette (Unisex)' },
+      { label: 'Finish', value: 'Bio Washed & Pre-Shrunk' },
+      { label: 'Collar', value: 'Lycra Ribbed Crew Neck' },
+      { label: 'Print', value: 'High-Definition DTG Paccha Facial Art' },
+      { label: 'Dispatch', value: 'Tracked Courier Delivery Across India' },
+    ],
+    freeShipping: true,
+    customPrintTextEnabled: false,
+  },
+  {
+    id: 'ellora-caves',
+    name: 'Ellora Caves Oversized Tee',
+    category: 'Architecture Series',
+    series: 'Architecture Series',
+    badge: 'HERITAGE',
+    price: 1199,
+    image: '/images/products/yuga/ellora-front.webp',
+    secondaryImage: '/images/products/yuga/ellora-back.webp',
+    images: [
+      '/images/products/yuga/ellora-front.webp',
+      '/images/products/yuga/ellora-back.webp',
+      '/images/products/yuga/ellora-caves-white-front-model.webp',
+      '/images/products/yuga/ellora-caves-white-back-model.webp',
+      '/images/products/yuga/ellora-caves-white-front.webp',
+      '/images/products/yuga/ellora-caves-white-back.webp',
+    ],
+    description: 'Inspired by the monumental rock-cut cave temples of Ellora in Maharashtra, where architecture, spiritual harmony, and craftsmanship unite in solid stone. Translates ancient monolithic relief artistry into contemporary graphic streetwear.',
+    available: true,
+    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    colors: ['Classic White', 'Vintage Off-White', 'Classic Black', 'Navy Blue'],
+    variants: [
+      {
+        color: '#FFFFFF',
+        colorName: 'Classic White',
+        image: '/images/products/yuga/ellora-caves-white-front.webp',
+      },
+      {
+        color: '#F2EBDD',
+        colorName: 'Vintage Off-White',
+        image: '/images/products/yuga/ellora-caves-offwhite-front.webp',
+      },
+      {
+        color: '#111111',
+        colorName: 'Classic Black',
+        image: '/images/products/yuga/ellora-caves-black-front.webp',
+      },
+      {
+        color: '#1B2A4A',
+        colorName: 'Navy Blue',
+        image: '/images/products/yuga/ellora-caves-navy-front.webp',
+      },
+    ],
+    highlights: [
+      { label: 'Fabric', value: '240 GSM Heavyweight 100% Super Combed Cotton' },
+      { label: 'Fit', value: 'Contemporary Oversized Silhouette (Unisex)' },
+      { label: 'Finish', value: 'Bio Washed & Pre-Shrunk' },
+      { label: 'Collar', value: 'Lycra Ribbed Crew Neck' },
+      { label: 'Print', value: 'High-Definition Monolithic Rock-Art DTG Print' },
+      { label: 'Dispatch', value: 'Tracked Courier Delivery Across India' },
+    ],
+    freeShipping: true,
+    customPrintTextEnabled: false,
+  },
+  {
+    id: 'theyyam',
+    name: 'Theyyam Oversized Tee',
+    category: 'Arts Series',
+    series: 'Arts Series',
+    badge: 'HERITAGE',
+    price: 1199,
+    image: '/images/products/yuga/theyyam-front.webp',
+    secondaryImage: '/images/products/yuga/theyyam-back.webp',
+    images: [
+      '/images/products/yuga/theyyam-front.webp',
+      '/images/products/yuga/theyyam-back.webp',
+      '/images/products/yuga/theyyam-black-front-model.webp',
+      '/images/products/yuga/theyyam-black-back-model.webp',
+      '/images/products/yuga/theyyam-black-front.webp',
+      '/images/products/yuga/theyyam-black-back.webp',
+    ],
+    description: "Inspired by Theyyam, one of India's oldest living ritual dance performances from North Malabar, Kerala. Embodying divine mythological energy, sacred masks, and intense crimson ceremonial makeup in a dramatic streetwear silhouette.",
+    available: true,
+    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    colors: ['Classic Black'],
+    variants: [
+      {
+        color: '#111111',
+        colorName: 'Classic Black',
+        image: '/images/products/yuga/theyyam-black-front.webp',
+      },
+    ],
+    highlights: [
+      { label: 'Fabric', value: '240 GSM Heavyweight 100% Super Combed Cotton' },
+      { label: 'Fit', value: 'Contemporary Oversized Silhouette (Unisex)' },
+      { label: 'Finish', value: 'Bio Washed & Pre-Shrunk' },
+      { label: 'Collar', value: 'Lycra Ribbed Crew Neck' },
+      { label: 'Print', value: 'High-Definition Ritual Face-Art DTG Print' },
+      { label: 'Dispatch', value: 'Tracked Courier Delivery Across India' },
+    ],
+    freeShipping: true,
+    customPrintTextEnabled: false,
+  },
+  {
+    id: 'konark-sun-temple',
+    name: 'Konark Sun Temple Oversized Tee',
+    category: 'Architecture Series',
+    series: 'Architecture Series',
+    badge: 'HERITAGE',
+    price: 1199,
+    image: '/images/products/yuga/konark-front.webp',
+    secondaryImage: '/images/products/yuga/konark-back.webp',
+    images: [
+      '/images/products/yuga/konark-front.webp',
+      '/images/products/yuga/konark-back.webp',
+    ],
+    description: 'Inspired by the 13th-century Sun Temple of Konark in Odisha, a UNESCO World Heritage marvel. Featuring the monumental stone chariot wheels of Surya and ancient astronomical geometry, translated into contemporary heavyweight streetwear.',
+    available: true,
+    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    colors: ['Vintage Off-White', 'Classic White'],
+    variants: [
+      {
+        color: '#F2EBDD',
+        colorName: 'Vintage Off-White',
+        image: '/images/products/yuga/konark-front.webp',
+      },
+      {
+        color: '#FFFFFF',
+        colorName: 'Classic White',
+        image: '/images/products/yuga/konark-front.webp',
+      },
+    ],
+    highlights: [
+      { label: 'Fabric', value: '240 GSM Heavyweight 100% Super Combed Cotton' },
+      { label: 'Fit', value: 'Contemporary Oversized Silhouette (Unisex)' },
+      { label: 'Finish', value: 'Bio Washed & Pre-Shrunk' },
+      { label: 'Collar', value: 'Lycra Ribbed Crew Neck' },
+      { label: 'Print', value: 'High-Definition Sun Chariot & Celestial Wheel DTG Print' },
+      { label: 'Dispatch', value: 'Tracked Courier Delivery Across India' },
+    ],
+    freeShipping: true,
+    customPrintTextEnabled: false,
+  },
+  {
+    id: 'yakshagana',
+    name: 'Yakshagana Oversized Tee',
+    category: 'Arts Series',
+    series: 'Arts Series',
+    badge: 'HERITAGE',
+    price: 1199,
+    image: '/images/products/yuga/yakshagana-front.webp',
+    secondaryImage: '/images/products/yuga/yakshagana-back.webp',
+    images: [
+      '/images/products/yuga/yakshagana-front.webp',
+      '/images/products/yuga/yakshagana-back.webp',
+    ],
+    description: 'Inspired by Yakshagana, the legendary 16th-century classical folk theatre of coastal Karnataka. Featuring the iconic regal Kireetam crown, expressive sacred facial makeup, and mythological valor in a dramatic oversized streetwear silhouette.',
+    available: true,
+    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    colors: ['Classic Black'],
+    variants: [
+      {
+        color: '#111111',
+        colorName: 'Classic Black',
+        image: '/images/products/yuga/yakshagana-front.webp',
+      },
+    ],
+    highlights: [
+      { label: 'Fabric', value: '240 GSM Heavyweight 100% Super Combed Cotton' },
+      { label: 'Fit', value: 'Contemporary Oversized Silhouette (Unisex)' },
+      { label: 'Finish', value: 'Bio Washed & Pre-Shrunk' },
+      { label: 'Collar', value: 'Lycra Ribbed Crew Neck' },
+      { label: 'Print', value: 'High-Definition Regal Kireetam & Temple Folk Face Art' },
+      { label: 'Dispatch', value: 'Tracked Courier Delivery Across India' },
+    ],
+    freeShipping: true,
+    customPrintTextEnabled: false,
+  },
   // AI & Data Science Polo T-Shirt (Featured First Product)
   {
     id: 'ai-data-science-polo-t-shirt',
@@ -877,3 +1154,7 @@ export const PRODUCTS: Product[] = [
     ],
   },
 ]
+
+export function getProductById(id: string): Product | undefined {
+  return PRODUCTS.find((p) => p.id === id)
+}

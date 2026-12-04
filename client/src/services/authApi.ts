@@ -43,6 +43,7 @@ export interface GetMeResponse {
  */
 export function getAuthToken(): string | null {
   try {
+    if (typeof localStorage === 'undefined') return null
     return localStorage.getItem(AUTH_TOKEN_KEY)
   } catch (err) {
     console.error('Failed to retrieve auth token from storage:', err)

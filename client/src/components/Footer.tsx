@@ -6,11 +6,12 @@ import '../styles/Footer.css'
 export const Footer: React.FC = () => {
   // Mobile accordion state for collapsible sections (collapsed by default to prevent mobile text bloat)
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
-    shop: false,
+    explore: false,
+    atelier: false,
     custom: false,
-    business: false,
+    bespoke: false,
     support: false,
-    social: false,
+    policies: false,
   })
 
   const toggleSection = (sectionKey: string) => {
@@ -30,66 +31,106 @@ export const Footer: React.FC = () => {
             <span className="kala-footer-logo-text">KALA</span>
           </Link>
           <p className="kala-footer-tagline">
-            Minimal luxury apparel, authentic Indian streetwear, and custom merchandise crafted for creators, teams, and brands.
+            Modern Indian Luxury, authentic heritage storytelling, and contemporary custom streetwear crafted for creators and visionary brands.
           </p>
         </div>
 
-        {/* 1. SHOP SECTION */}
-        <div className={`kala-footer-nav-col ${openSections.shop ? 'is-open' : ''}`}>
+        {/* 1. EXPLORE KALA */}
+        <div className={`kala-footer-nav-col ${openSections.explore ? 'is-open' : ''}`}>
           <button
             type="button"
             className="kala-footer-heading-btn"
-            onClick={() => toggleSection('shop')}
-            aria-expanded={openSections.shop}
+            onClick={() => toggleSection('explore')}
+            aria-expanded={openSections.explore}
           >
-            <span className="kala-footer-heading">SHOP</span>
+            <span className="kala-footer-heading">EXPLORE KALA</span>
             <span className="kala-footer-toggle-icon" aria-hidden="true">
-              {openSections.shop ? '−' : '+'}
+              {openSections.explore ? '−' : '+'}
             </span>
           </button>
           <ul className="kala-footer-links">
             <li>
-              <Link to="/shop" className="kala-footer-link">All Products</Link>
+              <Link to="/" className="kala-footer-link">Home</Link>
             </li>
             <li>
-              <Link to="/product/streetwear-oversized-acid-tee" className="kala-footer-link">Raw Acid-Wash Tee</Link>
+              <Link to="/shop" className="kala-footer-link">Shop Collection</Link>
             </li>
             <li>
-              <Link to="/product/kala-bihari-story-premium-t-shirt" className="kala-footer-link">Bihari Story Tee</Link>
-            </li>
-            <li>
-              <Link to="/shop" className="kala-footer-link">Oversized Hoodies</Link>
+              <Link to="/designathon" className="kala-footer-link">Designathon in GGV</Link>
             </li>
           </ul>
         </div>
 
-        {/* 3. BUSINESS BRANDING SECTION */}
-        <div className={`kala-footer-nav-col ${openSections.business ? 'is-open' : ''}`}>
+        {/* 2. ATELIER */}
+        <div className={`kala-footer-nav-col ${openSections.atelier ? 'is-open' : ''}`}>
           <button
             type="button"
             className="kala-footer-heading-btn"
-            onClick={() => toggleSection('business')}
-            aria-expanded={openSections.business}
+            onClick={() => toggleSection('atelier')}
+            aria-expanded={openSections.atelier}
           >
-            <span className="kala-footer-heading">BUSINESS</span>
+            <span className="kala-footer-heading">ATELIER</span>
             <span className="kala-footer-toggle-icon" aria-hidden="true">
-              {openSections.business ? '−' : '+'}
+              {openSections.atelier ? '−' : '+'}
             </span>
           </button>
           <ul className="kala-footer-links">
             <li>
-              <Link to="/business-branding" className="kala-footer-link">B2B Branding</Link>
+              <Link to="/product/kala-bihari-story-premium-t-shirt" className="kala-footer-link">Bihari Heritage Edition</Link>
             </li>
             <li>
-              <Link to="/business-branding" className="kala-footer-link">Request Quote</Link>
-            </li>
-            <li>
-              <Link to="/business-branding" className="kala-footer-link">Bulk Corporate Orders</Link>
+              <Link to="/shop" className="kala-footer-link">Explore Atelier</Link>
             </li>
           </ul>
         </div>
 
-        {/* 4. SUPPORT & CONNECT SECTION */}
+        {/* 3. CUSTOM SERVICES */}
+        <div className={`kala-footer-nav-col ${openSections.custom ? 'is-open' : ''}`}>
+          <button
+            type="button"
+            className="kala-footer-heading-btn"
+            onClick={() => toggleSection('custom')}
+            aria-expanded={openSections.custom}
+          >
+            <span className="kala-footer-heading">CUSTOM SERVICES</span>
+            <span className="kala-footer-toggle-icon" aria-hidden="true">
+              {openSections.custom ? '−' : '+'}
+            </span>
+          </button>
+          <ul className="kala-footer-links">
+            <li>
+              <Link to="/custom-apparel" className="kala-footer-link">Custom Apparel Studio</Link>
+            </li>
+            <li>
+              <Link to="/business-branding" className="kala-footer-link">Business &amp; Team Branding</Link>
+            </li>
+          </ul>
+        </div>
+
+        {/* 4. BESPOKE */}
+        <div className={`kala-footer-nav-col ${openSections.bespoke ? 'is-open' : ''}`}>
+          <button
+            type="button"
+            className="kala-footer-heading-btn"
+            onClick={() => toggleSection('bespoke')}
+            aria-expanded={openSections.bespoke}
+          >
+            <span className="kala-footer-heading">BESPOKE</span>
+            <span className="kala-footer-toggle-icon" aria-hidden="true">
+              {openSections.bespoke ? '−' : '+'}
+            </span>
+          </button>
+          <ul className="kala-footer-links">
+            <li>
+              <Link to="/bespoke" className="kala-footer-link">Private Design Studio</Link>
+            </li>
+            <li>
+              <Link to="/bespoke" className="kala-footer-link">1-on-1 Consultation</Link>
+            </li>
+          </ul>
+        </div>
+
+        {/* 5. CUSTOMER SUPPORT */}
         <div className={`kala-footer-nav-col ${openSections.support ? 'is-open' : ''}`}>
           <button
             type="button"
@@ -97,23 +138,24 @@ export const Footer: React.FC = () => {
             onClick={() => toggleSection('support')}
             aria-expanded={openSections.support}
           >
-            <span className="kala-footer-heading">SUPPORT</span>
+            <span className="kala-footer-heading">CUSTOMER SUPPORT</span>
             <span className="kala-footer-toggle-icon" aria-hidden="true">
               {openSections.support ? '−' : '+'}
             </span>
           </button>
           <ul className="kala-footer-links">
             <li>
-              <Link to="/about" className="kala-footer-link">About KALA</Link>
-            </li>
-            <li>
-              <Link to="/designathon" className="kala-footer-link">Designathon in GGV</Link>
-            </li>
-            <li>
-              <a href="/#contact" className="kala-footer-link">Contact Us</a>
-            </li>
-            <li>
               <Link to="/account" className="kala-footer-link">My Account & Orders</Link>
+            </li>
+            <li>
+              <a
+                href="https://wa.me/919406030116?text=Hi%20KALA,%20I'd%20like%20to%20inquire%20about%20your%20products%20and%20services."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="kala-footer-link"
+              >
+                Chat on WhatsApp
+              </a>
             </li>
             <li>
               <a href="mailto:KalaOriginals@gmail.com" className="kala-footer-link">
@@ -123,17 +165,17 @@ export const Footer: React.FC = () => {
           </ul>
         </div>
 
-        {/* 5. SOCIAL */}
-        <div className={`kala-footer-nav-col ${openSections.social ? 'is-open' : ''}`}>
+        {/* 6. POLICIES & SOCIAL LINKS */}
+        <div className={`kala-footer-nav-col ${openSections.policies ? 'is-open' : ''}`}>
           <button
             type="button"
             className="kala-footer-heading-btn"
-            onClick={() => toggleSection('social')}
-            aria-expanded={openSections.social}
+            onClick={() => toggleSection('policies')}
+            aria-expanded={openSections.policies}
           >
-            <span className="kala-footer-heading">SOCIAL</span>
+            <span className="kala-footer-heading">POLICIES & SOCIAL</span>
             <span className="kala-footer-toggle-icon" aria-hidden="true">
-              {openSections.social ? '−' : '+'}
+              {openSections.policies ? '−' : '+'}
             </span>
           </button>
           <ul className="kala-footer-links">
@@ -147,6 +189,12 @@ export const Footer: React.FC = () => {
                 Instagram (@kala_originals)
               </a>
             </li>
+            <li>
+              <span className="kala-footer-static-item">Nationwide Courier Delivery</span>
+            </li>
+            <li>
+              <span className="kala-footer-static-item">Support: KalaOriginals@gmail.com</span>
+            </li>
           </ul>
         </div>
       </div>
@@ -158,7 +206,7 @@ export const Footer: React.FC = () => {
             © 2026 KALA. All rights reserved.
           </p>
           <p className="kala-footer-location">
-            Crafted for India. Shipping Nationwide.
+            Crafted with Indian Soul. Shipping Nationwide.
           </p>
         </div>
       </div>

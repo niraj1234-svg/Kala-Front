@@ -199,7 +199,7 @@ export const AdminOrderDetail: React.FC = () => {
     setIsRetryingShipment(true)
     setShippingFeedback(null)
     try {
-      const res = await retryAdminOrderShipment(order.orderId)
+      const res = await retryAdminOrderShipment(order.orderId, { forceAwb: true })
       if (!res.success) {
         setShippingFeedback({ type: 'error', message: res.message || 'Failed to retry shipment.' })
         return
@@ -950,9 +950,27 @@ export const AdminOrderDetail: React.FC = () => {
           {/* Shiprocket Logistics & Fulfillment Section */}
           <div className="admin-card-section admin-shiprocket-card">
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', marginBottom: '0.75rem' }}>
-              <h3 className="admin-section-title" style={{ margin: 0 }}>
-                Shiprocket Fulfillment
-              </h3>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <h3 className="admin-section-title" style={{ margin: 0 }}>
+                  Shiprocket Fulfillment
+                </h3>
+                <span
+                  style={{
+                    fontSize: '0.6875rem',
+                    padding: '0.15rem 0.45rem',
+                    borderRadius: '4px',
+                    fontWeight: 600,
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.04em',
+                    background: 'rgba(249, 115, 22, 0.15)',
+                    color: '#fb923c',
+                    border: '1px solid rgba(249, 115, 22, 0.3)',
+                  }}
+                  title="Automatic background fulfillment is disabled by safety gate. Orders must be fulfilled manually by an administrator."
+                >
+                  Manual Admin Mode
+                </span>
+              </div>
               <span className={`status-badge ${getShiprocketStatusBadgeClass(order.shiprocketOrder?.status)}`}>
                 {formatShiprocketStatusDisplay(order.shiprocketOrder?.status)}
               </span>
@@ -1077,6 +1095,24 @@ export const AdminOrderDetail: React.FC = () => {
                 </div>
               )}
             </div>
+
+            {/* Fulfillment Mode Notice */}
+            {!order.shiprocketOrder?.shipmentId && (
+              <div
+                style={{
+                  margin: '0.65rem 0 0.2rem',
+                  padding: '0.5rem 0.65rem',
+                  borderRadius: '6px',
+                  background: 'rgba(255, 255, 255, 0.03)',
+                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  fontSize: '0.75rem',
+                  color: '#9ca3af',
+                  lineHeight: '1.4',
+                }}
+              >
+                <strong style={{ color: '#e5e7eb' }}>Manual Admin Fulfillment:</strong> Automatic background fulfillment is disabled by safety gate. Click <em>"Retry / Fulfill Shipment"</em> to manually dispatch this order and assign an AWB.
+              </div>
+            )}
 
             {/* Action Buttons Grid */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '0.85rem' }}>

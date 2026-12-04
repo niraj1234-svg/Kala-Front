@@ -1,38 +1,185 @@
 import { type ApparelType, type ViewPosition, isLightColor } from '../components/CustomApparel/ApparelMockup'
 import { type ArtworkTransform } from '../components/CustomApparel/DesignControls'
+import type { CustomTextConfig, DesignLayer } from '../types/customApparelStudio'
 
 export interface ProductionPreviewParams {
   apparelType: ApparelType
   view: ViewPosition
   color: string
-  artworkDataUrl: string
-  transform: ArtworkTransform
+  layers?: DesignLayer[]
+  artworkDataUrl?: string
+  transform?: ArtworkTransform
+  textConfig?: CustomTextConfig | null
   width?: number
   height?: number
 }
 
+export interface PreparedLayerDrawOp {
+  layerId: string
+  type: 'image' | 'text'
+  zIndex: number
+  targetX: number
+  targetY: number
+  rotation: number
+  // Image specific
+  drawWidth?: number
+  drawHeight?: number
+  dataUrl?: string
+  // Text specific
+  text?: string
+  font?: string
+  color?: string
+  scaledFontSize?: number
+}
+
 /**
- * Generates a high-resolution production preview PNG combining the blank apparel
- * mockup with the customer's uploaded artwork at the exact coordinates and rotation.
+ * Pure helper that prepares and calculates the exact sequential layer draw operations.
+ * Usable both in preview generation and by automated unit tests.
+ */
+export function prepareProductionPreviewLayers(params: {
+  layers?: DesignLayer[]
+  artworkDataUrl?: string
+  transform?: ArtworkTransform
+  textConfig?: CustomTextConfig | null
+  width: number
+  height: number
+}): { mode: 'multi-layer' | 'legacy'; operations: PreparedLayerDrawOp[] } {
+  const { layers, artworkDataUrl, transform, textConfig, width, height } = params
+  const hasLayersMode = Boolean(layers && Array.isArray(layers))
+
+  if (hasLayersMode) {
+    const operations: PreparedLayerDrawOp[] = []
+    const activeLayers = (layers || []).filter((l) => {
+      if (!l.visible) return false
+      if (l.type === 'image') {
+        return typeof l.dataUrl === 'string' && l.dataUrl.trim().length > 0
+      }
+      if (l.type === 'text') {
+        return typeof l.text === 'string' && l.text.trim().length > 0
+      }
+      return false
+    })
+
+    activeLayers.forEach((layer, index) => {
+      const targetX = (layer.x / 100) * width
+      const targetY = (layer.y / 100) * height
+      const rotation = typeof layer.rotation === 'number' ? layer.rotation : 0
+      const zIndex = index + 1
+
+      if (layer.type === 'image') {
+        const layerScale = typeof layer.scale === 'number' ? layer.scale : 1.0
+        const baseSize = width * 0.28 * layerScale
+        const aspect =
+          layer.dimensions && layer.dimensions.width && layer.dimensions.height
+            ? layer.dimensions.width / layer.dimensions.height
+            : 1
+        let drawWidth = baseSize
+        let drawHeight = baseSize / aspect
+        if (aspect < 1) {
+          drawHeight = baseSize
+          drawWidth = baseSize * aspect
+        }
+        operations.push({
+          layerId: layer.id,
+          type: 'image',
+          zIndex,
+          targetX,
+          targetY,
+          rotation,
+          drawWidth,
+          drawHeight,
+          dataUrl: layer.dataUrl,
+        })
+      } else if (layer.type === 'text') {
+        const scaledFontSize = Math.round(layer.fontSize * (width / 500))
+        const fontStyle = layer.fontWeight === 'bold' ? 'bold ' : ''
+        const fontFamily = layer.fontFamily || 'Inter'
+        operations.push({
+          layerId: layer.id,
+          type: 'text',
+          zIndex,
+          targetX,
+          targetY,
+          rotation,
+          text: layer.text.trim(),
+          font: `${fontStyle}${scaledFontSize}px "${fontFamily}", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`,
+          color: layer.color || '#FFFFFF',
+          scaledFontSize,
+        })
+      }
+    })
+
+    return { mode: 'multi-layer', operations }
+  } else {
+    // Legacy single-artwork & single-text mode
+    const operations: PreparedLayerDrawOp[] = []
+    if (artworkDataUrl && transform) {
+      const targetX = (transform.x / 100) * width
+      const targetY = (transform.y / 100) * height
+      const baseSize = width * 0.28 * transform.scale
+      operations.push({
+        layerId: 'legacy-artwork',
+        type: 'image',
+        zIndex: 1,
+        targetX,
+        targetY,
+        rotation: transform.rotation || 0,
+        drawWidth: baseSize,
+        drawHeight: baseSize,
+        dataUrl: artworkDataUrl,
+      })
+    }
+    if (textConfig && textConfig.text && textConfig.text.trim()) {
+      const targetX = (textConfig.x / 100) * width
+      const targetY = (textConfig.y / 100) * height
+      const scaledFontSize = Math.round(textConfig.fontSize * (width / 500))
+      const fontStyle = textConfig.fontWeight === 'bold' ? 'bold ' : ''
+      operations.push({
+        layerId: 'legacy-text',
+        type: 'text',
+        zIndex: operations.length + 1,
+        targetX,
+        targetY,
+        rotation: textConfig.rotation || 0,
+        text: textConfig.text.trim(),
+        font: `${fontStyle}${scaledFontSize}px "${textConfig.fontFamily}", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`,
+        color: textConfig.color,
+        scaledFontSize,
+      })
+    }
+    return { mode: 'legacy', operations }
+  }
+}
+
+/**
+ * Generates a high-resolution production preview PNG combining the apparel mockup
+ * with customer layers (or legacy artwork/typography) at exact coordinates, scale and rotation.
  */
 export async function generateProductionPreview({
   apparelType,
   view,
   color,
+  layers,
   artworkDataUrl,
   transform,
+  textConfig,
   width = 1000,
   height = 1000,
 }: ProductionPreviewParams): Promise<string> {
   return new Promise((resolve) => {
     try {
+      if (typeof document === 'undefined') {
+        resolve(artworkDataUrl || '')
+        return
+      }
+
       const canvas = document.createElement('canvas')
       canvas.width = width
       canvas.height = height
       const ctx = canvas.getContext('2d')
 
       if (!ctx) {
-        resolve(artworkDataUrl)
+        resolve(artworkDataUrl || '')
         return
       }
 
@@ -40,77 +187,221 @@ export async function generateProductionPreview({
       ctx.fillStyle = '#FAF9F6'
       ctx.fillRect(0, 0, width, height)
 
-      // Resolve mockup PNG path
-      const isBlack = color === 'black' || color === '#18181B' || color.toLowerCase().includes('black')
-      const colorKey = isBlack ? 'black' : 'white'
-      const viewKey = view === 'front' ? 'front' : 'back'
-      const typeKey = apparelType.toLowerCase().includes('hoodie')
-        ? 'hoodie'
-        : apparelType.toLowerCase().includes('jersey')
-        ? 'jersey'
-        : 'tshirt'
-      const mockupSrc = `/mockups/${typeKey}-${colorKey}-${viewKey}.png`
+      const hasLayersMode = Boolean(layers && Array.isArray(layers))
 
-      // Helper to render artwork and export
-      const renderArtworkAndFinish = () => {
-        if (!artworkDataUrl) {
-          resolve(canvas.toDataURL('image/png', 0.95))
-          return
-        }
+      // Helper to render layers and resolve composite dataUrl
+      const renderLayersAndFinish = async () => {
+        try {
+          if (hasLayersMode) {
+            // ================================================================
+            // MULTI-LAYER MODE: Sequential Bottom-to-Top Rendering
+            // ================================================================
+            const activeLayers = (layers || []).filter((l) => {
+              if (!l.visible) return false
+              if (l.type === 'image') {
+                return typeof l.dataUrl === 'string' && l.dataUrl.trim().length > 0
+              }
+              if (l.type === 'text') {
+                return typeof l.text === 'string' && l.text.trim().length > 0
+              }
+              return false
+            })
 
-        const artImg = new Image()
-        artImg.crossOrigin = 'anonymous'
-        artImg.onload = () => {
-          try {
-            ctx.save()
-            const targetX = (transform.x / 100) * width
-            const targetY = (transform.y / 100) * height
-            const baseSize = width * 0.28 * transform.scale
-            const naturalAspect = artImg.naturalWidth && artImg.naturalHeight
-              ? artImg.naturalWidth / artImg.naturalHeight
-              : 1
+            // Preload all visible image assets in parallel
+            const imageLoadPromises = activeLayers.map((layer) => {
+              if (layer.type !== 'image' || !layer.dataUrl) {
+                return Promise.resolve<HTMLImageElement | null>(null)
+              }
+              return new Promise<HTMLImageElement | null>((resolveImg) => {
+                try {
+                  const img = new Image()
+                  img.crossOrigin = 'anonymous'
+                  img.onload = () => resolveImg(img)
+                  img.onerror = () => {
+                    console.warn(`[productionPreviewGenerator] Failed loading image layer: ${layer.name || layer.id}`)
+                    resolveImg(null)
+                  }
+                  img.src = layer.dataUrl
+                } catch {
+                  resolveImg(null)
+                }
+              })
+            })
 
-            let drawWidth = baseSize
-            let drawHeight = baseSize / naturalAspect
-            if (naturalAspect < 1) {
-              drawHeight = baseSize
-              drawWidth = baseSize * naturalAspect
+            const loadedImages = await Promise.all(imageLoadPromises)
+
+            // Render active layers sequentially (index 0 is at bottom, last index at top)
+            for (let i = 0; i < activeLayers.length; i++) {
+              const layer = activeLayers[i]
+
+              if (layer.type === 'image') {
+                const artImg = loadedImages[i]
+                if (!artImg) continue
+
+                try {
+                  ctx.save()
+                  const targetX = (layer.x / 100) * width
+                  const targetY = (layer.y / 100) * height
+                  const layerScale = typeof layer.scale === 'number' ? layer.scale : 1.0
+                  const baseSize = width * 0.28 * layerScale
+                  const naturalAspect =
+                    artImg.naturalWidth && artImg.naturalHeight
+                      ? artImg.naturalWidth / artImg.naturalHeight
+                      : 1
+
+                  let drawWidth = baseSize
+                  let drawHeight = baseSize / naturalAspect
+                  if (naturalAspect < 1) {
+                    drawHeight = baseSize
+                    drawWidth = baseSize * naturalAspect
+                  }
+
+                  ctx.translate(targetX, targetY)
+                  const rotation = typeof layer.rotation === 'number' ? layer.rotation : 0
+                  if (rotation) {
+                    ctx.rotate((rotation * Math.PI) / 180)
+                  }
+                  ctx.drawImage(artImg, -drawWidth / 2, -drawHeight / 2, drawWidth, drawHeight)
+                  ctx.restore()
+                } catch (err) {
+                  console.warn(`[productionPreviewGenerator] Failed drawing image layer ${layer.id}:`, err)
+                }
+              } else if (layer.type === 'text') {
+                try {
+                  ctx.save()
+                  const targetX = (layer.x / 100) * width
+                  const targetY = (layer.y / 100) * height
+                  const scaledFontSize = Math.round(layer.fontSize * (width / 500))
+                  const fontStyle = layer.fontWeight === 'bold' ? 'bold ' : ''
+                  const fontFamily = layer.fontFamily || 'Inter'
+                  ctx.font = `${fontStyle}${scaledFontSize}px "${fontFamily}", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`
+                  ctx.fillStyle = layer.color || '#FFFFFF'
+                  ctx.textAlign = 'center'
+                  ctx.textBaseline = 'middle'
+                  ctx.translate(targetX, targetY)
+                  const rotation = typeof layer.rotation === 'number' ? layer.rotation : 0
+                  if (rotation) {
+                    ctx.rotate((rotation * Math.PI) / 180)
+                  }
+                  ctx.fillText(layer.text.trim(), 0, 0)
+                  ctx.restore()
+                } catch (err) {
+                  console.warn(`[productionPreviewGenerator] Failed drawing text layer ${layer.id}:`, err)
+                }
+              }
             }
 
-            ctx.translate(targetX, targetY)
-            ctx.rotate((transform.rotation * Math.PI) / 180)
-            ctx.drawImage(artImg, -drawWidth / 2, -drawHeight / 2, drawWidth, drawHeight)
-            ctx.restore()
             resolve(canvas.toDataURL('image/png', 0.95))
-          } catch {
-            resolve(canvas.toDataURL('image/png', 0.95))
+          } else {
+            // ================================================================
+            // LEGACY SINGLE-ARTWORK / TEXT FALLBACK MODE
+            // ================================================================
+            const drawTextLayer = () => {
+              if (textConfig && textConfig.text && textConfig.text.trim()) {
+                try {
+                  ctx.save()
+                  const targetX = (textConfig.x / 100) * width
+                  const targetY = (textConfig.y / 100) * height
+                  const scaledFontSize = Math.round(textConfig.fontSize * (width / 500))
+                  const fontStyle = textConfig.fontWeight === 'bold' ? 'bold ' : ''
+                  ctx.font = `${fontStyle}${scaledFontSize}px "${textConfig.fontFamily}", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`
+                  ctx.fillStyle = textConfig.color
+                  ctx.textAlign = 'center'
+                  ctx.textBaseline = 'middle'
+                  ctx.translate(targetX, targetY)
+                  if (textConfig.rotation) {
+                    ctx.rotate((textConfig.rotation * Math.PI) / 180)
+                  }
+                  ctx.fillText(textConfig.text.trim(), 0, 0)
+                  ctx.restore()
+                } catch (err) {
+                  console.warn('[productionPreviewGenerator] Failed drawing text layer:', err)
+                }
+              }
+            }
+
+            if (artworkDataUrl && transform) {
+              const artImg = new Image()
+              artImg.crossOrigin = 'anonymous'
+              artImg.onload = () => {
+                try {
+                  ctx.save()
+                  const targetX = (transform.x / 100) * width
+                  const targetY = (transform.y / 100) * height
+                  const baseSize = width * 0.28 * transform.scale
+                  const naturalAspect =
+                    artImg.naturalWidth && artImg.naturalHeight
+                      ? artImg.naturalWidth / artImg.naturalHeight
+                      : 1
+
+                  let drawWidth = baseSize
+                  let drawHeight = baseSize / naturalAspect
+                  if (naturalAspect < 1) {
+                    drawHeight = baseSize
+                    drawWidth = baseSize * naturalAspect
+                  }
+
+                  ctx.translate(targetX, targetY)
+                  ctx.rotate((transform.rotation * Math.PI) / 180)
+                  ctx.drawImage(artImg, -drawWidth / 2, -drawHeight / 2, drawWidth, drawHeight)
+                  ctx.restore()
+                } catch (err) {
+                  console.warn('[productionPreviewGenerator] Failed drawing artwork image:', err)
+                }
+                drawTextLayer()
+                resolve(canvas.toDataURL('image/png', 0.95))
+              }
+              artImg.onerror = () => {
+                drawTextLayer()
+                resolve(canvas.toDataURL('image/png', 0.95))
+              }
+              artImg.src = artworkDataUrl
+            } else {
+              drawTextLayer()
+              resolve(canvas.toDataURL('image/png', 0.95))
+            }
           }
+        } catch (err) {
+          console.error('[productionPreviewGenerator] Error rendering layers:', err)
+          resolve(artworkDataUrl || '')
         }
-        artImg.onerror = () => {
-          resolve(canvas.toDataURL('image/png', 0.95))
-        }
-        artImg.src = artworkDataUrl
       }
 
-      // Load Mockup Image first
-      const mockupImg = new Image()
-      mockupImg.crossOrigin = 'anonymous'
-      mockupImg.onload = () => {
-        try {
-          ctx.drawImage(mockupImg, 0, 0, width, height)
-          renderArtworkAndFinish()
-        } catch {
-          drawGarmentMockup(ctx, apparelType, view, color, width, height)
-          renderArtworkAndFinish()
-        }
-      }
-      mockupImg.onerror = () => {
+      // Garment Mockup Rendering:
+      // Side views (left & right) use vector silhouette; front & back attempt PNG with vector fallback
+      if (view === 'left' || view === 'right') {
         drawGarmentMockup(ctx, apparelType, view, color, width, height)
-        renderArtworkAndFinish()
+        renderLayersAndFinish()
+      } else {
+        const isBlack = color === 'black' || color === '#18181B' || color.toLowerCase().includes('black')
+        const colorKey = isBlack ? 'black' : 'white'
+        const viewKey = view === 'front' ? 'front' : 'back'
+        const typeKey = apparelType.toLowerCase().includes('hoodie')
+          ? 'hoodie'
+          : apparelType.toLowerCase().includes('jersey')
+          ? 'jersey'
+          : 'tshirt'
+        const mockupSrc = `/mockups/${typeKey}-${colorKey}-${viewKey}.png`
+
+        const mockupImg = new Image()
+        mockupImg.crossOrigin = 'anonymous'
+        mockupImg.onload = () => {
+          try {
+            ctx.drawImage(mockupImg, 0, 0, width, height)
+            renderLayersAndFinish()
+          } catch {
+            drawGarmentMockup(ctx, apparelType, view, color, width, height)
+            renderLayersAndFinish()
+          }
+        }
+        mockupImg.onerror = () => {
+          drawGarmentMockup(ctx, apparelType, view, color, width, height)
+          renderLayersAndFinish()
+        }
+        mockupImg.src = mockupSrc
       }
-      mockupImg.src = mockupSrc
     } catch {
-      resolve(artworkDataUrl)
+      resolve(artworkDataUrl || '')
     }
   })
 }

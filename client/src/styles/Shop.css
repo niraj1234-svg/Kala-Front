@@ -1,483 +1,1372 @@
 /* ==========================================================================
-   KALA SHOP PAGE STYLES
-   Editorial Commerce Header & Catalog System
+   KALA SHOP — DHRUVA COLLECTOR EXPERIENCE
+   Atmosphere: Obsidian Charcoal Mist -> Deep Cosmic Night Sky, Antique Gold & Warm Ivory
+   Optimized across Laptop/Desktop (1024px-1440px+) and Mobile (360px-768px)
    ========================================================================== */
 
-.kala-shop-page {
-  width: 100%;
-  padding-bottom: 0;
-}
-
-/* 1. Shop Catalog Header & Intro Section */
-.kala-shop-intro-section {
-  width: 100%;
-  background: #FAF7F2;
-  background: linear-gradient(110deg, #FAF8F5 0%, #F6F2EB 52%, #ECE5DA 100%);
-  border-bottom: 1px solid #EAE5DC;
+.kala-shop-page.kala-dhruva-page {
   position: relative;
-  overflow: hidden;
-  padding-top: clamp(1.25rem, 2vw, 1.85rem);
-  padding-bottom: clamp(1rem, 1.6vw, 1.35rem);
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: #05070e;
+  color: #f4f1ea;
+  font-family: var(--kala-font-functional, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
 }
 
-.kala-shop-intro-section::before {
-  content: '';
+.kala-dhruva-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 clamp(1.1rem, 3.5vw, 3rem);
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   1. OBSIDIAN MIST TEASER HERO ("SOMETHING'S COOKING")
+   ========================================================================== */
+.kala-dhruva-hero {
+  position: relative;
+  background:
+    radial-gradient(ellipse 68% 60% at 50% 42%, rgba(42, 46, 56, 0.42) 0%, rgba(15, 16, 20, 0.92) 55%, #07080d 100%),
+    linear-gradient(180deg, #131418 0%, #090a0f 100%);
+  padding-top: clamp(2.5rem, 5vw, 4.25rem);
+  padding-bottom: clamp(3.75rem, 6vw, 5rem);
+  z-index: 3;
+}
+
+.kala-dhruva-hero-smoke {
   position: absolute;
   inset: 0;
-  background-image: 
-    radial-gradient(ellipse 65% 55% at 80% 30%, rgba(255, 255, 255, 0.85) 0%, transparent 70%),
-    radial-gradient(circle at 15% 85%, rgba(255, 255, 255, 0.5) 0%, transparent 50%);
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 24% 35%, rgba(255, 255, 255, 0.05) 0%, transparent 45%),
+    radial-gradient(circle at 76% 30%, rgba(185, 154, 98, 0.07) 0%, transparent 42%),
+    radial-gradient(ellipse 90% 40% at 50% 100%, rgba(4, 6, 14, 0.95) 0%, transparent 75%);
+}
+
+.kala-dhruva-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(260px, 380px) minmax(220px, 1fr);
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.75rem);
+}
+
+/* Left Column */
+.kala-dhruva-hero-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.kala-dhruva-hero-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #b99a62;
+}
+
+.kala-dhruva-cooking-title {
+  margin: 0;
+  font-family: var(--kala-font-editorial, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(2.55rem, 4.4vw, 3.85rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: #f7f4ec;
+}
+
+.kala-dhruva-hero-subnote {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: rgba(244, 241, 234, 0.72);
+  max-width: 28ch;
+}
+
+/* Center Garment Stage */
+.kala-dhruva-hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kala-dhruva-tee-aura {
+  position: absolute;
+  width: 82%;
+  height: 74%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(220, 224, 240, 0.14) 0%, rgba(185, 154, 98, 0.06) 45%, transparent 72%);
+  filter: blur(20px);
   pointer-events: none;
 }
 
-.kala-shop-intro-container {
+.kala-dhruva-hero-tee-img {
   position: relative;
   z-index: 1;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  border-radius: 6px;
+  mix-blend-mode: lighten;
+  mask-image: radial-gradient(ellipse 72% 76% at 50% 48%, #000 44%, rgba(0, 0, 0, 0.52) 68%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 76% at 50% 48%, #000 44%, rgba(0, 0, 0, 0.52) 68%, transparent 90%);
+  animation: dhruvaHeroFloat 7s ease-in-out infinite;
 }
 
-.kala-shop-intro-main {
+/* Right Column */
+.kala-dhruva-hero-right {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  margin-bottom: clamp(1rem, 1.6vw, 1.35rem);
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 1.35rem;
 }
 
-.kala-shop-intro-content {
-  flex: 1;
-  max-width: 660px;
+.kala-dhruva-experience-lockup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
-.kala-shop-badge {
-  color: var(--kala-orange);
-  font-family: var(--kala-font-primary);
-  font-size: 0.8125rem;
+.kala-dhruva-brand-line {
+  margin: 0;
+  font-size: clamp(1rem, 1.45vw, 1.24rem);
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  margin-bottom: 0.5rem;
-  display: inline-block;
+  color: #f7f4ec;
 }
 
-.kala-shop-title {
-  font-family: var(--kala-font-primary);
-  font-size: clamp(2.3rem, 4.6vw, 3.65rem);
-  font-weight: 900;
-  letter-spacing: -0.025em;
-  line-height: 1.08;
-  margin: 0 0 0.85rem 0;
+.kala-dhruva-new-exp {
+  margin: 0;
+  font-size: clamp(0.92rem, 1.15vw, 1.05rem);
+  color: rgba(244, 241, 234, 0.86);
+  letter-spacing: 0.02em;
 }
 
-.kala-shop-title-dark {
-  color: var(--kala-black);
+.kala-dhruva-new-exp strong {
+  color: #b99a62;
+  font-weight: 700;
+  letter-spacing: 0.06em;
 }
 
-.kala-shop-title-accent {
-  color: var(--kala-orange);
+.kala-dhruva-edition-plaque {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.28rem;
+  padding: 0.85rem 1.15rem;
+  border: 1px solid rgba(185, 154, 98, 0.32);
+  background: rgba(16, 19, 28, 0.66);
+  border-radius: 6px;
 }
 
-.kala-shop-subtitle {
-  color: #4B5563;
-  font-family: var(--kala-font-primary);
-  font-size: clamp(0.925rem, 1.25vw, 1.05rem);
-  line-height: 1.55;
-  margin: 0 0 1.25rem 0;
-  max-width: 580px;
+.kala-dhruva-edition-plaque .edition-kicker {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #b99a62;
 }
 
-.kala-shop-accent-bar {
-  width: 48px;
-  height: 3px;
-  background-color: var(--kala-orange);
-  border-radius: 2px;
+.kala-dhruva-edition-plaque .edition-statement {
+  margin: 0;
+  font-family: var(--kala-font-editorial, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.28rem;
+  font-weight: 600;
+  color: #faf7f0;
+  line-height: 1.2;
 }
 
-/* Branded Packaging Visual Element */
-.kala-shop-branded-visual {
-  position: relative;
-  width: 320px;
-  height: 190px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  user-select: none;
-  pointer-events: none;
+.kala-dhruva-edition-plaque .edition-statement strong {
+  color: #e6cb93;
 }
 
-.kala-shop-visual-glow {
+.kala-dhruva-edition-plaque .edition-sub {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: rgba(244, 241, 234, 0.65);
+}
+
+/* Overlapping Seam Pill ("Pre-Book For Free") */
+.kala-dhruva-seam-cta-wrap {
   position: absolute;
-  right: -30px;
-  top: -40px;
-  width: 380px;
-  height: 270px;
-  background: radial-gradient(circle at 65% 45%, rgba(255, 255, 255, 0.95) 0%, rgba(244, 238, 228, 0.65) 50%, transparent 75%);
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 50%);
+  z-index: 10;
+}
+
+.kala-dhruva-seam-pill {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: #f5f2eb;
+  color: #161820;
+  font-family: inherit;
+  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0.78rem 2.25rem;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.65),
+    0 0 28px rgba(245, 242, 235, 0.16);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.kala-dhruva-seam-pill:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.75),
+    0 0 36px rgba(185, 154, 98, 0.28);
+}
+
+/* ==========================================================================
+   2. DEEP COSMIC CANVAS ("THE FUTURE OF FASHION TODAY" -> STORY)
+   ========================================================================== */
+.kala-dhruva-cosmos-wrap {
+  position: relative;
+  overflow: hidden;
+  padding-top: clamp(4.75rem, 7.5vw, 6.25rem);
+  padding-bottom: clamp(4.5rem, 8vw, 6.5rem);
+  background:
+    radial-gradient(ellipse 90% 35% at 50% 0%, rgba(28, 34, 78, 0.34) 0%, transparent 70%),
+    linear-gradient(180deg, #060916 0%, #050814 48%, #04060e 100%);
+}
+
+.kala-dhruva-cosmos-backdrop {
+  position: absolute;
+  inset: 0;
   pointer-events: none;
   z-index: 0;
 }
 
-.kala-shop-packaging-card {
-  position: relative;
-  width: 255px;
-  height: 175px;
-  transform: rotate(11deg) translate(10px, -5px);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(253, 250, 246, 0.5) 60%, rgba(245, 239, 230, 0.35) 100%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1.5px solid rgba(255, 255, 255, 0.9);
-  border-radius: 12px;
-  box-shadow: 0 16px 36px rgba(160, 140, 120, 0.16), 0 2px 8px rgba(0, 0, 0, 0.04), inset 0 1px 2px rgba(255, 255, 255, 0.95);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.25rem 1.5rem;
-  overflow: hidden;
-  z-index: 1;
-}
-
-.kala-shop-packaging-fold {
+.cosmos-nebula-image {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  right: 12px;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.7);
-  box-shadow: 0 1px 2px rgba(180, 160, 140, 0.1);
+  inset: 0;
+  background-image: url('/shop/dhruva/cosmic-backdrop.jpg');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: repeat-y;
+  opacity: 0.68;
+  mix-blend-mode: screen;
 }
 
-.kala-shop-packaging-branding {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
+.cosmos-twinkle-layer {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 12%, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+    radial-gradient(1px 1px at 28% 24%, rgba(230, 210, 165, 0.75) 50%, transparent 100%),
+    radial-gradient(2px 2px at 46% 9%, rgba(255, 255, 255, 0.9) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 67% 18%, rgba(255, 255, 255, 0.75) 50%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 84% 11%, rgba(235, 224, 195, 0.8) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 9% 46%, rgba(255, 255, 255, 0.68) 50%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 89% 42%, rgba(255, 255, 255, 0.82) 50%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 22% 68%, rgba(235, 224, 195, 0.72) 50%, transparent 100%),
+    radial-gradient(2px 2px at 76% 74%, rgba(255, 255, 255, 0.75) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 54% 89%, rgba(255, 255, 255, 0.7) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 38% 58%, rgba(255, 255, 255, 0.62) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 93% 88%, rgba(230, 210, 165, 0.7) 50%, transparent 100%);
+  opacity: 0.78;
+  animation: dhruvaStarPulse 6s ease-in-out infinite alternate;
+}
+
+.cosmos-glyph {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.cosmos-spiral-left {
+  top: 260px;
+  left: clamp(0.5rem, 5vw, 5.5rem);
+  width: clamp(72px, 8vw, 118px);
+}
+
+.cosmos-planet-right {
+  top: 150px;
+  right: clamp(0.5rem, 4.5vw, 5rem);
+  width: clamp(86px, 9.5vw, 138px);
+}
+
+.cosmos-spiral-bottom {
+  bottom: 210px;
+  right: clamp(1rem, 7vw, 6.5rem);
+  width: clamp(76px, 8vw, 110px);
+}
+
+.kala-dhruva-cosmos-content {
+  position: relative;
   z-index: 2;
 }
 
-.kala-shop-packaging-logo {
-  width: 90px;
-  height: 90px;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 10px rgba(217, 71, 0, 0.22));
-}
-
-.kala-shop-packaging-label-col {
+/* 2A. Cosmic Header */
+.kala-dhruva-cosmos-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto clamp(2rem, 4vw, 3rem);
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+.kala-dhruva-future-line {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(244, 241, 234, 0.92);
+}
+
+.kala-dhruva-today-heading {
+  margin: 0.15rem 0 0;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: clamp(2rem, 3.8vw, 3.15rem);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  padding-left: 0.18em;
+  color: #ffffff;
+}
+
+.kala-dhruva-star-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  width: 100%;
+  max-width: 340px;
+  margin: 1rem 0 1.25rem;
+  color: rgba(244, 241, 234, 0.86);
+}
+
+.kala-dhruva-star-divider .star-rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(244, 241, 234, 0.72), transparent);
+}
+
+.kala-dhruva-star-divider .star-glyph {
+  font-size: 0.9rem;
+  color: #f4f1ea;
+}
+
+.kala-dhruva-star-divider .star-cluster {
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  color: #e6cb93;
+}
+
+.kala-dhruva-edition-banner {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 1.45rem;
+  border-radius: 10px;
+  border: 1px solid rgba(185, 154, 98, 0.34);
+  background: rgba(11, 16, 36, 0.7);
+  backdrop-filter: blur(8px);
+}
+
+.kala-dhruva-edition-banner .banner-pill {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #b99a62;
+}
+
+.kala-dhruva-edition-banner .banner-text {
+  margin: 0;
+  font-size: 0.92rem;
+  color: rgba(244, 241, 234, 0.88);
+  line-height: 1.45;
+}
+
+.kala-dhruva-edition-banner .banner-text strong {
+  color: #ffffff;
+}
+
+/* 2B. Framed Product Showcase Card */
+.kala-dhruva-showcase-wrap {
+  max-width: 880px;
+  margin: 0 auto clamp(3.5rem, 6.5vw, 5.25rem);
+}
+
+.kala-dhruva-product-frame {
+  background: #faf8f3;
+  color: #15171c;
+  border-radius: 6px;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.85);
+}
+
+.kala-dhruva-product-inner {
+  display: grid;
+  grid-template-columns: minmax(250px, 340px) 1fr;
+  gap: clamp(1.35rem, 3vw, 2.5rem);
+  align-items: center;
+  padding: clamp(0.85rem, 2vw, 1.5rem);
+  border: 1px solid rgba(21, 23, 28, 0.14);
+}
+
+.kala-dhruva-product-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.kala-dhruva-card-view-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 0.45rem;
 }
 
-.kala-shop-packaging-diamond {
-  color: var(--kala-orange);
-  font-size: 0.85rem;
-  line-height: 1;
+.kala-dhruva-card-view-tabs .view-tab-btn {
+  appearance: none;
+  border: 1px solid rgba(21, 23, 28, 0.18);
+  background: transparent;
+  color: #4b4f58;
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 0.5rem 0.5rem;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.kala-shop-packaging-brandname {
-  writing-mode: vertical-rl;
-  font-family: var(--kala-font-primary);
-  font-size: 1.1rem;
-  font-weight: 800;
-  letter-spacing: 0.24em;
-  color: var(--kala-black);
-  line-height: 1;
+.kala-dhruva-card-view-tabs .view-tab-btn.active {
+  background: #15171c;
+  color: #faf8f3;
+  border-color: #15171c;
 }
 
-.kala-shop-packaging-sheen {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.45) 48%, transparent 62%);
-  pointer-events: none;
-  z-index: 3;
-}
-
-/* 2. Controls: Category Tabs & Search Bar */
-.kala-shop-controls {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  align-items: stretch;
-}
-
-@media (min-width: 768px) {
-  .kala-shop-controls {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-  }
-}
-
-.kala-category-tabs {
+.kala-dhruva-card-img-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #a9abb0;
+  border-radius: 3px;
+  overflow: hidden;
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  padding-bottom: 2px;
+  justify-content: center;
 }
 
-.kala-category-tabs::-webkit-scrollbar {
-  display: none;
+.kala-dhruva-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.kala-category-tab {
-  background: var(--kala-white);
-  border: 1px solid #E5E0D8;
-  color: #1A1A1A;
-  font-family: var(--kala-font-primary);
-  font-size: 0.8125rem;
+/* Details Column inside Card */
+.kala-dhruva-product-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.kala-dhruva-product-details .product-drop-tag {
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  padding: 0.6rem 1.45rem;
-  min-height: 42px;
+  color: #7c6234;
+  border-bottom: 1px solid rgba(124, 98, 52, 0.35);
+  padding-bottom: 0.25rem;
+}
+
+.kala-dhruva-product-details .product-title {
+  margin: 0;
+  font-family: var(--kala-font-editorial, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.85rem, 3vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.08;
+  color: #14161a;
+}
+
+.kala-dhruva-product-details .product-human-copy {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: #3b3e46;
+}
+
+.product-edition-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.85rem 0.95rem;
+  background: rgba(16, 59, 53, 0.05);
+  border-left: 2px solid #b99a62;
+}
+
+.product-edition-highlights .highlight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: #20232a;
+}
+
+.product-edition-highlights .highlight-dot {
+  color: #9e7d43;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.product-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.25rem;
+  width: 100%;
+}
+
+.kala-dhruva-prebook-btn {
+  appearance: none;
+  border: 1px solid #14161a;
+  background: #14161a;
+  color: #faf8f3;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.85rem 2.25rem;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.kala-dhruva-prebook-btn:hover {
+  background: #103b35;
+  border-color: #103b35;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(16, 59, 53, 0.25);
+}
+
+.kala-dhruva-story-jump-btn {
+  appearance: none;
+  border: 1px solid rgba(21, 23, 28, 0.25);
+  background: transparent;
+  color: #20232a;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.85rem 1.25rem;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.kala-dhruva-story-jump-btn:hover {
+  border-color: #14161a;
+  background: rgba(21, 23, 28, 0.05);
+}
+
+/* ==========================================================================
+   2C. THE STORY OF DHRUVA
+   ========================================================================== */
+.kala-dhruva-story-section {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.kala-dhruva-story-header {
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
+}
+
+.story-heading-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.story-based-on {
+  margin: 0;
+  font-size: clamp(0.88rem, 1.15vw, 1rem);
+  font-weight: 500;
+  color: rgba(244, 241, 234, 0.78);
+  letter-spacing: 0.03em;
+}
+
+.story-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.story-main-title {
+  margin: 0;
+  font-family: var(--kala-font-editorial, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(2.15rem, 4.2vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: #ffffff;
+}
+
+.story-cosmic-swirl {
+  width: clamp(110px, 14vw, 175px);
+  height: auto;
+  flex-shrink: 0;
+}
+
+/* Chapters Stack */
+.kala-dhruva-chapters-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 6vw, 4.75rem);
+}
+
+.kala-dhruva-chapter-card {
+  display: grid;
+  grid-template-columns: minmax(250px, 340px) 1fr;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.kala-dhruva-chapter-card.is-reversed {
+  grid-template-columns: 1fr minmax(250px, 340px);
+}
+
+.kala-dhruva-chapter-card.is-reversed .chapter-painting-col {
+  order: 2;
+}
+
+.kala-dhruva-chapter-card.is-reversed .chapter-text-col {
+  order: 1;
+}
+
+.chapter-painting-frame {
+  margin: 0;
+  padding: 0.6rem;
+  border-radius: 4px;
+  background: linear-gradient(145deg, rgba(185, 154, 98, 0.28), rgba(14, 18, 34, 0.85));
+  border: 1px solid rgba(185, 154, 98, 0.45);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.65),
+    0 0 36px rgba(185, 154, 98, 0.08);
+}
+
+.chapter-painting-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 2px;
+  object-fit: cover;
+}
+
+.chapter-text-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.chapter-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b99a62;
+}
+
+.chapter-title {
+  margin: 0;
+  font-family: var(--kala-font-editorial, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.6rem, 2.5vw, 2.15rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: #f9f6ef;
+}
+
+.chapter-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.chapter-paragraphs p {
+  margin: 0;
+  font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+  line-height: 1.8;
+  color: rgba(244, 241, 234, 0.88);
+}
+
+/* Expandable Upcoming Chapter Panel */
+.kala-dhruva-upcoming-panel {
+  margin-top: 2.75rem;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border-radius: 8px;
+  border: 1px solid rgba(185, 154, 98, 0.32);
+  background: rgba(11, 16, 36, 0.78);
+  text-align: center;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.upcoming-star-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #e6cb93;
+  margin-bottom: 0.55rem;
+}
+
+.upcoming-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--kala-font-editorial, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.upcoming-body {
+  margin: 0 auto 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: rgba(244, 241, 234, 0.82);
+  max-width: 60ch;
+}
+
+.upcoming-reserve-link {
+  appearance: none;
+  border: 1px solid rgba(185, 154, 98, 0.65);
+  background: transparent;
+  color: #f2ebdd;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.upcoming-reserve-link:hover {
+  background: #b99a62;
+  color: #0b0e17;
+}
+
+/* Read More Pill */
+.kala-dhruva-readmore-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.kala-dhruva-readmore-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  background: #f5f2eb;
+  color: #161820;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.68rem 2.15rem;
+  border-radius: 18px;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  transition: transform 0.22s ease, background-color 0.22s ease;
+}
+
+.kala-dhruva-readmore-btn:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+}
+
+.kala-dhruva-readmore-btn .readmore-chevron {
+  font-size: 1rem;
+  line-height: 0.85;
+  transition: transform 0.25s ease;
+}
+
+.kala-dhruva-readmore-btn .readmore-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+/* ==========================================================================
+   2D. LISTEN & WATCH ANIMATION MEDIA DOCK
+   ========================================================================== */
+.kala-dhruva-media-dock-section {
+  max-width: 720px;
+  margin: clamp(2.5rem, 5vw, 3.5rem) auto 0;
+  text-align: center;
+}
+
+.kala-dhruva-media-dock {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(0.85rem, 2.5vw, 1.5rem);
+}
+
+.kala-dhruva-media-pill {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: #f5f2eb;
+  color: #161820;
+  font-family: inherit;
+  font-size: clamp(0.92rem, 1.2vw, 1.05rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.85rem 1.35rem;
+  border-radius: 999px;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
-  cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-  transition: all var(--kala-transition-fast);
+  gap: 0.6rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
 }
 
-.kala-category-tab:hover {
-  border-color: var(--kala-black);
-  background-color: #FAF9F6;
-  color: #000000;
+.kala-dhruva-media-pill:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  box-shadow: 0 14px 36px rgba(185, 154, 98, 0.22);
 }
 
-.kala-category-tab.active {
-  background-color: var(--kala-black);
-  color: var(--kala-white);
-  border-color: var(--kala-black);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+.kala-dhruva-media-pill.is-playing {
+  background: #103b35;
+  color: #f4f1ea;
+  border-color: #b99a62;
 }
 
-/* Search Box */
-.kala-shop-search-wrap {
-  position: relative;
-  width: 100%;
-  max-width: 330px;
+.media-pill-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.kala-shop-search-input {
-  width: 100%;
-  min-height: 42px;
-  font-family: var(--kala-font-primary);
-  font-size: 0.875rem;
-  padding: 0.6rem 2.6rem 0.6rem 1.15rem;
-  border: 1px solid #E5E0D8;
-  border-radius: 6px;
-  background-color: var(--kala-white);
-  color: var(--kala-black);
-  outline: none;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-  transition: border-color var(--kala-transition-fast), box-shadow var(--kala-transition-fast);
+.listen-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
 }
 
-.kala-shop-search-input:focus {
-  border-color: var(--kala-orange);
-  box-shadow: 0 0 0 2px rgba(217, 71, 0, 0.12);
+.listen-eq i {
+  display: block;
+  width: 2.5px;
+  height: 100%;
+  background: #b99a62;
+  border-radius: 2px;
+  animation: eqBars 0.75s ease-in-out infinite alternate;
 }
 
-.kala-shop-search-icon {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #9CA3AF;
-  pointer-events: none;
+.listen-eq i:nth-child(2) {
+  animation-delay: 0.2s;
 }
 
-.kala-search-clear-btn {
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  background: transparent;
-  border: none;
-  color: #6B7280;
-  cursor: pointer;
+.listen-eq i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.kala-dhruva-media-feedback {
+  margin: 0.85rem 0 0;
+  font-size: 0.84rem;
+  color: #e6cb93;
+}
+
+/* ==========================================================================
+   3 & 4. PRE-BOOK & ANIMATION MODALS
+   ========================================================================== */
+.kala-dhruva-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(3, 5, 12, 0.82);
+  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4px;
+  padding: 1rem;
+  overflow-y: auto;
 }
 
-.kala-search-clear-btn:hover {
-  color: var(--kala-black);
+.kala-dhruva-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  background: #0d1224;
+  border: 1px solid rgba(185, 154, 98, 0.4);
+  border-radius: 10px;
+  padding: clamp(1.4rem, 3.5vw, 2.25rem);
+  color: #f4f1ea;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
 }
 
-/* 3. Products Container Area */
-.kala-shop-products-container {
-  padding-top: clamp(1rem, 1.5vw, 1.35rem);
-  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+.kala-dhruva-modal-card.is-cinema {
+  max-width: 540px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 25%, #162044 0%, #080b18 100%);
 }
 
-/* Responsive Refinements */
-@media (max-width: 992px) {
-  .kala-shop-branded-visual {
-    width: 250px;
-    height: 160px;
-  }
-  .kala-shop-packaging-card {
-    width: 215px;
-    height: 150px;
-    padding: 1rem;
-  }
-  .kala-shop-packaging-logo {
-    width: 75px;
-    height: 75px;
-  }
+.dhruva-modal-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 241, 234, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4f1ea;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-@media (max-width: 768px) {
-  .kala-shop-intro-section {
-    padding-top: 1.15rem;
-    padding-bottom: 0.75rem;
-  }
-
-  .kala-shop-intro-main {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.45rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .kala-shop-branded-visual {
-    display: none;
-  }
-
-  .kala-shop-badge {
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    margin-bottom: 0.2rem;
-  }
-
-  .kala-shop-title {
-    font-size: clamp(1.4rem, 5.5vw, 1.85rem);
-    margin-bottom: 0.35rem;
-  }
-
-  .kala-shop-subtitle {
-    font-size: 0.8rem;
-    line-height: 1.4;
-    margin-bottom: 0.65rem;
-  }
-
-  .kala-shop-accent-bar {
-    width: 36px;
-    height: 2px;
-    margin-bottom: 0.2rem;
-  }
-
-  /* 1. Remove search bar completely on mobile */
-  .kala-shop-search-wrap {
-    display: none !important;
-  }
-
-  .kala-shop-controls {
-    gap: 0;
-    margin-bottom: 0;
-  }
-
-  /* 2. Responsive horizontal scrolling category tabs */
-  .kala-category-tabs {
-    gap: 0.4rem;
-    padding-bottom: 4px;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    margin-bottom: 0;
-  }
-
-  .kala-category-tab {
-    padding: 0.5rem 1rem;
-    font-size: 0.75rem;
-    min-height: 36px;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  /* 3. Compact natural spacing to products and meta count */
-  .kala-shop-products-container {
-    padding-top: 0.75rem;
-    padding-bottom: 3rem;
-  }
-
-  .kala-shop-meta-row {
-    margin-bottom: 0.75rem;
-  }
+.dhruva-modal-close:hover {
+  background: rgba(255, 255, 255, 0.14);
 }
 
-/* Meta Row (Product Count) */
-.kala-shop-meta-row {
+.dhruva-modal-head .modal-kicker {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #b99a62;
+  margin-bottom: 0.35rem;
+}
+
+.dhruva-modal-head .modal-title {
+  margin: 0 0 0.4rem;
+  font-family: var(--kala-font-editorial, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.95rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.dhruva-modal-head .modal-subtitle {
+  margin: 0 0 1.35rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: rgba(244, 241, 234, 0.76);
+}
+
+.dhruva-prebook-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.dhruva-prebook-form .form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.dhruva-prebook-form label,
+.dhruva-prebook-form .form-label-text {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(244, 241, 234, 0.85);
+}
+
+.dhruva-prebook-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.72rem 0.9rem;
+  border-radius: 5px;
+  border: 1px solid rgba(244, 241, 234, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+.dhruva-prebook-form input:focus {
+  outline: none;
+  border-color: #b99a62;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.dhruva-prebook-form .form-grid-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.dhruva-size-pills {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.dhruva-size-pill {
+  flex: 1;
+  min-width: 48px;
+  padding: 0.55rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid rgba(244, 241, 234, 0.24);
+  background: transparent;
+  color: #f4f1ea;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dhruva-size-pill.active {
+  background: #f5f2eb;
+  color: #14161a;
+  border-color: #f5f2eb;
+}
+
+.dhruva-form-error {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #ff9c9c;
+}
+
+.dhruva-submit-btn,
+.dhruva-modal-done-btn {
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.88rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid #f5f2eb;
+  background: #f5f2eb;
+  color: #14161a;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.dhruva-submit-btn:hover:not(:disabled),
+.dhruva-modal-done-btn:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.dhruva-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Pre-book Success State */
+.dhruva-prebook-success {
+  text-align: center;
+  padding: 0.75rem 0.25rem;
+}
+
+.dhruva-prebook-success .success-star {
+  display: block;
+  font-size: 1.75rem;
+  color: #e6cb93;
+  margin-bottom: 0.5rem;
+}
+
+.dhruva-prebook-success .success-eyebrow {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #b99a62;
+  margin-bottom: 0.4rem;
+}
+
+.dhruva-prebook-success .success-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--kala-font-editorial, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.85rem;
+  color: #ffffff;
+}
+
+.dhruva-prebook-success .success-desc {
+  margin: 0 0 0.75rem;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: rgba(244, 241, 234, 0.88);
+}
+
+.dhruva-prebook-success code {
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  background: rgba(185, 154, 98, 0.18);
+  color: #e6cb93;
+}
+
+.dhruva-prebook-success .success-subnote {
+  margin: 0 0 1.4rem;
+  font-size: 0.82rem;
+  color: rgba(244, 241, 234, 0.64);
+}
+
+/* Cinema Preview Stage */
+.cinema-stage {
+  padding: 1rem 0.5rem 0.25rem;
+}
+
+.cinema-polestar-ring {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 1.1rem;
+  border-radius: 50%;
+  border: 1px dashed rgba(230, 203, 147, 0.55);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.85rem;
+  justify-content: center;
+  animation: dhruvaSpinSlow 16s linear infinite;
 }
 
-.kala-product-count {
-  font-size: 0.875rem;
+.cinema-polestar-ring .polestar-core {
+  font-size: 1.7rem;
+  color: #f4f1ea;
+}
+
+.cinema-kicker {
+  margin: 0 0 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #b99a62;
+}
+
+.cinema-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--kala-font-editorial, 'Cormorant Garamond', Georgia, serif);
+  font-size: 2rem;
   font-weight: 600;
-  color: var(--kala-text-secondary);
-  letter-spacing: 0.04em;
+  color: #ffffff;
 }
 
-/* Product Grid */
-.kala-products-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: clamp(0.75rem, 1.4vw, 1.15rem);
+.cinema-desc {
+  margin: 0 auto 1.5rem;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: rgba(244, 241, 234, 0.8);
+  max-width: 44ch;
 }
 
-@media (max-width: 1100px) {
-  .kala-products-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
+/* Animations */
+@keyframes dhruvaHeroFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
   }
 }
 
-@media (max-width: 640px) {
-  .kala-products-grid {
-    grid-template-columns: repeat(2, 1fr);
+@keyframes dhruvaStarPulse {
+  0% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0.92;
+  }
+}
+
+@keyframes dhruvaSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes eqBars {
+  0% {
+    transform: scaleY(0.35);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+/* ==========================================================================
+   MOBILE & TABLET RESPONSIVE OPTIMIZATION (<= 900px / <= 560px)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .kala-dhruva-hero {
+    padding-top: 1.15rem;
+    padding-bottom: 2.85rem;
+  }
+
+  .kala-dhruva-hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 0.9rem;
+  }
+
+  .kala-dhruva-hero-visual {
+    order: -1;
+  }
+
+  .kala-dhruva-hero-tee-img {
+    max-width: 210px;
+  }
+
+  .kala-dhruva-hero-left {
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .kala-dhruva-hero-subnote {
+    max-width: 34ch;
+    font-size: 0.84rem;
+  }
+
+  .kala-dhruva-hero-right {
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+  }
+
+  .kala-dhruva-edition-plaque {
+    align-items: center;
+    width: 100%;
+    max-width: 320px;
+    padding: 0.7rem 1rem;
+  }
+
+  .kala-dhruva-product-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 0.85rem;
+  }
+
+  .kala-dhruva-product-details {
+    align-items: center;
+  }
+
+  .product-edition-highlights {
+    text-align: left;
+  }
+
+  .product-cta-group {
+    justify-content: center;
+  }
+
+  .kala-dhruva-chapter-card,
+  .kala-dhruva-chapter-card.is-reversed {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+    text-align: center;
+  }
+
+  .kala-dhruva-chapter-card.is-reversed .chapter-painting-col,
+  .kala-dhruva-chapter-card.is-reversed .chapter-text-col {
+    order: initial;
+  }
+
+  .chapter-painting-frame {
+    max-width: 310px;
+    margin: 0 auto;
+  }
+
+  .story-title-row {
+    justify-content: center;
+  }
+
+  .kala-dhruva-story-header {
+    text-align: center;
+  }
+
+  .cosmos-planet-right {
+    top: 85px;
+    right: -12px;
+    opacity: 0.45;
+  }
+
+  .cosmos-spiral-left {
+    top: 390px;
+    left: -10px;
+    opacity: 0.42;
+  }
+}
+
+@media (max-width: 560px) {
+  .kala-dhruva-cosmos-wrap {
+    padding-top: 3.75rem;
+    padding-bottom: 6.25rem;
+  }
+
+  .kala-dhruva-cooking-title {
+    font-size: 2.2rem;
+  }
+
+  .kala-dhruva-seam-pill {
+    padding: 0.72rem 1.85rem;
+    font-size: 0.95rem;
+  }
+
+  .kala-dhruva-product-frame {
+    padding: 0.75rem;
+  }
+
+  .product-cta-group {
+    flex-direction: column;
+  }
+
+  .kala-dhruva-prebook-btn,
+  .kala-dhruva-story-jump-btn {
+    width: 100%;
+  }
+
+  .dhruva-prebook-form .form-grid-two {
+    grid-template-columns: 1fr;
+  }
+
+  .kala-dhruva-media-dock {
     gap: 0.65rem;
   }
-}
 
-@media (max-width: 350px) {
-  .kala-products-grid {
-    gap: 0.45rem;
+  .kala-dhruva-media-pill {
+    padding: 0.78rem 0.65rem;
+    font-size: 0.84rem;
+    white-space: nowrap;
   }
 }
 
-/* Empty State */
-.kala-empty-state {
-  text-align: center;
-  padding: 4.5rem 1.5rem;
-  background-color: var(--kala-white);
-  border: 1px dashed var(--kala-border);
-  margin: 1.5rem 0;
-}
+@media (prefers-reduced-motion: reduce) {
+  .kala-dhruva-hero-tee-img,
+  .cosmos-twinkle-layer,
+  .cinema-polestar-ring,
+  .listen-eq i {
+    animation: none;
+  }
 
-.kala-empty-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 0.75rem;
-  color: var(--kala-black);
-}
-
-.kala-empty-text {
-  color: var(--kala-text-secondary);
-  margin-bottom: 1.75rem;
-  max-width: 420px;
-  margin-left: auto;
-  margin-right: auto;
+  .kala-dhruva-seam-pill,
+  .kala-dhruva-prebook-btn,
+  .kala-dhruva-readmore-btn,
+  .kala-dhruva-media-pill {
+    transition: none;
+  }
 }

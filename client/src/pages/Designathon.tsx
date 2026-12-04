@@ -589,8 +589,8 @@ export const Designathon: React.FC = () => {
                   >
                     <span>Print / Save Pass</span>
                   </button>
-                  <Link to="/shop" className="kala-btn dsn-shop-btn">
-                    <span>Explore KALA Streetwear</span>
+                  <Link to="/custom-apparel" className="kala-btn dsn-shop-btn">
+                    <span>Explore Custom Apparel</span>
                   </Link>
                 </div>
               </div>

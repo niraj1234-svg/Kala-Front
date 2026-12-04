@@ -11,10 +11,9 @@ import Home from './pages/Home'
 import Shop from './pages/Shop'
 // import Showroom from './pages/Showroom'
 import CustomApparel from './pages/CustomApparel'
-import Customize from './pages/Customize'
+import Bespoke from './pages/Bespoke'
 import BusinessBranding from './pages/BusinessBranding'
 // import CampusCorporateSolutions from './pages/CampusCorporateSolutions'
-import About from './pages/About'
 import Cart from './pages/Cart'
 import Account from './pages/Account'
 import Orders from './pages/Orders'
@@ -83,16 +82,15 @@ function App() {
                   {/* Customer Storefront Routes */}
                   <Route path="/" element={<Home />} />
                   <Route path="/shop" element={<Shop />} />
-                  <Route path="/showroom" element={<Navigate to="/shop" replace />} />
+                  <Route path="/showroom" element={<Navigate to="/" replace />} />
                   <Route path="/bundle" element={<BundleBuilder />} />
                   <Route path="/product/:id" element={<ProductDetails />} />
                   <Route path="/products/:id" element={<ProductDetails />} />
                   <Route path="/custom-apparel" element={<CustomApparel />} />
-                  <Route path="/customize" element={<Customize />} />
+                  <Route path="/bespoke" element={<Bespoke />} />
                   <Route path="/business-branding" element={<BusinessBranding />} />
                   <Route path="/bulk-order" element={<BusinessBranding />} />
                   <Route path="/campus-corporate-solutions" element={<Navigate to="/business-branding" replace />} />
-                  <Route path="/about" element={<About />} />
                   <Route path="/cart" element={<Cart />} />
                   <Route path="/checkout" element={<Checkout />} />
                   <Route path="/order-confirmation/:orderId" element={<OrderConfirmation />} />
@@ -105,7 +103,7 @@ function App() {
                   <Route path="/designathon" element={<Designathon />} />
 
                   {/* KALA Marketplace & Vendor Portal Routes */}
-                  <Route path="/marketplace" element={<Navigate to="/shop" replace />} />
+                  <Route path="/marketplace" element={<Navigate to="/" replace />} />
                   <Route path="/shop/:slug" element={<PublicVendorShop />} />
                   <Route path="/vendor/register" element={<VendorRegister />} />
                   <Route path="/vendor/dashboard" element={<VendorDashboard />} />

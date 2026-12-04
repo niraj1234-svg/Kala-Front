@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react'
+import type { UploadStatus } from '../../types/customApparelStudio'
 
 export interface UploadedArtwork {
   file: File
@@ -7,11 +8,18 @@ export interface UploadedArtwork {
   sizeBytes: number
   sizeFormatted: string
   dimensions?: { width: number; height: number }
+  thumbnailUrl?: string
+  assetId?: string
+  assetKey?: string
+  uploadStatus?: UploadStatus
 }
 
 interface DesignUploaderProps {
   artwork: UploadedArtwork | null
   onArtworkChange: (artwork: UploadedArtwork | null) => void
+  uploadStatus?: UploadStatus | null
+  uploadError?: string | null
+  onRetryUpload?: () => void
 }
 
 const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024 // 10MB
@@ -27,10 +35,15 @@ export const formatFileSize = (bytes: number): string => {
 export const DesignUploader: React.FC<DesignUploaderProps> = ({
   artwork,
   onArtworkChange,
+  uploadStatus,
+  uploadError,
+  onRetryUpload,
 }) => {
   const [isDragging, setIsDragging] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
+
+  const effectiveStatus = uploadStatus || artwork?.uploadStatus
 
   const processFile = (file: File) => {
     setErrorMessage(null)
@@ -163,6 +176,34 @@ export const DesignUploader: React.FC<DesignUploaderProps> = ({
               {artwork.sizeFormatted}
               {artwork.dimensions && ` • ${artwork.dimensions.width}×${artwork.dimensions.height}px`}
             </div>
+            {effectiveStatus === 'pending' && (
+              <div className="text-xs text-amber-600 font-medium flex items-center gap-1.5 mt-1">
+                <span className="inline-block w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
+                <span>Uploading to cloud storage...</span>
+              </div>
+            )}
+            {effectiveStatus === 'uploaded' && (
+              <div className="text-xs text-emerald-600 font-medium flex items-center gap-1.5 mt-1">
+                <span>✓ Cloud Verified</span>
+              </div>
+            )}
+            {effectiveStatus === 'failed' && (
+              <div className="text-xs text-amber-700 font-medium flex items-center gap-1.5 mt-1">
+                <span>⚠️ Local preview only</span>
+                {onRetryUpload && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      onRetryUpload()
+                    }}
+                    className="underline text-blue-600 hover:text-blue-800 ml-1 cursor-pointer font-semibold"
+                  >
+                    Retry Save
+                  </button>
+                )}
+              </div>
+            )}
           </div>
 
           <div className="kala-artwork-actions">
@@ -224,12 +265,12 @@ export const DesignUploader: React.FC<DesignUploaderProps> = ({
       )}
 
       {/* Error Message Alert */}
-      {errorMessage && (
+      {(errorMessage || uploadError) && (
         <div className="mt-2 text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg p-2.5 flex items-center gap-2 animate-fadeIn" role="alert">
           <svg className="w-4 h-4 shrink-0 text-red-500" viewBox="0 0 20 20" fill="currentColor">
             <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
           </svg>
-          <span>{errorMessage}</span>
+          <span>{errorMessage || uploadError}</span>
         </div>
       )}
     </div>

@@ -74,8 +74,8 @@ export const BusinessBranding: React.FC = () => {
                     </svg>
                   </div>
                   <div className="kala-pillar-info">
-                    <strong className="kala-pillar-title">GST Invoicing</strong>
-                    <span className="kala-pillar-desc">100% Input tax credit with itemized official quotes</span>
+                    <strong className="kala-pillar-title">Business Invoicing</strong>
+                    <span className="kala-pillar-desc">Itemized business quotations and invoicing</span>
                   </div>
                 </div>
 
@@ -91,8 +91,8 @@ export const BusinessBranding: React.FC = () => {
                     </svg>
                   </div>
                   <div className="kala-pillar-info">
-                    <strong className="kala-pillar-title">₹0 Vector Setup Fee</strong>
-                    <span className="kala-pillar-desc">Free digitization or 10% for custom KALA design team</span>
+                    <strong className="kala-pillar-title">Design Assistance</strong>
+                    <span className="kala-pillar-desc">Artwork review, placement guidance, and digital mockups</span>
                   </div>
                 </div>
 
@@ -104,8 +104,8 @@ export const BusinessBranding: React.FC = () => {
                     </svg>
                   </div>
                   <div className="kala-pillar-info">
-                    <strong className="kala-pillar-title">Insured Dispatch</strong>
-                    <span className="kala-pillar-desc">Audited quality packed direct to your office</span>
+                    <strong className="kala-pillar-title">Doorstep Dispatch</strong>
+                    <span className="kala-pillar-desc">Inspected batch quality delivered directly to your address</span>
                   </div>
                 </div>
 
@@ -114,18 +114,18 @@ export const BusinessBranding: React.FC = () => {
               {/* Enterprise Trust Metric Bar */}
               <div className="kala-biz-metrics-bar">
                 <div className="biz-metric-item">
-                  <span className="metric-val">120+</span>
-                  <span className="metric-lbl">Corporate Clients</span>
+                  <span className="metric-val">25 PCS</span>
+                  <span className="metric-lbl">Standard MOQ</span>
                 </div>
                 <div className="metric-divider" />
                 <div className="biz-metric-item">
-                  <span className="metric-val">99.4%</span>
-                  <span className="metric-lbl">On-Time Dispatch</span>
+                  <span className="metric-val">B2B</span>
+                  <span className="metric-lbl">Business Invoicing</span>
                 </div>
                 <div className="metric-divider" />
                 <div className="biz-metric-item">
-                  <span className="metric-val">100%</span>
-                  <span className="metric-lbl">GST Input Credit</span>
+                  <span className="metric-val">PAN-INDIA</span>
+                  <span className="metric-lbl">Nationwide Delivery</span>
                 </div>
               </div>
 
@@ -165,8 +165,8 @@ export const BusinessBranding: React.FC = () => {
                 <div className="kala-biz-vfx-badge biz-badge-top-right">
                   <span className="biz-vfx-icon">🏛️</span>
                   <div className="biz-vfx-text">
-                    <strong>Official GST Invoiced</strong>
-                    <span>Input Tax Credit Verified</span>
+                    <strong>Business Invoicing</strong>
+                    <span>Itemized Quotations</span>
                   </div>
                 </div>
 

@@ -1,0 +1,491 @@
+/* ==========================================================================
+   KALA BRAND VIDEO PLAYER COMPONENT STYLES
+   Editorial, Luxury Cinema, Responsive, Gold & Emerald Accents
+   ========================================================================== */
+
+.kala-brand-video-card {
+  position: relative;
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  border: 1.5px solid var(--kala-antique-gold, #B99A62);
+  border-radius: 12px;
+  background-color: var(--kala-emerald-deep, #0B2925);
+  box-shadow: 0 20px 50px rgba(11, 41, 37, 0.28),
+              0 4px 16px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: transform var(--kala-transition-normal),
+              box-shadow var(--kala-transition-normal),
+              border-color var(--kala-transition-normal);
+}
+
+.kala-brand-video-card:hover {
+  box-shadow: 0 28px 64px rgba(11, 41, 37, 0.35),
+              0 6px 20px rgba(0, 0, 0, 0.12);
+  border-color: var(--kala-antique-gold-hover, #A3844D);
+}
+
+.kala-brand-video-card.is-fullscreen {
+  max-width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+  border: none;
+  margin: 0;
+}
+
+/* 1. Video Viewport Aspect Ratio Frame */
+.kala-video-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #071715;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .kala-video-viewport {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+.kala-video-element {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.kala-video-poster-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.kala-video-poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kala-brand-video-card:hover .kala-video-poster-img {
+  transform: scale(1.03);
+}
+
+.kala-video-ambient-gradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 30%, rgba(7, 23, 21, 0.6) 100%);
+  pointer-events: none;
+}
+
+/* 2. Dark Vignette Overlays for Maximum Legibility */
+.kala-video-vignette-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 41, 37, 0.65) 0%,
+    rgba(11, 41, 37, 0.1) 40%,
+    rgba(11, 41, 37, 0.3) 65%,
+    rgba(11, 41, 37, 0.94) 100%
+  );
+  pointer-events: none;
+}
+
+/* 3. Top Row Meta */
+.kala-video-top-row {
+  position: absolute;
+  top: clamp(1rem, 2.5vw, 1.75rem);
+  left: clamp(1rem, 2.5vw, 1.75rem);
+  right: clamp(1rem, 2.5vw, 1.75rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.kala-video-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(16, 59, 53, 0.85);
+  border: 1px solid var(--kala-antique-gold, #B99A62);
+  color: var(--kala-warm-ivory, #F2EBDD);
+  padding: 5px 12px;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  backdrop-filter: blur(8px);
+}
+
+.kala-badge-dot {
+  color: var(--kala-antique-gold, #B99A62);
+  font-size: 0.65rem;
+}
+
+.kala-video-duration-pill {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--kala-warm-ivory, #F2EBDD);
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 4px 10px;
+  border-radius: 20px;
+  backdrop-filter: blur(8px);
+}
+
+/* 4. Center Play Button */
+.kala-video-center-controls {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.kala-video-play-btn {
+  pointer-events: auto;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: rgba(16, 59, 53, 0.88);
+  border: 2px solid var(--kala-antique-gold, #B99A62);
+  color: var(--kala-warm-ivory, #F2EBDD);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.25s ease,
+              border-color 0.25s ease;
+  backdrop-filter: blur(10px);
+  padding-left: 4px; /* optical alignment for triangle */
+}
+
+.kala-video-play-btn.is-playing {
+  opacity: 0;
+  padding-left: 0;
+}
+
+.kala-brand-video-card:hover .kala-video-play-btn.is-playing {
+  opacity: 0.85;
+}
+
+.kala-video-play-btn:hover {
+  transform: scale(1.1);
+  background: var(--kala-royal-emerald, #103B35);
+  border-color: #D4B27A;
+}
+
+/* 5. Bottom Panel & Controls */
+.kala-video-bottom-panel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.kala-video-meta-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.kala-video-eyebrow {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--kala-antique-gold, #B99A62);
+}
+
+.kala-video-title {
+  margin: 0;
+  font-family: var(--kala-font-editorial, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--kala-warm-ivory, #F2EBDD);
+}
+
+.kala-video-subtitle {
+  margin: 0;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: clamp(0.85rem, 1.1vw, 0.98rem);
+  color: rgba(242, 235, 221, 0.85);
+  max-width: 620px;
+  line-height: 1.5;
+}
+
+/* 6. Scrubber & Action Controls */
+.kala-video-controls-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(11, 41, 37, 0.75);
+  border: 1px solid rgba(185, 154, 98, 0.35);
+  border-radius: 8px;
+  padding: 0.5rem 0.85rem;
+  backdrop-filter: blur(12px);
+}
+
+.kala-video-scrubber {
+  flex: 1;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.kala-video-scrubber-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.kala-video-scrubber-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--kala-antique-gold, #B99A62), #D4B27A);
+  border-radius: 2px;
+  transition: width 0.1s linear;
+}
+
+.kala-video-controls-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.kala-video-ctrl-btn {
+  background: transparent;
+  border: none;
+  color: var(--kala-warm-ivory, #F2EBDD);
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.kala-video-ctrl-btn:hover {
+  background: rgba(185, 154, 98, 0.2);
+  color: var(--kala-antique-gold, #B99A62);
+}
+
+/* 7. Tags Strip Below Frame */
+.kala-video-tags-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem clamp(1rem, 2.5vw, 1.75rem);
+  background-color: #0E332E;
+  border-top: 1px solid rgba(185, 154, 98, 0.25);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.kala-video-tags-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.kala-video-tags-label {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--kala-antique-gold, #B99A62);
+  white-space: nowrap;
+}
+
+.kala-video-tags-list {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.kala-video-tag-pill {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--kala-warm-ivory, #F2EBDD);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(185, 154, 98, 0.25);
+  border-radius: 20px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+
+/* 8. Cinematic Story Modal */
+.kala-video-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(11, 41, 37, 0.82);
+  backdrop-filter: blur(16px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: kalaFadeIn 0.25s ease forwards;
+}
+
+.kala-video-modal-card {
+  width: 100%;
+  max-width: 580px;
+  background: var(--kala-warm-ivory, #F2EBDD);
+  border: 1.5px solid var(--kala-antique-gold, #B99A62);
+  border-radius: 12px;
+  box-shadow: 0 24px 64px rgba(11, 41, 37, 0.4);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.kala-video-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kala-video-modal-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.kala-video-modal-duration {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--kala-text-secondary, #4A5652);
+}
+
+.kala-video-modal-close {
+  background: transparent;
+  border: none;
+  font-size: 1.1rem;
+  color: var(--kala-text-secondary, #4A5652);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.kala-video-modal-title {
+  margin: 0;
+  font-family: var(--kala-font-editorial, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--kala-royal-emerald, #103B35);
+}
+
+.kala-video-modal-subtitle {
+  margin: 0;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--kala-antique-gold, #B99A62);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.kala-video-modal-desc {
+  margin: 0;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--kala-text-secondary, #4A5652);
+}
+
+.kala-video-modal-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.kala-video-modal-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--kala-text-primary, #121A18);
+}
+
+.kala-bullet-diamond {
+  color: var(--kala-antique-gold, #B99A62);
+  font-size: 0.75rem;
+  margin-top: 2px;
+}
+
+.kala-video-modal-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  background: rgba(185, 154, 98, 0.12);
+  border: 1px solid rgba(185, 154, 98, 0.35);
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+}
+
+.kala-notice-icon {
+  color: var(--kala-antique-gold, #B99A62);
+  font-size: 1.1rem;
+}
+
+.kala-notice-body {
+  font-family: var(--kala-font-functional, 'Inter', sans-serif);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--kala-royal-emerald, #103B35);
+}
+
+.kala-notice-body code {
+  background: rgba(16, 59, 53, 0.1);
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-size: 0.8rem;
+}
+
+.kala-video-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+.kala-modal-done-btn {
+  padding: 0.65rem 1.4rem;
+  font-size: 0.78rem;
+}

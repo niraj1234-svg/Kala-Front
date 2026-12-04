@@ -8,6 +8,9 @@ import {
   generateShippingLabel,
   generateInvoice,
   schedulePickup,
+  cancelShiprocketOrder,
+  fetchShiprocketPickupLocations,
+  fetchShiprocketBillingDiscrepancy,
 } from '../services/shiprocketShipmentService'
 import {
   isShiprocketAutoPickupEnabled,
@@ -71,7 +74,13 @@ export const retryOrderShipment = async (req: Request, res: Response): Promise<v
     }
 
     // Explicit manual admin override: { force: true } creates shipment regardless of SHIPROCKET_AUTO_FULFILLMENT_ENABLED
-    const result = await retryShipmentWorkflow(orderId, { force: true })
+    const forceAwb = req.body?.forceAwb === true ? true : undefined
+    const forcePickup = req.body?.forcePickup === true ? true : undefined
+    const result = await retryShipmentWorkflow(orderId, {
+      force: true,
+      ...(forceAwb !== undefined ? { forceAwb } : {}),
+      ...(forcePickup !== undefined ? { forcePickup } : {}),
+    })
 
     res.status(result.success ? 200 : 400).json({
       success: result.success,
@@ -285,8 +294,9 @@ export const scheduleOrderPickup = async (req: Request, res: Response): Promise<
       return
     }
 
-    // Production Safety Gate: Disallow live pickup scheduling if safety flag is disabled
-    if (!isShiprocketAutoPickupEnabled()) {
+    // Production Safety Gate: Disallow live pickup scheduling if safety flag is disabled unless forcePickup is explicitly requested
+    const forcePickup = req.body?.forcePickup === true
+    if (!isShiprocketAutoPickupEnabled() && !forcePickup) {
       res.status(200).json({
         success: false,
         orderId: order.orderId,
@@ -329,5 +339,93 @@ export const scheduleOrderPickup = async (req: Request, res: Response): Promise<
   } catch (error: any) {
     console.error('[AdminShippingController] scheduleOrderPickup error:', error)
     res.status(500).json({ success: false, message: error?.message || 'Server error scheduling pickup.' })
+  }
+}
+
+/**
+ * POST /api/admin/shipping/cancel/:orderId
+ * Cancels an unshipped Shiprocket order associated with a KALA order.
+ */
+export const cancelOrderShipment = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const orderId = String(req.params.orderId || '').trim()
+    const order = await Order.findOne({ orderId })
+
+    if (!order) {
+      res.status(404).json({ success: false, message: 'Order not found.' })
+      return
+    }
+
+    const shiprocketOrderId = order.shiprocketOrder?.orderId
+    if (!shiprocketOrderId) {
+      res.status(400).json({
+        success: false,
+        message: 'No Shiprocket order ID associated with this order.',
+      })
+      return
+    }
+
+    const cancelResult = await cancelShiprocketOrder([shiprocketOrderId])
+    if (cancelResult.success) {
+      if (!order.shiprocketOrder) {
+        order.shiprocketOrder = { status: 'cancelled' }
+      } else {
+        order.shiprocketOrder.status = 'cancelled'
+      }
+      order.shiprocketOrder.updatedAt = new Date()
+      await order.save()
+
+      res.status(200).json({
+        success: true,
+        orderId: order.orderId,
+        shiprocketOrderId,
+        message: cancelResult.message,
+      })
+      return
+    }
+
+    res.status(502).json({
+      success: false,
+      message: cancelResult.message || 'Failed to cancel order in Shiprocket.',
+    })
+  } catch (error: any) {
+    console.error('[AdminShippingController] cancelOrderShipment error:', error)
+    res.status(500).json({ success: false, message: error?.message || 'Server error cancelling Shiprocket order.' })
+  }
+}
+
+/**
+ * GET /api/admin/shipping/pickup-locations
+ * Retrieves registered pickup addresses configured under the connected Shiprocket account.
+ */
+export const getShiprocketPickupAddresses = async (_req: Request, res: Response): Promise<void> => {
+  try {
+    const result = await fetchShiprocketPickupLocations()
+    res.status(result.success ? 200 : 502).json(result)
+  } catch (error: any) {
+    console.error('[AdminShippingController] getShiprocketPickupAddresses error:', error)
+    res.status(500).json({
+      success: false,
+      locations: [],
+      message: error?.message || 'Server error fetching Shiprocket pickup locations.',
+    })
+  }
+}
+
+/**
+ * GET /api/admin/shipping/discrepancy
+ * Retrieves weight/billing discrepancy notices from Shiprocket account.
+ */
+export const getShiprocketDiscrepancyData = async (_req: Request, res: Response): Promise<void> => {
+  try {
+    const result = await fetchShiprocketBillingDiscrepancy()
+    res.status(result.success ? 200 : 502).json(result)
+  } catch (error: any) {
+    console.error('[AdminShippingController] getShiprocketDiscrepancyData error:', error)
+    res.status(500).json({
+      success: false,
+      data: [],
+      message: error?.message || 'Server error fetching Shiprocket discrepancy data.',
+    })
   }
 }

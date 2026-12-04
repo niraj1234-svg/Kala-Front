@@ -522,10 +522,16 @@ export const SEED_PRODUCTS = [
  */
 export const syncProductPrices = async () => {
   try {
-    const validIds = SEED_PRODUCTS.map((p) => p.id)
+    const validIds = [...SEED_PRODUCTS.map((p) => p.id), 'kala-integration-test-tshirt', 'kala-smoke-2a-apparel']
 
-    // Remove obsolete test/custom IDs so the collection has strictly the 40 catalog products
-    const deleteRes = await Product.deleteMany({ id: { $nin: validIds } })
+    // Remove obsolete test/custom IDs while preserving catalog products, integration test shirts, and smoke test items
+    const deleteRes = await Product.deleteMany({
+      $and: [
+        { id: { $nin: validIds } },
+        { id: { $not: /^kala-smoke-/ } },
+        { id: { $not: /^kala-integration-test-/ } },
+      ],
+    })
     if (deleteRes.deletedCount > 0) {
       console.log(`[MongoDB] Cleaned up ${deleteRes.deletedCount} non-catalog items.`)
     }

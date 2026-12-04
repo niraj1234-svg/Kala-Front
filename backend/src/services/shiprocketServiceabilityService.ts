@@ -1,6 +1,6 @@
 import {
   SHIPROCKET_API_BASE_URL,
-  SHIPROCKET_PICKUP_POSTCODE,
+  getShiprocketPickupPostcode,
   DEFAULT_SHIPMENT_WEIGHT_KG,
   MIN_SHIPMENT_WEIGHT_KG,
   MAX_SHIPMENT_WEIGHT_KG,
@@ -177,7 +177,7 @@ async function performServiceabilityRequest(
   const timeoutMs = options?.timeoutMs ?? SERVICEABILITY_TIMEOUT_MS
   const baseUrl = (options?.baseUrl || SHIPROCKET_API_BASE_URL).replace(/\/+$/, '')
   const fetchFn = options?.customFetch || fetch
-  const pickupPostcode = options?.pickupPostcode || SHIPROCKET_PICKUP_POSTCODE
+  const pickupPostcode = options?.pickupPostcode || getShiprocketPickupPostcode()
   const dimensions = options?.dimensions || DEFAULT_PACKAGE_DIMENSIONS
 
   let token: string
